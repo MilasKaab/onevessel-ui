@@ -41,7 +41,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.31.0"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.32.0"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -148,7 +148,7 @@ const parar = ouvirLateral(window, (estado) => aplicarLateral(casca, estado))
 - **Por que a v3.16.0 é minor:** um token novo (`--ov-conteudo-largo`) e duas regras novas, `.ov-tela[data-largura="larga"]` na casca e, num bloco `@media (min-width: 1024px)` novo, `.ov-tela[data-largura="larga"] .ov-tabela .nome` nas telas. Nada muda para a tela sem o atributo; `--ov-conteudo-max` continua 1280px. Na adoção, o app põe o atributo nas telas de lista ou grade.
 - Abaixo de 768px, `.ov-paleta` vira a tela "Buscar", inteira.
 - **Miolo da paleta** (v3.11.0): `.ov-paleta-lista` rola por dentro até `min(60vh, 480px)` (4px em cima; no celular, sem limite e com a área segura de baixo), os `.ov-paleta-item` dela com cursor de mão, `a.ov-paleta-item` sem cor de link (Ctrl/Cmd-clique abre outra aba) e `.ov-paleta-aviso` para o aviso de um grupo ou o vazio, em 13px e `ov-texto-terciario`. O campo da `.ov-paleta-busca` tem o anel único do livro no próprio campo (o `outline: none` saiu).
-- **Folha do "Mais"** (v3.11.0): dentro da `.ov-folha`, depois da `.ov-folha-alca`, o `.ov-folha-topo` (com o `h2.ov-folha-titulo` e o Fechar do app) e a `.ov-folha-menu`, que rola por dentro com a área segura de baixo e dá 48px aos `.ov-menu-item`. A alça e o topo são puxador (`touch-action: none`). A conta vai em `p.ov-folha-conta`. Os grupos ("Outros apps", "Conta") em `.ov-menu-grupo`, que serve também ao `.ov-menu` (lá com `aria-hidden`). O item da seção aberta leva `aria-current="page"` e ganha o desenho do `.ov-nav` ativo, no menu e na folha.
+- **Folha do "Mais"** (v3.11.0): dentro da `.ov-folha`, depois da `.ov-folha-alca`, o `.ov-folha-topo` (com o `h2.ov-folha-titulo` e o Fechar do app) e a `.ov-folha-menu`, que rola por dentro com a área segura de baixo e dá 48px aos `.ov-menu-item` (desde a v3.32.0, todo `.ov-menu-item` tem 48px no toque). A alça e o topo são puxador (`touch-action: none`). A conta vai em `p.ov-folha-conta`. Os grupos ("Outros apps", "Conta") em `.ov-menu-grupo`, que serve também ao `.ov-menu` (lá com `aria-hidden`). O item da seção aberta leva `aria-current="page"` e ganha o desenho do `.ov-nav` ativo, no menu e na folha.
 
 ```html
 <div class="ov-folha" role="dialog" aria-modal="true" aria-labelledby="mais">
@@ -789,6 +789,50 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
 
+### Tema escuro sem preferência do sistema e o menu no toque (v3.32.0)
+
+A lista da v3.32 (`implementacao.md`, "[Plataforma] Dívidas da v3.31.0 … achado do pacote" e "[Materiais] ML3-1 (#50, PWA único) mergeado e provado …", 30/11): o tema cai no escuro quando o sistema não diz nada, como o livro manda ("tema escuro por padrão"); a gravação do tema diz se gravou; o item de todo menu com 48px no toque; e o ✓ da opção marcada na ponta do item.
+
+- **`temaDoSistema(janela)`** (`js/tema-nucleo.js`, novo): lê as duas consultas e devolve `"escuro"`, `"claro"` ou `null` quando o sistema não diz (navegador sem `matchMedia`, sem suporte a `prefers-color-scheme`, ou `no-preference`). Recebe a janela (`window`), não o `matchMedia` solto: o do navegador lança se for chamado fora dela. `matchMedia` que lança dá `null`. Exporta também `CONSULTA_ESCURO` e `CONSULTA_CLARO`.
+- **`temaEfetivo(preferencia, sistema)`**: o escolhido; senão, o do sistema; **sem nenhum dos dois, o escuro**. O segundo argumento passa a aceitar o que o `temaDoSistema` devolve. **O que os apps chamam hoje continua igual:** com o booleano de antes (`matchMedia('(prefers-color-scheme: dark)').matches`), `true` é escuro e `false` é claro, e por isso o "sem preferência" continua caindo no claro até o app trocar para o `temaDoSistema`. Sem o segundo argumento, escuro. Uma preferência ou um sistema que não é `"claro"` nem `"escuro"` não passa adiante (antes, uma preferência inválida voltava como veio; nenhum app chama assim, o `lerPreferenciaTema` só devolve tema válido ou `null`).
+- **`gravarPreferenciaTema(storage, preferencia)`** devolve `true` se gravou (ou apagou, com `null`) e `false` com o armazenamento ausente ou bloqueado (aba anônima, cota, política); nunca lança. Quem ignora o retorno, como todos os apps hoje, não muda nada.
+
+  ```js
+  import { lerPreferenciaTema, gravarPreferenciaTema, temaEfetivo, temaDoSistema } from 'onevessel-ui/js/tema-nucleo.js'
+
+  const tema = temaEfetivo(preferencia, temaDoSistema(window))   // sem preferência nenhuma: 'escuro'
+  const gravou = gravarPreferenciaTema(localStorage, 'claro')     // false no modo privativo
+  ```
+
+  **O script do `<head>`** (antes do CSS, para não piscar) não importa módulo: escreve a mesma regra perguntando pelo **claro**, e o resto é escuro. É o que a plataforma já faz:
+
+  ```js
+  var t = v(n) ? n : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro')
+  ```
+
+  Perguntar pelo escuro (`… '(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'`) é o que cai no claro sem preferência. **Acompanhar a troca com a página aberta:** continue ouvindo o `change` de uma das consultas (a troca entre claro e escuro avisa nas duas) e, no aviso, recalcule com `temaDoSistema(window)` em vez de ler o `e.matches`.
+
+- **Item de menu no toque** (`casca.css`): `.ov-menu-item { height: var(--ov-altura-toque); }` no bloco `@media (pointer: coarse)` da casca, em todo menu; antes, só dentro da `.ov-folha-menu` (que continua com a regra dela, em qualquer ponteiro). No computador, 36.
+- **O ✓ na ponta** (`casca.css`): `.ov-menu-item:is([aria-checked="true"], [aria-pressed="true"]) > svg:last-child:not(:first-child) { margin-left: auto; }`, como o atalho (`.ov-tecla`). **A marcação dos apps não muda:** o ✓ é o último `svg` do item, depois do texto, e só existe no marcado (`{marcado && <Check …/>}` na Bordo, no Paradas, na plataforma e no Materiais). Vale com o texto num `span` ou solto, com ou sem ícone na frente; o ícone sozinho (um `svg` só) não se mexe; item sem a marca não muda. Na folha (botões com `aria-pressed`, a Bordo), o mesmo.
+
+  ```html
+  <button class="ov-menu-item" role="menuitemradio" aria-checked="true" type="button">
+    <svg …moon…/><span>Tema escuro</span><svg …check…/>   <!-- o ✓ vai para a ponta -->
+  </button>
+  ```
+
+- **Medido no Chromium** (390px, `pointer: coarse` emulado e não): o ✓ a 10px da borda direita do item (o recuo dele) nos marcados, com o texto em `span`, solto e sem ícone, e na folha; o ícone da frente no mesmo lugar; o `svg` depois do texto de um item sem a marca, junto do texto; o item com 48px no toque e 36 no computador, e o da folha com 48 nos dois. Sem a marca e fora do toque, a mesma geometria do `casca.css` da v3.31.0.
+- **Alteradas pelo nome:** nenhuma regra do CSS muda de valor nem de seletor; nenhum token muda. Nascem `.ov-menu-item:is([aria-checked="true"], [aria-pressed="true"]) > svg:last-child:not(:first-child)`, logo depois do `.ov-menu-item[aria-current="page"] svg`, e, no `@media (pointer: coarse)` da casca, `.ov-menu-item`, logo depois do `.ov-pular`. No `js/tema-nucleo.js`: `gravarPreferenciaTema` passa a devolver um booleano (antes, `undefined`); `temaEfetivo` aceita `"claro"`, `"escuro"`, `null` e nada como segundo argumento (o booleano dá o mesmo de antes); nascem `temaDoSistema`, `CONSULTA_ESCURO` e `CONSULTA_CLARO`. No `.d.ts`, o retorno da gravação, o segundo argumento do `temaEfetivo` e a interface `JanelaDoTema`.
+- **Por que a v3.32.0 é minor:** regras e funções novas; nenhum valor de antes muda (o booleano do `temaEfetivo` dá o mesmo); nenhum `exports` muda.
+- **O que muda na tela dos apps ao adotar:** no toque, todo menu (o ⋮, o seletor de embarcação, o menu da conta) fica com itens de 48px; o ✓ do tema e do navio vai para a ponta onde estava colado ao texto (a Operação do Materiais; nos outros, o `flex-1` do texto já o empurrava, e nada muda). O tema só muda em navegador sem preferência do sistema, e só depois de o app trocar o booleano pelo `temaDoSistema` e o script do `<head>`: passa de claro a escuro.
+- **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app). O que cada um precisa, lido no código de hoje:
+  - **Bordo** (`src/lib/tema.ts`, `src/components/providers/tema-botao.tsx`): no `SCRIPT_TEMA`, trocar `window.matchMedia("${CONSULTA_ESCURO}").matches?"escuro":"claro"` por `window.matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro"` (ou `CONSULTA_CLARO`, importada do pacote); no `tema-botao.tsx`, o `sistemaEscuro()` do `aplicarAgora` vira `temaDoSistema(window)`; o `SeguirTemaDoSistema` continua ouvindo a mesma consulta. O `test/tema.test.mjs` dela, que executa o script e o compara com as funções, ganha o caso "sem preferência" (as duas consultas `false` → escuro). O `CONSULTA_ESCURO` local pode dar lugar ao do pacote.
+  - **Paradas** (`src/hooks/useTheme.js`; `src/lib/tema.js` só repassa o pacote): o estado `sistemaEscuro` vira `sistema`, com `useState(() => temaDoSistema(window))` e, no `change`, `setSistema(temaDoSistema(window))`; o `temaEfetivo(preferencia, sistema)` fica como está. Ele não tem script no `<head>` (o tema entra no primeiro efeito); nada a trocar ali.
+  - **Materiais, Portal** (`index.html`, `src/casca/tema.js`): no script do `<head>`, `…matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro"` vira `…matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro"` (o `bp-tema` claro continua antes do sistema); no `tema.js`, o `sistemaEscuro()` do `temaInicial` e o estado `escuro` do `useTema` viram `temaDoSistema(window)`, como no Paradas. O ✓ do menu já está na ponta pela `.mat-menu-texto` (`flex: 1`); pode largar essa parte da classe local, se quiser.
+  - **Materiais, Operação** (`operacao.html`, `src/operacao/tema.js`): o mesmo do Portal, sem o `bp-tema`. O ✓ do tema, hoje colado ao texto, vai para a ponta só com a tag nova.
+  - **Plataforma** (`src/lib/tema.js`, `index.html`, `sem-conexao.html`): já cai no escuro (pergunta pelo claro no script e no `criarTema`) e o `gravarPreferencia` dela já devolve se gravou, com a mesma regra. A adoção é trocar a cópia pelo pacote (decidido em 30/11: "depois a plataforma adota o `tema-nucleo`"): `lerPreferencia` → `lerPreferenciaTema`, `gravarPreferencia` → `gravarPreferenciaTema`, o `temaEfetivo` local → o do pacote, com `temaDoSistema(janela)` no lugar do `Boolean(consulta?.matches)` (o `sistemaClaro` dela tem o sentido trocado do booleano do pacote: não passe o `matches` do claro ao `temaEfetivo`). Os scripts do `<head>` ficam.
+  - **Todos**: a regra local de 36px no item de menu no toque, se houver, sai (o #50 do Materiais ficou sem regra local, de propósito).
+
 ### Toast com a ação embaixo (v3.31.0)
 
 A regra de 26/11 (`janelas-e-avisos.md`, regra 6, "Toast com ação, onde fica a ação"; registro em `implementacao.md`, "#41 (F4-5.4) em revisão … Toast com ação em tela estreita decidido"): **a ação fica ao lado do texto quando o texto cabe em até duas linhas com a ação ao lado; passou de duas, a ação desce para baixo do texto, alinhada à direita.** A 320px, o "Pedido gerado: Pedido_…xlsx (5 itens)." com "Tirar do carrinho" ficava em 5 linhas numa coluna estreita.
@@ -1038,7 +1082,7 @@ Comportamento sem framework que a Bordo e o Paradas tinham igual, linha a linha 
 | `js/teclas-da-lista.js` | O teclado da Lista de cards (v3.20.0, C10): `acaoDaTeclaNaLista` (↑↓ sem volta, Home, End, Enter, Esc de dentro do card) e `cardDoTab` |
 | `js/menu-nucleo.js` | O teclado do Menu (v3.20.0, bloco D): `acaoDaTeclaNoMenu` (↑↓ com volta, Home, End, Esc devolve ao gatilho, Tab fecha sem prender) |
 | `js/filtro-nucleo.js` | O "+ Filtro" (v3.20.0, bloco D): `menuDoFiltro` (os campos a oferecer, ou o aviso), `TODOS_EM_USO` e `NADA_PARA_FILTRAR` |
-| `js/tema-nucleo.js` | O tema da suíte (v3.26.0, MC17): `CHAVE_TEMA` (`ov-tema`), `lerPreferenciaTema`, `gravarPreferenciaTema`, `temaEfetivo`, `ehTema` e `migrarTemaAntigo` (a chave antiga, o mapa e quais valores migram, do app) |
+| `js/tema-nucleo.js` | O tema da suíte (v3.26.0, MC17): `CHAVE_TEMA` (`ov-tema`), `lerPreferenciaTema`, `gravarPreferenciaTema` (devolve se gravou, desde a v3.32.0), `temaEfetivo`, `ehTema` e `migrarTemaAntigo` (a chave antiga, o mapa e quais valores migram, do app); desde a v3.32.0, `temaDoSistema` (`"claro"`, `"escuro"` ou `null`; sem preferência nenhuma, o tema é o escuro), `CONSULTA_ESCURO` e `CONSULTA_CLARO` |
 | `js/embarcacao-nucleo.js` | O cookie do navio (v3.26.0, MC17): `lerIdDeEmbarcacao`, `embarcacaoDoCookie` (o id num texto de cookies), `cookieDeEmbarcacao` (o texto do `document.cookie`), `OPCOES_DO_COOKIE_EMBARCACAO` (as do `cookies().set` do Next), `idsNoEscopo` e `idNoEscopo`. A regra D4 (qual navio abrir) fica no app |
 | `js/barra-nucleo.js` | A barra inferior do celular (v3.26.0, MC17): `destinosDaBarra(secoes, { foraDoTurno, naBarra })`, `DESTINOS_NA_BARRA` (4) e `SECOES_NA_BARRA` (3) |
 | `js/toast-acao.js` | Onde fica a ação do Toast (v3.31.0): `medirAcaoDoToast(linha)` põe ou tira `data-acao="embaixo"` na `.ov-toast-linha` e devolve a limpeza; `passaDeDuasLinhas`, `MARCA` e `EMBAIXO`. **O único de `js/` com DOM** (recebe o elemento); ver "Toast com a ação embaixo (v3.31.0)" |
@@ -1058,7 +1102,7 @@ import { abaDeDestino } from 'onevessel-ui/js/teclas-das-abas.js'
 import { acaoDaTeclaNaLista, cardDoTab } from 'onevessel-ui/js/teclas-da-lista.js'
 import { acaoDaTeclaNoMenu } from 'onevessel-ui/js/menu-nucleo.js'
 import { menuDoFiltro, TODOS_EM_USO, NADA_PARA_FILTRAR } from 'onevessel-ui/js/filtro-nucleo.js'
-import { lerPreferenciaTema, gravarPreferenciaTema, temaEfetivo } from 'onevessel-ui/js/tema-nucleo.js'
+import { lerPreferenciaTema, gravarPreferenciaTema, temaEfetivo, temaDoSistema } from 'onevessel-ui/js/tema-nucleo.js'
 import { embarcacaoDoCookie, cookieDeEmbarcacao, idNoEscopo } from 'onevessel-ui/js/embarcacao-nucleo.js'
 import { destinosDaBarra } from 'onevessel-ui/js/barra-nucleo.js'
 import { medirAcaoDoToast } from 'onevessel-ui/js/toast-acao.js'
@@ -1089,7 +1133,7 @@ O tema escuro é o padrão e vale sem nenhum atributo. Para o claro, ponha `data
 document.documentElement.dataset.theme = 'claro'
 ```
 
-Guarde a escolha da pessoa e aplique antes da primeira pintura, para a tela não piscar.
+Guarde a escolha da pessoa e aplique antes da primeira pintura, para a tela não piscar. Sem escolha, siga o sistema; **sem preferência do sistema, o escuro** (`temaDoSistema` e `temaEfetivo` do `js/tema-nucleo.js`, desde a v3.32.0; no script do `<head>`, pergunte pelo claro).
 
 O `tokens.css` declara o `color-scheme` junto do tema (v3.10.1): `dark` na raiz e no `[data-theme="escuro"]`, `light` no `[data-theme="claro"]`. É o que faz o navegador pintar os controles nativos (o ícone do calendário e do relógio dos campos de data e hora, a barra de rolagem) para o tema certo. Os apps não repetem isso no CSS deles.
 

@@ -17,7 +17,14 @@ const FIXTURAS_V3260 = {
   'css/tokens.css': 'test/fixtures/tokens-v3.26.0.css',
   'tokens/tokens.json': 'test/fixtures/tokens-v3.26.0.json',
 };
-const url = (p) => new URL(`../${FIXTURAS_V3260[p] ?? p}`, import.meta.url);
+// Desde a v3.32.0, também estes são lidos pelas fixtures da v3.31.0 (os
+// bytes da tag, fixos): o casca.css e o tema-nucleo mudam na v3.32.0.
+const FIXTURAS_V3310 = {
+  'css/casca.css': 'test/fixtures/casca-v3.31.0.css',
+  'js/tema-nucleo.js': 'test/fixtures/tema-nucleo-v3.31.0.js',
+  'js/tema-nucleo.d.ts': 'test/fixtures/tema-nucleo-v3.31.0.d.ts',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3310[p] ?? FIXTURAS_V3260[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -87,7 +94,7 @@ const declarados = (dts) => [...dts.matchAll(/^export declare (?:function|const)
 
 for (const nome of NOVOS) {
   test(`js/${nome}.js exporta exatamente o que o .d.ts declara, sem import e sem DOM, e está em exports`, async () => {
-    const modulo = await import(`../js/${nome}.js`);
+    const modulo = await import(url(`js/${nome}.js`).href);
     const fonte = ler(`js/${nome}.js`).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     assert.deepEqual(Object.keys(modulo).sort(), declarados(ler(`js/${nome}.d.ts`)));
     assert.doesNotMatch(fonte, /^\s*import\s/m, 'nenhum import');

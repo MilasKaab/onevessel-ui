@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { CHAVE_TEMA, ehTema, gravarPreferenciaTema, lerPreferenciaTema, migrarTemaAntigo, temaEfetivo } from "../js/tema-nucleo.js";
+import { CHAVE_TEMA, CONSULTA_CLARO, CONSULTA_ESCURO, ehTema, gravarPreferenciaTema, lerPreferenciaTema, migrarTemaAntigo, temaDoSistema, temaEfetivo } from "../js/tema-nucleo.js";
 
 function armazem(inicial = {}) {
   const m = new Map(Object.entries(inicial));
@@ -95,15 +95,25 @@ test("o mapa não lê o protótipo", () => {
   assert.deepEqual(s.tudo(), {});
 });
 
-test("gravar: claro e escuro gravam; null e o resto apagam", () => {
+test("gravar: claro e escuro gravam; null e o resto apagam; devolve true", () => {
   const s = armazem();
-  gravarPreferenciaTema(s, "escuro");
+  assert.equal(gravarPreferenciaTema(s, "escuro"), true);
   assert.deepEqual(s.tudo(), { "ov-tema": "escuro" });
-  gravarPreferenciaTema(s, null);
+  assert.equal(gravarPreferenciaTema(s, null), true);
   assert.deepEqual(s.tudo(), {});
-  gravarPreferenciaTema(s, "claro");
-  gravarPreferenciaTema(s, "light");
+  assert.equal(gravarPreferenciaTema(s, "claro"), true);
+  assert.equal(gravarPreferenciaTema(s, "light"), true, "apagar também é gravar");
   assert.deepEqual(s.tudo(), {});
+});
+
+test("gravar com o armazenamento ausente ou bloqueado: false, sem lançar (v3.32.0)", () => {
+  for (const s of [bloqueado, null, undefined]) {
+    for (const p of ["claro", "escuro", null]) assert.equal(gravarPreferenciaTema(s, p), false, `${String(s)} ${p}`);
+  }
+  // Só uma das operações falha (cota cheia no setItem): false nela, true na outra.
+  const cheio = { ...armazem(), setItem() { throw new Error("cota"); } };
+  assert.equal(gravarPreferenciaTema(cheio, "claro"), false);
+  assert.equal(gravarPreferenciaTema(cheio, null), true);
 });
 
 test("armazenamento bloqueado ou ausente: null, sem erro", () => {
@@ -114,9 +124,56 @@ test("armazenamento bloqueado ou ausente: null, sem erro", () => {
   }
 });
 
-test("tema efetivo: o escolhido, ou o do sistema", () => {
+test("tema efetivo: o escolhido, ou o do sistema (o booleano de antes, igual)", () => {
   assert.equal(temaEfetivo("claro", true), "claro");
   assert.equal(temaEfetivo("escuro", false), "escuro");
   assert.equal(temaEfetivo(null, true), "escuro");
   assert.equal(temaEfetivo(null, false), "claro");
+});
+
+test("tema efetivo com o tema do sistema (v3.32.0): sem preferência nenhuma, o escuro", () => {
+  for (const pref of ["claro", "escuro"]) {
+    for (const sis of ["claro", "escuro", null, undefined, true, false]) assert.equal(temaEfetivo(pref, sis), pref, `${pref} ${sis}`);
+  }
+  assert.equal(temaEfetivo(null, "claro"), "claro");
+  assert.equal(temaEfetivo(null, "escuro"), "escuro");
+  assert.equal(temaEfetivo(null, null), "escuro", "o sistema não diz");
+  assert.equal(temaEfetivo(null), "escuro", "sem o segundo argumento");
+  assert.equal(temaEfetivo(undefined, undefined), "escuro");
+  assert.equal(temaEfetivo("lilas", null), "escuro", "preferência inválida não passa");
+  assert.equal(temaEfetivo(null, "lilas"), "escuro", "sistema inválido não passa");
+});
+
+// Uma janela falsa: o que cada consulta responde. O matchMedia só funciona
+// chamado como método, como o do navegador (solto, lança Illegal invocation).
+function janelaDe(respostas) {
+  const j = {
+    matchMedia(consulta) {
+      if (this !== j) throw new TypeError("Illegal invocation");
+      return { matches: respostas[consulta] === true };
+    },
+  };
+  return j;
+}
+
+test("as consultas", () => {
+  assert.equal(CONSULTA_ESCURO, "(prefers-color-scheme: dark)");
+  assert.equal(CONSULTA_CLARO, "(prefers-color-scheme: light)");
+});
+
+test("temaDoSistema: escuro, claro, ou null quando o sistema não diz", () => {
+  assert.equal(temaDoSistema(janelaDe({ [CONSULTA_ESCURO]: true })), "escuro");
+  assert.equal(temaDoSistema(janelaDe({ [CONSULTA_CLARO]: true })), "claro");
+  assert.equal(temaDoSistema(janelaDe({})), null, "no-preference, ou navegador sem a consulta");
+  for (const j of [null, undefined, {}, { matchMedia: 1 }]) assert.equal(temaDoSistema(j), null, "sem matchMedia");
+  assert.equal(temaDoSistema({ matchMedia() { throw new Error("x"); } }), null, "matchMedia que lança");
+  assert.equal(temaDoSistema({ matchMedia: () => null }), null, "matchMedia sem resposta");
+});
+
+test("o caminho todo: sem preferência guardada, o sistema; sem o sistema, o escuro", () => {
+  const vazio = armazem();
+  const casos = [[{ [CONSULTA_ESCURO]: true }, "escuro"], [{ [CONSULTA_CLARO]: true }, "claro"], [{}, "escuro"]];
+  for (const [respostas, esperado] of casos) assert.equal(temaEfetivo(lerPreferenciaTema(vazio), temaDoSistema(janelaDe(respostas))), esperado);
+  assert.equal(temaEfetivo(lerPreferenciaTema(vazio), temaDoSistema(undefined)), "escuro", "sem window");
+  assert.equal(temaEfetivo(lerPreferenciaTema(armazem({ "ov-tema": "claro" })), temaDoSistema(janelaDe({}))), "claro");
 });

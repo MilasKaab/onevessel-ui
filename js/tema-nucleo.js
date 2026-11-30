@@ -18,6 +18,10 @@
  * - a chave antiga é apagada sempre que existe, migrando ou não;
  * - toda leitura e escrita em `try/catch`: armazenamento bloqueado (aba
  *   anônima, cota, política) dá `null` e segue o sistema.
+ *
+ * Desde a v3.32.0, sem preferência guardada e sem preferência do sistema o
+ * tema é o escuro (`temaDoSistema` e `temaEfetivo`), e a gravação devolve se
+ * gravou.
  */
 
 export const CHAVE_TEMA = "ov-tema";
@@ -88,25 +92,72 @@ export function lerPreferenciaTema(storage, migracao) {
 
 /**
  * Grava a escolha; `null` (ou qualquer outro valor) volta a seguir o
- * sistema e apaga a chave. Bloqueado, vale enquanto a aba estiver aberta.
+ * sistema e apaga a chave. Devolve se gravou (v3.32.0): `false` com o
+ * armazenamento ausente ou bloqueado, e aí a escolha vale só enquanto a aba
+ * estiver aberta, se o app a guardar na memória. Nunca lança.
  * @param {ArmazenamentoDoTema | null | undefined} storage
  * @param {PreferenciaTema} preferencia
- * @returns {void}
+ * @returns {boolean}
  */
 export function gravarPreferenciaTema(storage, preferencia) {
+  if (!storage) return false;
   try {
-    if (ehTema(preferencia)) storage?.setItem(CHAVE_TEMA, preferencia);
-    else storage?.removeItem(CHAVE_TEMA);
+    if (ehTema(preferencia)) storage.setItem(CHAVE_TEMA, preferencia);
+    else storage.removeItem(CHAVE_TEMA);
+    return true;
   } catch {
-    /* modo privativo: vale enquanto a aba estiver aberta */
+    /* modo privativo, cota, política */
+    return false;
   }
 }
 
+/** A consulta do sistema escuro. */
+export const CONSULTA_ESCURO = "(prefers-color-scheme: dark)";
+/** A consulta do sistema claro. */
+export const CONSULTA_CLARO = "(prefers-color-scheme: light)";
+
 /**
- * O tema que vale: o escolhido, ou o do sistema (`sistemaEscuro`, o
- * `matchMedia("(prefers-color-scheme: dark)").matches` de quem chama).
- * @param {PreferenciaTema} preferencia
- * @param {boolean} sistemaEscuro
+ * O que se usa da janela: só o `matchMedia`, chamado como método (o do
+ * navegador lança se for chamado solto).
+ * @typedef {object} JanelaDoTema
+ * @property {(consulta: string) => { matches: boolean }} [matchMedia]
+ */
+
+/**
+ * O tema do sistema (v3.32.0): `"escuro"`, `"claro"` ou `null` quando o
+ * sistema não diz (navegador sem `matchMedia`, sem suporte a
+ * `prefers-color-scheme`, ou `no-preference`). Lê as duas consultas, porque
+ * o `false` de uma só não separa o claro do "sem preferência". Passe a
+ * janela (`window`), não o `matchMedia` solto.
+ * @param {JanelaDoTema | null | undefined} janela
+ * @returns {PreferenciaTema}
+ */
+export function temaDoSistema(janela) {
+  try {
+    if (typeof janela?.matchMedia !== "function") return null;
+    if (janela.matchMedia(CONSULTA_ESCURO)?.matches) return "escuro";
+    if (janela.matchMedia(CONSULTA_CLARO)?.matches) return "claro";
+  } catch {
+    /* matchMedia que falha: o sistema não disse nada */
+  }
+  return null;
+}
+
+/**
+ * O tema que vale: o escolhido; senão, o do sistema; e, sem preferência
+ * nenhuma, o **escuro** (o livro: "tema escuro por padrão").
+ *
+ * `sistema` é o `temaDoSistema(window)` (`"claro"`, `"escuro"` ou `null`).
+ * A forma de antes da v3.32.0, um booleano (o
+ * `matchMedia("(prefers-color-scheme: dark)").matches`), continua valendo
+ * igual: `true` é escuro e `false` é claro; ela não sabe dizer "sem
+ * preferência", e por isso cai no claro. Sem o segundo argumento, escuro.
+ * @param {PreferenciaTema | undefined} preferencia
+ * @param {PreferenciaTema | boolean | undefined} [sistema]
  * @returns {Tema}
  */
-export const temaEfetivo = (preferencia, sistemaEscuro) => preferencia ?? (sistemaEscuro ? "escuro" : "claro");
+export function temaEfetivo(preferencia, sistema) {
+  if (ehTema(preferencia)) return preferencia;
+  if (ehTema(sistema)) return sistema;
+  return sistema === false ? "claro" : "escuro";
+}

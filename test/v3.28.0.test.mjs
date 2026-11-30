@@ -22,7 +22,14 @@ const FIXTURAS_V3280 = {
   'css/controles.css': 'test/fixtures/controles-v3.28.0.css',
   'css/janelas.css': 'test/fixtures/janelas-v3.29.0.css',
 };
-const url = (p) => new URL(`../${FIXTURAS_V3280[p] ?? p}`, import.meta.url);
+// Desde a v3.32.0, também estes são lidos pelas fixtures da v3.31.0 (os
+// bytes da tag, fixos): o casca.css e o tema-nucleo mudam na v3.32.0.
+const FIXTURAS_V3310 = {
+  'css/casca.css': 'test/fixtures/casca-v3.31.0.css',
+  'js/tema-nucleo.js': 'test/fixtures/tema-nucleo-v3.31.0.js',
+  'js/tema-nucleo.d.ts': 'test/fixtures/tema-nucleo-v3.31.0.d.ts',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3310[p] ?? FIXTURAS_V3280[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));

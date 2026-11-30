@@ -2228,6 +2228,42 @@
   </div>
 </section>
 
+<section class="menu-marca-ex">
+  <h2 class="ov-titulo-1">Menu: 48px no toque e o ✓ na ponta (v3.32.0)</h2>
+  <p class="ov-legenda">Desde a v3.32.0, todo <code class="ov-codigo">.ov-menu-item</code> tem 48px no toque (<code class="ov-codigo">pointer: coarse</code>), não só o da folha; no computador, 36. No item marcado (<code class="ov-codigo">menuitemradio</code> com <code class="ov-codigo">aria-checked="true"</code>, ou <code class="ov-codigo">aria-pressed="true"</code> na folha), o ✓ que o app põe depois do texto vai para a ponta direita, com o texto num <code class="ov-codigo">span</code> ou solto. O ícone sozinho não se mexe. Dados fictícios.</p>
+    <p class="ov-rotulo moldura-rotulo">Menu com a opção marcada · tema escuro</p>
+    <div class="controles-moldura" data-theme="escuro">
+      <div class="ov-menu" role="menu" aria-label="Conta" style="width: 280px">
+        <div class="ov-menu-grupo" aria-hidden="true">Tema</div>
+        <button class="ov-menu-item" role="menuitemradio" aria-checked="false" type="button"><i data-icone="monitor"></i><span>Tema do sistema</span></button>
+        <button class="ov-menu-item" role="menuitemradio" aria-checked="false" type="button"><i data-icone="sun"></i><span>Tema claro</span></button>
+        <button class="ov-menu-item" role="menuitemradio" aria-checked="true" type="button"><i data-icone="moon"></i><span>Tema escuro</span><i data-icone="check"></i></button>
+        <div class="ov-menu-sep" role="separator"></div>
+        <div class="ov-menu-grupo" aria-hidden="true">Navio</div>
+        <button class="ov-menu-item" role="menuitemradio" aria-checked="true" type="button"><i data-icone="anchor"></i>BRAM Power<i data-icone="check"></i></button>
+        <button class="ov-menu-item" role="menuitemradio" aria-checked="false" type="button"><i data-icone="anchor"></i>BRAM Horizon</button>
+        <div class="ov-menu-sep" role="separator"></div>
+        <button class="ov-menu-item" role="menuitem" type="button"><i data-icone="log-in"></i>Sair</button>
+      </div>
+    </div>
+
+    <p class="ov-rotulo moldura-rotulo">Menu com a opção marcada · tema claro</p>
+    <div class="controles-moldura" data-theme="claro">
+      <div class="ov-menu" role="menu" aria-label="Conta" style="width: 280px">
+        <div class="ov-menu-grupo" aria-hidden="true">Tema</div>
+        <button class="ov-menu-item" role="menuitemradio" aria-checked="false" type="button"><i data-icone="monitor"></i><span>Tema do sistema</span></button>
+        <button class="ov-menu-item" role="menuitemradio" aria-checked="false" type="button"><i data-icone="sun"></i><span>Tema claro</span></button>
+        <button class="ov-menu-item" role="menuitemradio" aria-checked="true" type="button"><i data-icone="moon"></i><span>Tema escuro</span><i data-icone="check"></i></button>
+        <div class="ov-menu-sep" role="separator"></div>
+        <div class="ov-menu-grupo" aria-hidden="true">Navio</div>
+        <button class="ov-menu-item" role="menuitemradio" aria-checked="true" type="button"><i data-icone="anchor"></i>BRAM Power<i data-icone="check"></i></button>
+        <button class="ov-menu-item" role="menuitemradio" aria-checked="false" type="button"><i data-icone="anchor"></i>BRAM Horizon</button>
+        <div class="ov-menu-sep" role="separator"></div>
+        <button class="ov-menu-item" role="menuitem" type="button"><i data-icone="log-in"></i>Sair</button>
+      </div>
+    </div>
+</section>
+
 <script type="module">
   // Glifos Lucide (traço 2, currentColor) para a amostra da casca. O semáforo
   // é o do Paradas, com a geometria do livro da marca.
@@ -2271,6 +2307,10 @@
     'panel-left-open': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>',
     'circle-help': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
     plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    monitor: '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   }
   for (const el of document.querySelectorAll('i[data-icone]')) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')

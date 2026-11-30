@@ -17,7 +17,14 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.32.0, também estes são lidos pelas fixtures da v3.31.0 (os
+// bytes da tag, fixos): o casca.css e o tema-nucleo mudam na v3.32.0.
+const FIXTURAS_V3310 = {
+  'css/casca.css': 'test/fixtures/casca-v3.31.0.css',
+  'js/tema-nucleo.js': 'test/fixtures/tema-nucleo-v3.31.0.js',
+  'js/tema-nucleo.d.ts': 'test/fixtures/tema-nucleo-v3.31.0.d.ts',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3310[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -150,12 +157,11 @@ test('medirAcaoDoToast sem linha, ou sem ação, ou sem texto: não faz nada e d
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.31.0 com o export novo depois do barra-nucleo; README com a tag, a seção, a marcação, a função e o React', () => {
-  assert.equal(pacote.version, '3.31.0');
+// Desde a v3.32.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com o export novo depois do barra-nucleo; README com a seção, a marcação, a função e o React', () => {
   const lista = Object.keys(pacote.exports);
   assert.equal(lista.length, 33);
   assert.equal(lista[lista.indexOf('./js/toast-acao.js') - 1], './js/barra-nucleo.js');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.31\.0"/);
   assert.match(leiame, /### Toast com a ação embaixo \(v3\.31\.0\)/);
   assert.match(leiame, /\*\*Alteradas pelo nome:\*\* nenhuma regra muda de valor nem de seletor; nenhum token muda/);
   assert.match(leiame, /\*\*Por que a v3\.31\.0 é minor:\*\*/);

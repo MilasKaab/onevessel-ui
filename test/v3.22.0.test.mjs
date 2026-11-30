@@ -39,7 +39,14 @@ const FIXTURAS_V3260 = {
   'css/controles.css': 'test/fixtures/controles-v3.26.0.css',
   'css/tokens.css': 'test/fixtures/tokens-v3.26.0.css',
 };
-const url = (p) => new URL(`../${DA_V3243[p] ?? FIXTURAS_V3260[p] ?? p}`, import.meta.url);
+// Desde a v3.32.0, também estes são lidos pelas fixtures da v3.31.0 (os
+// bytes da tag, fixos): o casca.css e o tema-nucleo mudam na v3.32.0.
+const FIXTURAS_V3310 = {
+  'css/casca.css': 'test/fixtures/casca-v3.31.0.css',
+  'js/tema-nucleo.js': 'test/fixtures/tema-nucleo-v3.31.0.js',
+  'js/tema-nucleo.d.ts': 'test/fixtures/tema-nucleo-v3.31.0.d.ts',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3310[p] ?? DA_V3243[p] ?? FIXTURAS_V3260[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const NOMES = ['casca', 'telas'];

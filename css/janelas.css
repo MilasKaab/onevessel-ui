@@ -213,13 +213,12 @@
 @keyframes ovEntraDaDireita { from { transform: translateX(100%); } to { transform: none; } }
 
 /* ---------- Título de seção da Gaveta e da Folha (v3.30.0) ---------- */
-/* A única caixa alta do livro fora das siglas (26/11): 11/16, peso 700,
-   letras espaçadas, na cor secundária (6,58:1 sobre a elevada no escuro,
-   7,28:1 no claro). Vale para qualquer elemento (h2, h3, div). O texto vai
-   em caixa normal no HTML e só o CSS põe em maiúsculas: o leitor de tela não
-   soletra, e a busca e a cópia seguem com o texto de verdade. A distância
-   de cima é do app (no .ov-painel-corpo, o gap). */
-.ov-titulo-secao { margin: 0 0 var(--ov-esp-2); font: 700 11px/16px var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ov-texto-secundario); }
+/* Desde a v3.33.0 (livro, 07/12), no rotulo (12/16, peso 500), sem caixa
+   alta e sem letras espaçadas: os 11px ficavam abaixo do mínimo do livro.
+   Na cor secundária, como antes (6,58:1 sobre a elevada no escuro, 7,28:1
+   no claro). Vale para qualquer elemento (h2, h3, div). A distância de
+   cima é do app (no .ov-painel-corpo, o gap). */
+.ov-titulo-secao { margin: 0 0 var(--ov-esp-2); font: var(--ov-fonte-rotulo); color: var(--ov-texto-secundario); }
 
 /* Abaixo de 768px vira Folha móvel pelo próprio CSS: cheia por padrão (com
    campo), de 90% e com alça com data-altura="detalhe" (sem campo, C21). A

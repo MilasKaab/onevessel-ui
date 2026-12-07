@@ -22,6 +22,9 @@
   .moldura .ov-lateral { height: 100%; }
   .moldura .ov-conteudo { overflow-y: auto; }
   .moldura-rotulo { margin: 0 0 var(--ov-esp-2); }
+  /* Nome de classe, atributo ou token no texto: na fonte do texto, com
+     algarismos tabulares (v3.33.0; sem isso o navegador põe o code em mono). */
+  code { font: inherit; font-variant-numeric: tabular-nums; }
   .menu-aberto { position: absolute; z-index: var(--ov-z-menu); }
   .janelas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(680px, 100%), 1fr)); gap: var(--ov-esp-4); }
   .janelas .moldura { height: 400px; }
@@ -160,6 +163,14 @@
   .toast-acao-faixa[data-largura="computador"] { width: 440px; }
   .toast-acao-faixa .ov-legenda { margin: 0 0 var(--ov-esp-2); }
   .toast-acao-faixa .ov-toasts { position: static; transform: none; width: auto; }
+  /* Tipografia sem monoespaçada (v3.33.0). A .app-sublinha faz o que a base
+     de um app costuma fazer (Materiais): sublinha todo link e o hover; o
+     a.ov-btn do pacote não sublinha em estado nenhum. Sem força (:where), como
+     a base de um app. */
+  .tipografia-ex { padding: 0 var(--ov-esp-6) var(--ov-esp-8); }
+  .tipografia-ex > h2 { margin: 0 0 var(--ov-esp-4); }
+  .tipografia-ex .controles-moldura + .moldura-rotulo { margin-top: var(--ov-esp-6); }
+  :where(.app-sublinha) a, :where(.app-sublinha) a:hover { text-decoration: underline; }
   .topo { display: flex; align-items: center; justify-content: space-between; gap: var(--ov-esp-4); padding: var(--ov-esp-4) var(--ov-esp-6); border-bottom: 1px solid var(--ov-borda); }
 </style>
 </head>
@@ -181,7 +192,7 @@
 
   <section class="secao">
     <h2 class="ov-titulo-1" id="exemplo-inicio" tabindex="-1">Casca</h2>
-    <p class="ov-legenda">Mude a largura da janela: lateral de 240px a partir de 1024px, recolhida em 56px de 768 a 1023px, e cabeçalho com barra inferior abaixo de 768px. A partir de 1024px, o botão no rodapé da lateral, depois do filete, recolhe e expande (v3.15.0; com texto desde a v3.15.1): a escolha fica no aparelho, em <code class="ov-codigo">ov-lateral</code>, e vale para as duas cascas. Desde a v3.19.0 a conta mora só na barra superior a partir de 768px (C26, L8): o rodapé da lateral fica só com o Recolher. Com o foco por teclado (Tab) na moldura, aparece primeiro o "Pular para o conteúdo" (<code class="ov-codigo">.ov-pular</code>), que leva ao h1 da tela.</p>
+    <p class="ov-legenda">Mude a largura da janela: lateral de 240px a partir de 1024px, recolhida em 56px de 768 a 1023px, e cabeçalho com barra inferior abaixo de 768px. A partir de 1024px, o botão no rodapé da lateral, depois do filete, recolhe e expande (v3.15.0; com texto desde a v3.15.1): a escolha fica no aparelho, em <code>ov-lateral</code>, e vale para as duas cascas. Desde a v3.19.0 a conta mora só na barra superior a partir de 768px (C26, L8): o rodapé da lateral fica só com o Recolher. Com o foco por teclado (Tab) na moldura, aparece primeiro o "Pular para o conteúdo" (<code>.ov-pular</code>), que leva ao h1 da tela.</p>
 
     <p class="ov-rotulo moldura-rotulo">Bordo · tema escuro · vários navios (seletor com seta)</p>
     <div class="moldura" data-theme="escuro">
@@ -373,7 +384,7 @@
       <p>Corpo padrão: 22 de 49 leitos ocupados no convés principal.</p>
       <p class="ov-legenda">Legenda: atualizado há 4 minutos.</p>
       <p class="ov-rotulo">Rótulo de campo</p>
-      <p class="ov-codigo">materiais.estoque.contagens.aprovar</p>
+      <p class="ov-tnum">Código e identificador, na fonte do sistema com algarismos tabulares: materiais.estoque.contagens.aprovar · 10.325135</p>
     </div>
   </section>
 
@@ -964,7 +975,7 @@
 
 <section class="largura">
   <h2 class="ov-titulo-1">Largura da tela</h2>
-  <p class="ov-legenda">Fora da coluna de 1280px desta página, para a diferença aparecer. Cada tela declara a largura: <code class="ov-codigo">data-largura="larga"</code> nas telas de lista ou grade, até <code class="ov-codigo">--ov-conteudo-largo</code> (1864px), e o nome da tabela perde o teto de 320px a partir de 1024px; sem o atributo, o teto de leitura de 1280px. Recolher a lateral dá à tela larga o espaço da lateral; a de 1280 só cresce se a janela for estreita. Abaixo de 1024px as duas são iguais (v3.16.0).</p>
+  <p class="ov-legenda">Fora da coluna de 1280px desta página, para a diferença aparecer. Cada tela declara a largura: <code>data-largura="larga"</code> nas telas de lista ou grade, até <code>--ov-conteudo-largo</code> (1864px), e o nome da tabela perde o teto de 320px a partir de 1024px; sem o atributo, o teto de leitura de 1280px. Recolher a lateral dá à tela larga o espaço da lateral; a de 1280 só cresce se a janela for estreita. Abaixo de 1024px as duas são iguais (v3.16.0).</p>
 
     <p class="ov-rotulo moldura-rotulo">Tela larga · tema escuro · Pessoas (lista)</p>
     <div class="moldura" data-theme="escuro">
@@ -1100,8 +1111,8 @@
 
 <section class="foco">
   <h2 class="ov-titulo-1">Modo foco</h2>
-  <p class="ov-legenda">A partir de 1024px, com <code class="ov-codigo">data-painel="foco"</code> no contêiner da lista e do painel, e só enquanto o painel está aberto: a lista fica numa coluna de 360px com as colunas marcadas com <code class="ov-codigo">data-principal</code> (aqui Nome e Estado), o texto das linhas que não estão abertas em <code class="ov-codigo">--ov-texto-secundario</code> (volta com o mouse e o foco), e o painel em primeiro plano com a largura que sobra (mínimo 520px), a altura toda abaixo da barra superior e os Detalhes em colunas de no mínimo 280px. Sem véu. Abaixo de 1024px nada muda: o painel é a Folha móvel. Dados fictícios (v3.17.0).</p>
-  <p class="ov-legenda">Entre 1024 e 1279px de janela, abrir o painel recolhe a lateral sozinha e fechar volta ao estado de antes; se a lateral for reaberta com o painel aberto, fica aberta até fechar. A partir de 1280px nada muda. Nas duas primeiras molduras, o x fecha o painel, uma linha o abre e as setas trocam de registro (<code class="ov-codigo">lateralNoFoco</code>, v3.23.0).</p>
+  <p class="ov-legenda">A partir de 1024px, com <code>data-painel="foco"</code> no contêiner da lista e do painel, e só enquanto o painel está aberto: a lista fica numa coluna de 360px com as colunas marcadas com <code>data-principal</code> (aqui Nome e Estado), o texto das linhas que não estão abertas em <code>--ov-texto-secundario</code> (volta com o mouse e o foco), e o painel em primeiro plano com a largura que sobra (mínimo 520px), a altura toda abaixo da barra superior e os Detalhes em colunas de no mínimo 280px. Sem véu. Abaixo de 1024px nada muda: o painel é a Folha móvel. Dados fictícios (v3.17.0).</p>
+  <p class="ov-legenda">Entre 1024 e 1279px de janela, abrir o painel recolhe a lateral sozinha e fechar volta ao estado de antes; se a lateral for reaberta com o painel aberto, fica aberta até fechar. A partir de 1280px nada muda. Nas duas primeiras molduras, o x fecha o painel, uma linha o abre e as setas trocam de registro (<code>lateralNoFoco</code>, v3.23.0).</p>
 
     <p class="ov-rotulo moldura-rotulo">Modo foco · tema escuro · painel aberto</p>
     <div class="moldura" data-theme="escuro">
@@ -1311,7 +1322,7 @@
 
 <section class="visoes-grandes">
   <h2 class="ov-titulo-1">Visões grandes</h2>
-  <p class="ov-legenda">A divisão principal da tela, com <code class="ov-codigo">data-tamanho="grande"</code> no <code class="ov-codigo">.ov-visoes</code>: partes iguais num controle com cara de cartão, 64px e 56 no controle estreito, presa sob a barra superior ao rolar (role a moldura). Com 400px de controle ou mais, o <code class="ov-codigo">.ov-rotulo</code> por extenso, numa linha abaixo; abaixo disso (no celular, ou numa coluna estreita: veja a seção seguinte), só o número (<code class="ov-codigo">.ov-tnum</code>), desde a v3.18.1 pela largura do controle. O filtro abaixo (Todas / Com alerta) fica nas visões normais. Mesmo teclado das visões (setas, no app). Dados fictícios (v3.18.0).</p>
+  <p class="ov-legenda">A divisão principal da tela, com <code>data-tamanho="grande"</code> no <code>.ov-visoes</code>: partes iguais num controle com cara de cartão, 64px e 56 no controle estreito, presa sob a barra superior ao rolar (role a moldura). Com 400px de controle ou mais, o <code>.ov-rotulo</code> por extenso, numa linha abaixo; abaixo disso (no celular, ou numa coluna estreita: veja a seção seguinte), só o número (<code>.ov-tnum</code>), desde a v3.18.1 pela largura do controle. O filtro abaixo (Todas / Com alerta) fica nas visões normais. Mesmo teclado das visões (setas, no app). Dados fictícios (v3.18.0).</p>
 
     <p class="ov-rotulo moldura-rotulo">Visões grandes · tema escuro · Atividades planejadas selecionada</p>
     <div class="moldura" data-theme="escuro">
@@ -1418,7 +1429,7 @@
 
 <section class="visoes-coluna">
   <h2 class="ov-titulo-1">Visões grandes numa coluna estreita</h2>
-  <p class="ov-legenda">Desde a v3.18.1 a troca do subtítulo pelo número (e a altura 64/56) olha a largura do próprio controle (<code class="ov-codigo">@container</code>), não a da janela: abaixo de 400px de controle (duas visões de 200), o número e 56px, mesmo numa janela larga. Aqui a lista tem 232px, como no Paradas a 1024 com o painel aberto (~115px por visão), ao lado de um painel simulado. Presa sob a barra ao rolar, como antes. Dados fictícios (v3.18.1).</p>
+  <p class="ov-legenda">Desde a v3.18.1 a troca do subtítulo pelo número (e a altura 64/56) olha a largura do próprio controle (<code>@container</code>), não a da janela: abaixo de 400px de controle (duas visões de 200), o número e 56px, mesmo numa janela larga. Aqui a lista tem 232px, como no Paradas a 1024 com o painel aberto (~115px por visão), ao lado de um painel simulado. Presa sob a barra ao rolar, como antes. Dados fictícios (v3.18.1).</p>
 
     <p class="ov-rotulo moldura-rotulo">Visões grandes numa coluna de 232px · tema escuro · Planejadas selecionada</p>
     <div class="moldura" data-theme="escuro">
@@ -1487,7 +1498,7 @@
 
 <section class="acao-linha">
   <h2 class="ov-titulo-1">Ação da linha</h2>
-  <p class="ov-legenda">Desde a v3.18.2, o botão ou link da célula que faz o mesmo que clicar na linha leva <code class="ov-codigo">data-abre-linha</code> e não sublinha, nem no hover, mesmo com o <code class="ov-codigo">hover:underline</code> do app. O link que leva a outro lugar (o anexo) não leva o atributo e continua sublinhando. Dados fictícios (v3.18.2).</p>
+  <p class="ov-legenda">Desde a v3.18.2, o botão ou link da célula que faz o mesmo que clicar na linha leva <code>data-abre-linha</code> e não sublinha, nem no hover, mesmo com o <code>hover:underline</code> do app. O link que leva a outro lugar (o anexo) não leva o atributo e continua sublinhando. Dados fictícios (v3.18.2).</p>
 
     <p class="ov-rotulo moldura-rotulo">Ação da linha · tema escuro · passe o mouse no nome e no link</p>
     <div class="controles-moldura" data-theme="escuro">
@@ -1516,7 +1527,7 @@
 
 <section class="registros">
   <h2 class="ov-titulo-1">Tabela de registros</h2>
-  <p class="ov-legenda">Desde a v3.21.0: o cabeçalho ordenável é um <code class="ov-codigo">button.ov-ordenar</code> dentro do <code class="ov-codigo">th</code> com <code class="ov-codigo">aria-sort</code> (clique para ordenar e inverter; a ordem é do app); a segunda linha da célula é a <code class="ov-codigo">.ov-celula-sub</code>; a linha com <code class="ov-codigo">[data-abre-linha]</code> tem a mão em toda parte, menos no checkbox e no ⋮. Entre 768 e 1023px, Documentos sai (<code class="ov-codigo">data-some-no-tablet</code>); abaixo de 768px vira a lista do celular, com a segunda linha visível (o ⋮ fica fora dela, pelo app). Dados fictícios.</p>
+  <p class="ov-legenda">Desde a v3.21.0: o cabeçalho ordenável é um <code>button.ov-ordenar</code> dentro do <code>th</code> com <code>aria-sort</code> (clique para ordenar e inverter; a ordem é do app); a segunda linha da célula é a <code>.ov-celula-sub</code>; a linha com <code>[data-abre-linha]</code> tem a mão em toda parte, menos no checkbox e no ⋮. Entre 768 e 1023px, Documentos sai (<code>data-some-no-tablet</code>); abaixo de 768px vira a lista do celular, com a segunda linha visível (o ⋮ fica fora dela, pelo app). Dados fictícios.</p>
 
     <p class="ov-rotulo moldura-rotulo">Tabela de registros · tema escuro · por Nome, crescente</p>
     <div class="controles-moldura" data-theme="escuro">
@@ -1547,7 +1558,7 @@
 
 <section class="atencao-menu">
   <h2 class="ov-titulo-1">"Atenção" na nota e item de menu desabilitado</h2>
-  <p class="ov-legenda">Desde a v3.22.0: no indicador em alerta com nota, o <code class="ov-codigo">.ov-indicador-alerta</code> vai dentro da <code class="ov-codigo">.ov-indicador-nota</code>, no fim; a nota vira flex, o texto quebra à esquerda e o "Atenção" fica à direita, na última linha (uma linha, três linhas). Sem nota, ele continua no rótulo. O "Atenção" é <code class="ov-codigo">ov-destaque-texto</code>. No menu, o item <code class="ov-codigo">aria-disabled="true"</code> (normal e de perigo) em terciário, sem opacidade e sem o vermelho do perigo, sem o realce do hover, com o anel inteiro no foco, focável pelas setas, com o motivo no <code class="ov-codigo">title</code> e, no toque, escrito abaixo (<code class="ov-codigo">.ov-motivo</code>). Dados fictícios.</p>
+  <p class="ov-legenda">Desde a v3.22.0: no indicador em alerta com nota, o <code>.ov-indicador-alerta</code> vai dentro da <code>.ov-indicador-nota</code>, no fim; a nota vira flex, o texto quebra à esquerda e o "Atenção" fica à direita, na última linha (uma linha, três linhas). Sem nota, ele continua no rótulo. O "Atenção" é <code>ov-destaque-texto</code>. No menu, o item <code>aria-disabled="true"</code> (normal e de perigo) em terciário, sem opacidade e sem o vermelho do perigo, sem o realce do hover, com o anel inteiro no foco, focável pelas setas, com o motivo no <code>title</code> e, no toque, escrito abaixo (<code>.ov-motivo</code>). Dados fictícios.</p>
 
     <p class="ov-rotulo moldura-rotulo">"Atenção" na nota e item de menu desabilitado · tema escuro</p>
     <div class="controles-moldura" data-theme="escuro">
@@ -1588,7 +1599,7 @@
 
 <section class="linha-campos">
   <h2 class="ov-titulo-1">Botão na linha de campos e Salvando esmaecido</h2>
-  <p class="ov-legenda">Desde a v3.24.0 (TP4): o <code class="ov-codigo">.ov-campo-com-botao</code> põe o botão ao lado do campo com a altura dele (44 ao lado do campo, 36 ao lado do campo de linha, 48 no toque; o botão de ícone quadrado), topo com topo; o rótulo fica acima e o erro abaixo, fora da linha, e não movem o botão; ao lado do textarea, o botão fica no topo. O "Salvando…" (<code class="ov-codigo">aria-busy="true"</code>) fica esmaecido como o desabilitado (0,6), sem <code class="ov-codigo">disabled</code>: continua focável e o anel do foco fica inteiro (Tab até ele). Na última linha, o Salvando das três variantes e, ao lado, o desabilitado, para comparar. Dados fictícios.</p>
+  <p class="ov-legenda">Desde a v3.24.0 (TP4): o <code>.ov-campo-com-botao</code> põe o botão ao lado do campo com a altura dele (44 ao lado do campo, 36 ao lado do campo de linha, 48 no toque; o botão de ícone quadrado), topo com topo; o rótulo fica acima e o erro abaixo, fora da linha, e não movem o botão; ao lado do textarea, o botão fica no topo. O "Salvando…" (<code>aria-busy="true"</code>) fica esmaecido como o desabilitado (0,6), sem <code>disabled</code>: continua focável e o anel do foco fica inteiro (Tab até ele). Na última linha, o Salvando das três variantes e, ao lado, o desabilitado, para comparar. Dados fictícios.</p>
 
     <p class="ov-rotulo moldura-rotulo">Botão na linha de campos e Salvando · tema escuro</p>
     <div class="controles-moldura" data-theme="escuro">
@@ -1723,9 +1734,9 @@
 
 <section class="gaveta-ex">
   <h2 class="ov-titulo-1">Gaveta e o ícone do botão (v3.27.0)</h2>
-  <p class="ov-legenda">A Gaveta (<code class="ov-codigo">.ov-gaveta</code>, ML7): modal, encostada à direita, 520px (<code class="ov-codigo">--ov-gaveta</code>), altura toda, sem raio, entrando da direita; o véu do pacote, sem desfoque. O miolo é o do Painel lateral (<code class="ov-codigo">.ov-painel-cab</code>, <code class="ov-codigo">.ov-painel-corpo</code>, <code class="ov-codigo">.ov-dados</code>), e o rodapé (<code class="ov-codigo">.ov-gaveta-rodape</code>) é opcional: Cancelar antes, os dois à direita. Abaixo de 768px vira Folha pelo próprio CSS: cheia, ou de 90% com alça com <code class="ov-codigo">data-altura="detalhe"</code> (sem campo). Na última moldura, três <code class="ov-codigo">.ov-btn</code> com ícone numa grade <code class="ov-codigo">repeat(3, minmax(0, 1fr))</code> (RP3): o ícone não encolhe mais; a 420px o rótulo mais longo passa da borda do botão, e a largura é do app. Cada moldura faz o papel da tela. Dados fictícios.</p>
+  <p class="ov-legenda">A Gaveta (<code>.ov-gaveta</code>, ML7): modal, encostada à direita, 520px (<code>--ov-gaveta</code>), altura toda, sem raio, entrando da direita; o véu do pacote, sem desfoque. O miolo é o do Painel lateral (<code>.ov-painel-cab</code>, <code>.ov-painel-corpo</code>, <code>.ov-dados</code>), e o rodapé (<code>.ov-gaveta-rodape</code>) é opcional: Cancelar antes, os dois à direita. Abaixo de 768px vira Folha pelo próprio CSS: cheia, ou de 90% com alça com <code>data-altura="detalhe"</code> (sem campo). Na última moldura, três <code>.ov-btn</code> com ícone numa grade <code>repeat(3, minmax(0, 1fr))</code> (RP3): o ícone não encolhe mais; a 420px o rótulo mais longo passa da borda do botão, e a largura é do app. Cada moldura faz o papel da tela. Dados fictícios.</p>
 
-    <p class="ov-rotulo moldura-rotulo">Gaveta sem rodapé, só leitura · tema escuro · abaixo de 768px, folha de 90% com alça (<code class="ov-codigo">data-altura="detalhe"</code>)</p>
+    <p class="ov-rotulo moldura-rotulo">Gaveta sem rodapé, só leitura · tema escuro · abaixo de 768px, folha de 90% com alça (<code>data-altura="detalhe"</code>)</p>
     <div class="moldura" data-theme="escuro">
       <div class="janelas-lista">Lista de requisições…</div>
       <div class="ov-veu"></div>
@@ -1789,7 +1800,7 @@
         <button class="ov-btn ov-btn-secundario" type="button"><i data-icone="x"></i>Cancelar atividade</button>
       </div>
     </div>
-    <p class="ov-rotulo moldura-rotulo">Gaveta sem rodapé, só leitura · tema claro · abaixo de 768px, folha de 90% com alça (<code class="ov-codigo">data-altura="detalhe"</code>)</p>
+    <p class="ov-rotulo moldura-rotulo">Gaveta sem rodapé, só leitura · tema claro · abaixo de 768px, folha de 90% com alça (<code>data-altura="detalhe"</code>)</p>
     <div class="moldura" data-theme="claro">
       <div class="janelas-lista">Lista de requisições…</div>
       <div class="ov-veu"></div>
@@ -1857,9 +1868,9 @@
 
 <section class="gaveta-ex titulo-secao-ex">
   <h2 class="ov-titulo-1">Título de seção da Gaveta e da Folha (v3.30.0)</h2>
-  <p class="ov-legenda">O título de seção (<code class="ov-codigo">.ov-titulo-secao</code>): 11/16, peso 700, letras espaçadas (<code class="ov-codigo">.12em</code>), na cor secundária, com 8px embaixo. É a única caixa alta do livro fora das siglas, e só dentro de Gaveta ou Folha. Vale para qualquer elemento (h2, h3, div); o texto vai em caixa normal no HTML (<code class="ov-codigo">&lt;h3 class="ov-titulo-secao"&gt;Informações principais&lt;/h3&gt;</code>) e só o CSS põe em maiúsculas. Dados fictícios.</p>
+  <p class="ov-legenda">O título de seção (<code>.ov-titulo-secao</code>): desde a v3.33.0 no rótulo (12/16, peso 500), sem caixa alta e sem letras espaçadas, na cor secundária, com 8px embaixo (até a v3.32.0, 11/16, peso 700, em maiúsculas pelo CSS). Vale para qualquer elemento (h2, h3, div). Dados fictícios.</p>
 
-    <p class="ov-rotulo moldura-rotulo">Gaveta com títulos de seção · tema escuro · abaixo de 768px, folha de 90% com alça (<code class="ov-codigo">data-altura="detalhe"</code>)</p>
+    <p class="ov-rotulo moldura-rotulo">Gaveta com títulos de seção · tema escuro · abaixo de 768px, folha de 90% com alça (<code>data-altura="detalhe"</code>)</p>
     <div class="moldura" data-theme="escuro">
       <div class="janelas-lista">Lista de requisições…</div>
       <div class="ov-veu"></div>
@@ -1886,7 +1897,7 @@
         </div>
       </div>
     </div>
-    <p class="ov-rotulo moldura-rotulo">Gaveta com títulos de seção · tema claro · abaixo de 768px, folha de 90% com alça (<code class="ov-codigo">data-altura="detalhe"</code>)</p>
+    <p class="ov-rotulo moldura-rotulo">Gaveta com títulos de seção · tema claro · abaixo de 768px, folha de 90% com alça (<code>data-altura="detalhe"</code>)</p>
     <div class="moldura" data-theme="claro">
       <div class="janelas-lista">Lista de requisições…</div>
       <div class="ov-veu"></div>
@@ -1917,7 +1928,7 @@
 
 <section class="interruptor-ex">
   <h2 class="ov-titulo-1">Interruptor e o pé do Diálogo que quebra (v3.28.0; interruptor revisto na v3.29.0)</h2>
-  <p class="ov-legenda">O interruptor (<code class="ov-codigo">.ov-interruptor</code>, MJ18) liga e desliga o ativo/inativo de um cadastro, gravando na hora. É um <code class="ov-codigo">&lt;button role="switch"&gt;</code> com o nome fixo no <code class="ov-codigo">aria-label</code> e o estado no <code class="ov-codigo">aria-checked</code>; o trilho e a palavra são <code class="ov-codigo">aria-hidden</code>, e a palavra é do app. 36 &times; 20 no computador, 44 &times; 24 no toque (alvo de 48). Desde a v3.29.0 a palavra vem antes do trilho, alinhada à direita, e o trilho termina na borda direita da linha, como os outros valores; o apagado é <code class="ov-codigo">aria-disabled</code> (recebe o foco) e o motivo fica na linha de baixo, à direita, sob o controle. Aqui o clique só troca o <code class="ov-codigo">aria-checked</code> e a palavra (o papel do app); no apagado, mostra o motivo (<code class="ov-codigo">data-visivel="true"</code>). No Diálogo de confirmação, quando os dois botões não cabem lado a lado, a ação vai para cima e o Cancelar embaixo, os dois com a largura toda (MJ22). Dados fictícios.</p>
+  <p class="ov-legenda">O interruptor (<code>.ov-interruptor</code>, MJ18) liga e desliga o ativo/inativo de um cadastro, gravando na hora. É um <code>&lt;button role="switch"&gt;</code> com o nome fixo no <code>aria-label</code> e o estado no <code>aria-checked</code>; o trilho e a palavra são <code>aria-hidden</code>, e a palavra é do app. 36 &times; 20 no computador, 44 &times; 24 no toque (alvo de 48). Desde a v3.29.0 a palavra vem antes do trilho, alinhada à direita, e o trilho termina na borda direita da linha, como os outros valores; o apagado é <code>aria-disabled</code> (recebe o foco) e o motivo fica na linha de baixo, à direita, sob o controle. Aqui o clique só troca o <code>aria-checked</code> e a palavra (o papel do app); no apagado, mostra o motivo (<code>data-visivel="true"</code>). No Diálogo de confirmação, quando os dois botões não cabem lado a lado, a ação vai para cima e o Cancelar embaixo, os dois com a largura toda (MJ22). Dados fictícios.</p>
 
     <p class="ov-rotulo moldura-rotulo">Interruptor · tema escuro</p>
     <div class="controles-moldura" data-theme="escuro">
@@ -1935,13 +1946,13 @@
             <div><dt>Saldo</dt><dd>0 un</dd></div>
             <div><dt>Situação</dt><dd><button type="button" role="switch" class="ov-interruptor" aria-checked="false" aria-label="Ativo"><span class="ov-interruptor-palavra" aria-hidden="true">Inativo</span><span class="ov-interruptor-trilho" aria-hidden="true"></span></button></dd></div>
           </dl>
-          <p class="ov-legenda">Gravando (<code class="ov-codigo">aria-busy</code>)</p>
+          <p class="ov-legenda">Gravando (<code>aria-busy</code>)</p>
           <dl class="ov-dados painel-interruptor">
             <div><dt>Endereço</dt><dd>CV-P1-E5</dd></div>
             <div><dt>Saldo</dt><dd>0 un</dd></div>
             <div><dt>Situação</dt><dd><button type="button" role="switch" class="ov-interruptor" aria-checked="false" aria-label="Ativo" aria-busy="true"><span class="ov-interruptor-palavra" aria-hidden="true">Inativo</span><span class="ov-interruptor-trilho" aria-hidden="true"></span></button></dd></div>
           </dl>
-          <p class="ov-legenda">Apagado pela regra (<code class="ov-codigo">aria-disabled</code>; motivo no <code class="ov-codigo">title</code> e sob o controle: no toque, sempre; no computador, ao clicar ou apertar Espaço)</p>
+          <p class="ov-legenda">Apagado pela regra (<code>aria-disabled</code>; motivo no <code>title</code> e sob o controle: no toque, sempre; no computador, ao clicar ou apertar Espaço)</p>
           <dl class="ov-dados painel-interruptor">
             <div><dt>Endereço</dt><dd>CV-P1</dd></div>
             <div><dt>Saldo</dt><dd>—</dd></div>
@@ -1961,13 +1972,13 @@
             <div><dt>Saldo</dt><dd>0 un</dd></div>
             <div><dt>Situação</dt><dd><button type="button" role="switch" class="ov-interruptor" aria-checked="false" aria-label="Ativo"><span class="ov-interruptor-palavra" aria-hidden="true">Inativo</span><span class="ov-interruptor-trilho" aria-hidden="true"></span></button></dd></div>
           </dl>
-          <p class="ov-legenda">Gravando (<code class="ov-codigo">aria-busy</code>)</p>
+          <p class="ov-legenda">Gravando (<code>aria-busy</code>)</p>
           <dl class="ov-dados painel-interruptor">
             <div><dt>Endereço</dt><dd>CV-P1-E5</dd></div>
             <div><dt>Saldo</dt><dd>0 un</dd></div>
             <div><dt>Situação</dt><dd><button type="button" role="switch" class="ov-interruptor" aria-checked="false" aria-label="Ativo" aria-busy="true"><span class="ov-interruptor-palavra" aria-hidden="true">Inativo</span><span class="ov-interruptor-trilho" aria-hidden="true"></span></button></dd></div>
           </dl>
-          <p class="ov-legenda">Apagado pela regra (<code class="ov-codigo">aria-disabled</code>; motivo no <code class="ov-codigo">title</code> e sob o controle: no toque, sempre; no computador, ao clicar ou apertar Espaço)</p>
+          <p class="ov-legenda">Apagado pela regra (<code>aria-disabled</code>; motivo no <code>title</code> e sob o controle: no toque, sempre; no computador, ao clicar ou apertar Espaço)</p>
           <dl class="ov-dados painel-interruptor">
             <div><dt>Endereço</dt><dd>CV-P1</dd></div>
             <div><dt>Saldo</dt><dd>—</dd></div>
@@ -2004,13 +2015,13 @@
             <div><dt>Saldo</dt><dd>0 un</dd></div>
             <div><dt>Situação</dt><dd><button type="button" role="switch" class="ov-interruptor" aria-checked="false" aria-label="Ativo"><span class="ov-interruptor-palavra" aria-hidden="true">Inativo</span><span class="ov-interruptor-trilho" aria-hidden="true"></span></button></dd></div>
           </dl>
-          <p class="ov-legenda">Gravando (<code class="ov-codigo">aria-busy</code>)</p>
+          <p class="ov-legenda">Gravando (<code>aria-busy</code>)</p>
           <dl class="ov-dados painel-interruptor">
             <div><dt>Endereço</dt><dd>CV-P1-E5</dd></div>
             <div><dt>Saldo</dt><dd>0 un</dd></div>
             <div><dt>Situação</dt><dd><button type="button" role="switch" class="ov-interruptor" aria-checked="false" aria-label="Ativo" aria-busy="true"><span class="ov-interruptor-palavra" aria-hidden="true">Inativo</span><span class="ov-interruptor-trilho" aria-hidden="true"></span></button></dd></div>
           </dl>
-          <p class="ov-legenda">Apagado pela regra (<code class="ov-codigo">aria-disabled</code>; motivo no <code class="ov-codigo">title</code> e sob o controle: no toque, sempre; no computador, ao clicar ou apertar Espaço)</p>
+          <p class="ov-legenda">Apagado pela regra (<code>aria-disabled</code>; motivo no <code>title</code> e sob o controle: no toque, sempre; no computador, ao clicar ou apertar Espaço)</p>
           <dl class="ov-dados painel-interruptor">
             <div><dt>Endereço</dt><dd>CV-P1</dd></div>
             <div><dt>Saldo</dt><dd>—</dd></div>
@@ -2030,13 +2041,13 @@
             <div><dt>Saldo</dt><dd>0 un</dd></div>
             <div><dt>Situação</dt><dd><button type="button" role="switch" class="ov-interruptor" aria-checked="false" aria-label="Ativo"><span class="ov-interruptor-palavra" aria-hidden="true">Inativo</span><span class="ov-interruptor-trilho" aria-hidden="true"></span></button></dd></div>
           </dl>
-          <p class="ov-legenda">Gravando (<code class="ov-codigo">aria-busy</code>)</p>
+          <p class="ov-legenda">Gravando (<code>aria-busy</code>)</p>
           <dl class="ov-dados painel-interruptor">
             <div><dt>Endereço</dt><dd>CV-P1-E5</dd></div>
             <div><dt>Saldo</dt><dd>0 un</dd></div>
             <div><dt>Situação</dt><dd><button type="button" role="switch" class="ov-interruptor" aria-checked="false" aria-label="Ativo" aria-busy="true"><span class="ov-interruptor-palavra" aria-hidden="true">Inativo</span><span class="ov-interruptor-trilho" aria-hidden="true"></span></button></dd></div>
           </dl>
-          <p class="ov-legenda">Apagado pela regra (<code class="ov-codigo">aria-disabled</code>; motivo no <code class="ov-codigo">title</code> e sob o controle: no toque, sempre; no computador, ao clicar ou apertar Espaço)</p>
+          <p class="ov-legenda">Apagado pela regra (<code>aria-disabled</code>; motivo no <code>title</code> e sob o controle: no toque, sempre; no computador, ao clicar ou apertar Espaço)</p>
           <dl class="ov-dados painel-interruptor">
             <div><dt>Endereço</dt><dd>CV-P1</dd></div>
             <div><dt>Saldo</dt><dd>—</dd></div>
@@ -2094,7 +2105,7 @@
 
 <section class="toast-acao-ex">
   <h2 class="ov-titulo-1">Toast com a ação embaixo (v3.31.0)</h2>
-  <p class="ov-legenda">A ação fica ao lado do texto quando ele cabe em até duas linhas com ela ao lado; passou de duas, desce para baixo do texto, alinhada à direita (<code class="ov-codigo">data-acao="embaixo"</code> na <code class="ov-codigo">.ov-toast-linha</code>, posto pela medida do <code class="ov-codigo">js/toast-acao.js</code>, ligada nesta página). O texto vai no <code class="ov-codigo">.ov-toast-texto</code> e quebra em qualquer ponto. O X de dispensar (<code class="ov-codigo">data-dispensar</code>) fica no alto. Cada coluna tem a largura da pilha naquela tela (a <code class="ov-codigo">.ov-toasts</code> sai da posição fixa só aqui); "Trocar os textos" troca o texto de todos e a medida refaz. Dados fictícios.</p>
+  <p class="ov-legenda">A ação fica ao lado do texto quando ele cabe em até duas linhas com ela ao lado; passou de duas, desce para baixo do texto, alinhada à direita (<code>data-acao="embaixo"</code> na <code>.ov-toast-linha</code>, posto pela medida do <code>js/toast-acao.js</code>, ligada nesta página). O texto vai no <code>.ov-toast-texto</code> e quebra em qualquer ponto. O X de dispensar (<code>data-dispensar</code>) fica no alto. Cada coluna tem a largura da pilha naquela tela (a <code>.ov-toasts</code> sai da posição fixa só aqui); "Trocar os textos" troca o texto de todos e a medida refaz. Dados fictícios.</p>
   <p><button class="ov-btn ov-btn-secundario" type="button" id="toast-acao-trocar">Trocar os textos</button></p>
   <p class="ov-rotulo moldura-rotulo">Tema escuro</p>
   <div class="controles-moldura" data-theme="escuro">
@@ -2230,7 +2241,7 @@
 
 <section class="menu-marca-ex">
   <h2 class="ov-titulo-1">Menu: 48px no toque e o ✓ na ponta (v3.32.0)</h2>
-  <p class="ov-legenda">Desde a v3.32.0, todo <code class="ov-codigo">.ov-menu-item</code> tem 48px no toque (<code class="ov-codigo">pointer: coarse</code>), não só o da folha; no computador, 36. No item marcado (<code class="ov-codigo">menuitemradio</code> com <code class="ov-codigo">aria-checked="true"</code>, ou <code class="ov-codigo">aria-pressed="true"</code> na folha), o ✓ que o app põe depois do texto vai para a ponta direita, com o texto num <code class="ov-codigo">span</code> ou solto. O ícone sozinho não se mexe. Dados fictícios.</p>
+  <p class="ov-legenda">Desde a v3.32.0, todo <code>.ov-menu-item</code> tem 48px no toque (<code>pointer: coarse</code>), não só o da folha; no computador, 36. No item marcado (<code>menuitemradio</code> com <code>aria-checked="true"</code>, ou <code>aria-pressed="true"</code> na folha), o ✓ que o app põe depois do texto vai para a ponta direita, com o texto num <code>span</code> ou solto. O ícone sozinho não se mexe. Dados fictícios.</p>
     <p class="ov-rotulo moldura-rotulo">Menu com a opção marcada · tema escuro</p>
     <div class="controles-moldura" data-theme="escuro">
       <div class="ov-menu" role="menu" aria-label="Conta" style="width: 280px">
@@ -2260,6 +2271,31 @@
         <button class="ov-menu-item" role="menuitemradio" aria-checked="false" type="button"><i data-icone="anchor"></i>BRAM Horizon</button>
         <div class="ov-menu-sep" role="separator"></div>
         <button class="ov-menu-item" role="menuitem" type="button"><i data-icone="log-in"></i>Sair</button>
+      </div>
+    </div>
+</section>
+
+<section class="tipografia-ex">
+  <h2 class="ov-titulo-1">Link com .ov-btn sem sublinhado (v3.33.0)</h2>
+  <p class="ov-legenda">Desde a v3.33.0, todo <code>a.ov-btn</code> fica sem sublinhado, também no hover e no foco, mesmo quando a base do app sublinha os links. O link de texto continua com o que o app decidir.</p>
+
+    <p class="ov-rotulo moldura-rotulo">Link com cara de botão numa base que sublinha links · tema escuro</p>
+    <div class="controles-moldura app-sublinha" data-theme="escuro">
+      <div class="linha">
+        <a class="ov-btn ov-btn-primario" href="#">Abrir requisição</a>
+        <a class="ov-btn ov-btn-secundario" href="#"><i data-icone="printer"></i>Página de impressão</a>
+        <a class="ov-btn ov-btn-fantasma" href="#">Ver tudo</a>
+        <a href="#">Link de texto (sublinhado pela base do app)</a>
+      </div>
+    </div>
+
+    <p class="ov-rotulo moldura-rotulo">Link com cara de botão numa base que sublinha links · tema claro</p>
+    <div class="controles-moldura app-sublinha" data-theme="claro">
+      <div class="linha">
+        <a class="ov-btn ov-btn-primario" href="#">Abrir requisição</a>
+        <a class="ov-btn ov-btn-secundario" href="#"><i data-icone="printer"></i>Página de impressão</a>
+        <a class="ov-btn ov-btn-fantasma" href="#">Ver tudo</a>
+        <a href="#">Link de texto (sublinhado pela base do app)</a>
       </div>
     </div>
 </section>
@@ -2494,7 +2530,7 @@
     .map(
       (n) => `<div class="cartao amostra">
         <span class="quadro" style="background: var(--${n})"></span>
-        <span><code class="ov-codigo">--${n}</code><br><span class="ov-legenda" data-valor="${n}"></span></span>
+        <span><code>--${n}</code><br><span class="ov-legenda" data-valor="${n}"></span></span>
       </div>`
     )
     .join('')

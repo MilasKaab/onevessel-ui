@@ -30,6 +30,9 @@
 .ov-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--ov-altura-controle); padding: 0 14px; border-radius: var(--ov-raio-md); border: 1px solid transparent; font: 500 14px/20px var(--font-sans); white-space: nowrap; cursor: pointer; transition: background-color .12s, color .12s, border-color .12s; }
 /* Desabilitado a .6 (v3.19, C13; era .45): o motivo vai no title e, no
    toque, escrito abaixo do botão (.ov-motivo). */
+/* Link com cara de botão (v3.33.0): nunca sublinhado, nem no hover nem no
+   foco, mesmo quando a base do app sublinha os links. */
+a.ov-btn, a.ov-btn:hover, a.ov-btn:focus-visible { text-decoration: none; }
 .ov-btn:disabled { opacity: .6; cursor: not-allowed; }
 /* Salvando (v3.19, C13): o botão não fica desabilitado nem muda de
    variante; o app põe aria-busy="true", troca o rótulo pelo gerúndio com as

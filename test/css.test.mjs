@@ -10,7 +10,20 @@ import { readFileSync } from 'node:fs';
 
 import { problemasDeBase, regras, semComentario, seletores } from '../scripts/css-regras.mjs';
 
-const ler = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+// Desde a v3.33.0, estes são lidos pelas fixtures da v3.32.0 (os bytes da
+// tag, fixos): a tipografia sem mono muda os CSS, os tokens e o preset.
+const FIXTURAS_V3320 = {
+  'css/onevessel.css': 'test/fixtures/onevessel-v3.32.0.css',
+  'css/casca.css': 'test/fixtures/casca-v3.32.0.css',
+  'css/janelas.css': 'test/fixtures/janelas-v3.32.0.css',
+  'css/telas.css': 'test/fixtures/telas-v3.32.0.css',
+  'css/controles.css': 'test/fixtures/controles-v3.32.0.css',
+  'css/tokens.css': 'test/fixtures/tokens-v3.32.0.css',
+  'css/fontes.css': 'test/fixtures/fontes-v3.32.0.css',
+  'tokens/tokens.json': 'test/fixtures/tokens-v3.32.0.json',
+  'tailwind/preset.js': 'test/fixtures/preset-v3.32.0.js',
+};
+const ler = (p) => readFileSync(new URL(`../${FIXTURAS_V3320[p] ?? p}`, import.meta.url), 'utf8');
 const casca = ler('css/casca.css');
 const janelas = ler('css/janelas.css');
 const telas = ler('css/telas.css');

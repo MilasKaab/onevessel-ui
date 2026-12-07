@@ -194,11 +194,13 @@ a.ov-indicador:hover { background-image: linear-gradient(var(--ov-linha-hover), 
      </a>
    Item sem link: div.ov-pendencia, sem a seta e sem CSS próprio; o realce
    e o anel de foco continuam só no a. Identificador, contexto e seta em
-   ov-texto-terciario, a cor de metadado. */
+   ov-texto-terciario, a cor de metadado. O identificador, desde a v3.33.0,
+   no rotulo da fonte do sistema com algarismos tabulares (era mono), no
+   peso 400 de antes: é metadado, não leva o 500 do rotulo. */
 .ov-pendencia-estado { flex: 0 0 88px; }
 .ov-pendencia-texto { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
 .ov-pendencia-titulo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-.ov-pendencia-id { margin-right: 8px; font-weight: 400; font-size: 12px; line-height: 16px; font-family: var(--font-mono); color: var(--ov-texto-terciario); }
+.ov-pendencia-id { margin-right: 8px; font: var(--ov-fonte-rotulo); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ov-texto-terciario); }
 .ov-pendencia-contexto { font-size: 12px; line-height: 16px; color: var(--ov-texto-terciario); }
 .ov-pendencia-seta { flex: 0 0 auto; color: var(--ov-texto-terciario); }
 @media (pointer: coarse) {

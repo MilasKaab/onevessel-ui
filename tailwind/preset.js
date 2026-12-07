@@ -55,7 +55,8 @@ module.exports = {
       boxShadow: semPrefixo(tokens.shadow.tokens, 'ov-sombra-'),
       zIndex: semPrefixo(tokens.zIndex.tokens, 'ov-z-'),
       // Sai do tokens.json para não divergir dele: interface na fonte do
-      // sistema, `font-rel-sans`/`font-rel-mono` (IBM Plex) no que é impresso.
+      // sistema, `font-rel-sans` (IBM Plex Sans) no que é impresso. Desde a
+      // v3.33.0 sem mono: nem `font-mono` do pacote nem `text-codigo`.
       fontFamily: Object.fromEntries(
         Object.entries(tokens.type.families).map(([nome, pilha]) => [
           nome,

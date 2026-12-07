@@ -23,7 +23,20 @@ const FIXTURAS_V3310 = {
   'js/tema-nucleo.js': 'test/fixtures/tema-nucleo-v3.31.0.js',
   'js/tema-nucleo.d.ts': 'test/fixtures/tema-nucleo-v3.31.0.d.ts',
 };
-const url = (p) => new URL(`../${FIXTURAS_V3310[p] ?? FIXTURAS_V3300[p] ?? p}`, import.meta.url);
+// Desde a v3.33.0, estes são lidos pelas fixtures da v3.32.0 (os bytes da
+// tag, fixos): a tipografia sem mono muda os CSS, os tokens e o preset.
+const FIXTURAS_V3320 = {
+  'css/onevessel.css': 'test/fixtures/onevessel-v3.32.0.css',
+  'css/casca.css': 'test/fixtures/casca-v3.32.0.css',
+  'css/janelas.css': 'test/fixtures/janelas-v3.32.0.css',
+  'css/telas.css': 'test/fixtures/telas-v3.32.0.css',
+  'css/controles.css': 'test/fixtures/controles-v3.32.0.css',
+  'css/tokens.css': 'test/fixtures/tokens-v3.32.0.css',
+  'css/fontes.css': 'test/fixtures/fontes-v3.32.0.css',
+  'tokens/tokens.json': 'test/fixtures/tokens-v3.32.0.json',
+  'tailwind/preset.js': 'test/fixtures/preset-v3.32.0.js',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3310[p] ?? FIXTURAS_V3300[p] ?? FIXTURAS_V3320[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -180,7 +193,9 @@ const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 const TIPOS = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const servir = () => new Promise((resolve) => {
   const servidor = createServer((pedido, resposta) => {
-    const caminho = normalize(join(RAIZ, decodeURIComponent(new URL(pedido.url, 'http://x').pathname)));
+    // Desde a v3.33.0, o servidor entrega os arquivos pelo mesmo mapa do url():
+    // o janelas.css da medida é o da tag v3.32.0 (o título de seção mudou).
+    const caminho = normalize(fileURLToPath(url(decodeURIComponent(new URL(pedido.url, 'http://x').pathname).replace(/^\//, ''))));
     if (!caminho.startsWith(RAIZ) || !existsSync(caminho)) { resposta.writeHead(404); resposta.end(); return; }
     resposta.writeHead(200, { 'content-type': TIPOS[extname(caminho)] ?? 'application/octet-stream' });
     resposta.end(readFileSync(caminho));

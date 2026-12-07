@@ -8,7 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ler = (caminho) => readFileSync(resolve(raiz, caminho), 'utf8');
-const tokens = ler('css/tokens.css');
+// Desde a v3.33.0, o tokens.css é lido pela fixture da v3.32.0 (os bytes da
+// tag, fixos): a tipografia sem mono tira três variáveis dele.
+const tokens = ler('test/fixtures/tokens-v3.32.0.css');
 
 // Seletor da regra -> valores de color-scheme declarados nela.
 const regras = [...tokens.matchAll(/([^{}]+)\{([^}]*)\}/g)].map((m) => ({

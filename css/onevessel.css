@@ -1,5 +1,5 @@
 /* OneVessel — folha de componentes compartilhada (v3.12).
-   Depende de tokens.css (--ov-*, --font-sans, --font-mono, --font-rel-sans).
+   Depende de tokens.css (--ov-*, --font-sans, --font-rel-sans).
    Traz a casca (casca.css, com o .ov-estado), as janelas (janelas.css:
    Diálogo, Toast, Painel lateral, rodapé e alturas da folha, .ov-btn-perigo),
    as telas (telas.css: tipografia, cartão e indicadores, Precisa de você,
@@ -11,7 +11,9 @@
    das telas, como estavam.
    Desde a v3.10.0, as .rel-* moram em relatorio.css; a impressão (@media
    print, @page com nome) fica em impressao.css, só nas rotas de relatório.
-   Interface na fonte do sistema; o que é impresso (.rel-*) em IBM Plex.
+   Interface na fonte do sistema; o que é impresso (.rel-*) em IBM Plex Sans.
+   Desde a v3.33.0, nenhuma monoespaçada (livro, 07/12): a .ov-codigo saiu;
+   código e identificador vão na fonte do sistema com .ov-tnum.
    Tema: [data-theme="claro"] na raiz; sem atributo = escuro. */
 @import url("./casca.css");
 @import url("./janelas.css");
@@ -27,7 +29,6 @@ a:hover { color: var(--ov-acao-hover); }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--ov-foco); outline-offset: 2px; }
 .ov-tnum { font-variant-numeric: tabular-nums; }
-.ov-codigo { font: 400 13px/20px var(--font-mono); }
 .ov-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 

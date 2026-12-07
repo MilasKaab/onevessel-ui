@@ -20,7 +20,20 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.33.0, estes são lidos pelas fixtures da v3.32.0 (os bytes da
+// tag, fixos): a tipografia sem mono muda os CSS, os tokens e o preset.
+const FIXTURAS_V3320 = {
+  'css/onevessel.css': 'test/fixtures/onevessel-v3.32.0.css',
+  'css/casca.css': 'test/fixtures/casca-v3.32.0.css',
+  'css/janelas.css': 'test/fixtures/janelas-v3.32.0.css',
+  'css/telas.css': 'test/fixtures/telas-v3.32.0.css',
+  'css/controles.css': 'test/fixtures/controles-v3.32.0.css',
+  'css/tokens.css': 'test/fixtures/tokens-v3.32.0.css',
+  'css/fontes.css': 'test/fixtures/fontes-v3.32.0.css',
+  'tokens/tokens.json': 'test/fixtures/tokens-v3.32.0.json',
+  'tailwind/preset.js': 'test/fixtures/preset-v3.32.0.js',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3320[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -188,10 +201,9 @@ test('sem preferência do sistema, o escuro: o caminho novo, e o booleano de ant
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.32.0, com os mesmos exports; README com a tag, a seção, a API e a adoção de cada app', () => {
-  assert.equal(pacote.version, '3.32.0');
+// Desde a v3.33.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com os mesmos exports; README com a seção, a API e a adoção de cada app', () => {
   assert.equal(Object.keys(pacote.exports).length, 33, 'nenhum export novo');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.32\.0"/);
   assert.match(leiame, /### Tema escuro sem preferência do sistema e o menu no toque \(v3\.32\.0\)/);
   assert.match(leiame, /\*\*Alteradas pelo nome:\*\*/);
   assert.match(leiame, /\*\*Por que a v3\.32\.0 é minor:\*\*/);

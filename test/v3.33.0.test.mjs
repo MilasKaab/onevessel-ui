@@ -3,7 +3,7 @@
 // 1. nenhuma monoespaçada: saem --font-mono, --font-rel-mono,
 //    --ov-fonte-codigo, a .ov-codigo, o "mono" e o "rel-mono" do tokens.json
 //    (e do preset, que lê dele), o grupo "Código" e a IBM Plex Mono
-//    (woff2 e @font-face); .ov-pendencia-id e .ov-tecla no rotulo da fonte
+//    (woff2 e @font-face); .ov-pendencia-id (peso 400) e .ov-tecla no rotulo da fonte
 //    do sistema com tabular-nums;
 // 2. .ov-titulo-secao no rotulo, sem caixa alta e sem letter-spacing;
 // 3. a.ov-btn sem sublinhado, no hover e no foco também;
@@ -74,9 +74,10 @@ test('as declarações das alteradas e das novas', () => {
   assert.deepEqual(declaracoesEm(ler('css/telas.css'), '', '.ov-pendencia-id'), [
     'margin-right: 8px',
     'font: var(--ov-fonte-rotulo)',
+    'font-weight: 400',
     'font-variant-numeric: tabular-nums',
     'color: var(--ov-texto-terciario)',
-  ], 'margem e cor de antes; rotulo da fonte do sistema, tabular');
+  ], 'margem, cor e peso 400 de antes (metadado); rotulo da fonte do sistema, tabular');
   const tecla = declaracoesEm(ler('css/casca.css'), '', '.ov-tecla');
   const teclaAntes = declaracoesEm(ler('test/fixtures/casca-v3.32.0.css'), '', '.ov-tecla');
   assert.deepEqual(tecla.filter((d) => !d.startsWith('font')), teclaAntes.filter((d) => !d.startsWith('font')), 'a caixa da tecla não muda');
@@ -340,7 +341,7 @@ test('medido no exemplo: nenhuma fonte mono nem tamanho fora da escala em texto 
       assert.equal(m.altura, 20, 'a caixa da tecla continua com 20px');
     }
     assert.ok(r.id.length >= 2);
-    for (const m of r.id) assert.deepEqual(m.fonte, ['12px', '16px', '500', 'normal', 'none', 'tabular-nums']);
+    for (const m of r.id) assert.deepEqual(m.fonte, ['12px', '16px', '400', 'normal', 'none', 'tabular-nums'], 'peso 400: metadado');
     assert.equal(r.titulo.length, 4);
     for (const m of r.titulo) assert.deepEqual(m.fonte, ['12px', '16px', '500', 'normal', 'none', 'normal']);
     for (const m of [...r.tecla, ...r.id, ...r.titulo]) assert.match(m.familia, /^ui-sans-serif/);

@@ -206,6 +206,31 @@ a.ov-indicador:hover { background-image: linear-gradient(var(--ov-linha-hover), 
 @media (pointer: coarse) {
   .ov-pendencias-ver-tudo { height: var(--ov-altura-toque); margin-top: -12px; margin-bottom: -12px; }
 }
+/* Abaixo de 768px (v3.34.0): o título e o "Ver tudo" na primeira linha (o
+   "Ver tudo" à direita, pela margem automática dele), e as tags descem
+   para a segunda, à esquerda. Antes, os três dividiam a linha e "Precisa
+   de você" quebrava em três. Só a ordem visual muda (order): no HTML e no
+   Tab, as tags continuam antes do "Ver tudo". O título é o primeiro filho
+   do cabeçalho (a ordem do contêiner, acima); a quebra de linha (::after)
+   só existe quando há tag depois dele. Sem tag nem "Ver tudo", nada muda. */
+@media (max-width: 767px) {
+  .ov-pendencias-cab { flex-wrap: wrap; row-gap: 8px; }
+  .ov-pendencias-cab > :first-child { order: -2; flex: 1 1 auto; min-width: 0; }
+  /* O item (v3.34.0, variante A, decidida pelo Salim em 09/12): o título
+     quebra em até duas linhas (reticências só no fim da segunda) e o
+     estado vira só o ponto, numa coluna de 8px. A palavra continua no
+     HTML, cortada pelo overflow (não é display: none nem tamanho 0), e o
+     leitor de tela a lê. EXCEÇÃO REGISTRADA à regra "estado nunca só por
+     cor" (livro-da-marca e componentes, Pendências), só nesta caixa e só
+     no celular. Motivo: a 375px a coluna de 88px da palavra deixava ao
+     título menos da metade da linha, e ele cortava na primeira; aqui a
+     legenda das cores são as tags do cabeçalho ("Urgente 2",
+     "Atenção 3"), e o ponto e o filete repetem a cor delas. */
+  .ov-pendencia-estado { flex: 0 0 8px; gap: 0; overflow: hidden; }
+  .ov-pendencia-titulo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
+  .ov-pendencias-cab > .ov-pendencias-ver-tudo { order: -1; }
+  .ov-pendencias-cab:has(> :nth-child(2):not(.ov-pendencias-ver-tudo))::after { content: ""; order: -1; flex: 0 0 100%; }
+}
 
 /* ---------- Tabela ---------- */
 .ov-tabela { width: 100%; border-collapse: collapse; }
@@ -346,7 +371,7 @@ a.ov-indicador:hover { background-image: linear-gradient(var(--ov-linha-hover), 
 /* ---------- Abaixo de 768px: lista de linhas do celular ---------- */
 /* A .ov-tabela com uma célula td.nome vira lista: linha de 64px ou mais, o
    nome em cima, em 16px, e as outras células numa linha de legenda,
-   separadas por "·". O cabeçalho sai da tela e continua para o leitor de
+   separadas por "·" (que nunca começa linha). O cabeçalho sai da tela e continua para o leitor de
    tela. A célula com .ov-check fica à esquerda, no meio da linha. A marcação
    é a do computador; a .nome na célula do nome já era a classe da coluna.
    Tabela sem td.nome (as da plataforma até a v3.6) fica como estava: rola de
@@ -360,7 +385,15 @@ a.ov-indicador:hover { background-image: linear-gradient(var(--ov-linha-hover), 
   .ov-tabela:has(td.nome) td { display: block; height: auto; padding: 0; border-bottom: 0; white-space: normal; }
   .ov-tabela:has(td.nome) td:empty { display: none; }
   .ov-tabela:has(td.nome) td.nome { order: -1; flex: 1 0 100%; min-width: 0; max-width: none; white-space: nowrap; font: var(--ov-fonte-corpo-grande); font-weight: 500; color: var(--ov-texto); }
-  .ov-tabela:has(td.nome) td:not(.nome, :empty, :has(.ov-check)) ~ td:not(.nome, :empty, :has(.ov-check))::before { content: "·"; content: "·" / ""; padding: 0 6px; }
+  /* O "·" vai preso ao fim da célula anterior (v3.34.0; era o ::before da
+     seguinte e, quando a linha quebrava, abria a linha de baixo). Sem
+     espaço entre o texto e o ::after, não há quebra entre os dois: o "·"
+     pode fechar uma linha, nunca abri-la. Leva "·" a célula que tem depois
+     dela outra célula que aparece na lista (nem o nome, nem vazia, nem
+     .ov-fora-do-celular). A caixa de seleção vem antes do nome; o :has()
+     não aceita outro :has() dentro, por isso ela não entra no teste de
+     quem vem depois. */
+  .ov-tabela:has(td.nome) td:not(.nome, :empty, :has(.ov-check)):has(~ td:not(.nome, :empty, .ov-fora-do-celular))::after { content: "·"; content: "·" / ""; padding: 0 6px; }
   .ov-tabela:has(td.nome) tbody tr:has(.ov-check) { padding-left: 46px; }
   .ov-tabela:has(td.nome) td:has(.ov-check) { position: absolute; left: 16px; top: 50%; display: flex; transform: translateY(-50%); }
   .ov-tabela:has(td.nome) .ov-so-no-celular { display: inline; }

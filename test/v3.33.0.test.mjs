@@ -22,7 +22,13 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.34.0, estes são lidos pelas fixtures da v3.33.0 (os bytes da
+// tag, fixos): as correções do celular mudam a casca e as telas.
+const FIXTURAS_V3330 = {
+  'css/casca.css': 'test/fixtures/casca-v3.33.0.css',
+  'css/telas.css': 'test/fixtures/telas-v3.33.0.css',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3330[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -266,10 +272,9 @@ test('relatorio, impressao e previa com os bytes da v3.32.0; nenhum CSS nem js n
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.33.0 com os mesmos exports; README com a tag, a seção, o que sai e o que usar, as exceções e a adoção', () => {
-  assert.equal(pacote.version, '3.33.0');
+// Desde a v3.34.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com os mesmos exports; README com a seção, o que sai e o que usar, as exceções e a adoção', () => {
   assert.equal(Object.keys(pacote.exports).length, 33, 'nenhum export muda');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.33\.0"/);
   assert.match(leiame, /### Tipografia sem monoespaçada \(v3\.33\.0\)/);
   assert.match(leiame, /\*\*Alteradas pelo nome:\*\*/);
   assert.match(leiame, /\*\*Por que a v3\.33\.0 é minor:\*\*/);

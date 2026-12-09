@@ -171,6 +171,17 @@
   .tipografia-ex > h2 { margin: 0 0 var(--ov-esp-4); }
   .tipografia-ex .controles-moldura + .moldura-rotulo { margin-top: var(--ov-esp-6); }
   :where(.app-sublinha) a, :where(.app-sublinha) a:hover { text-decoration: underline; }
+  /* Correções do celular (v3.34.0). Abaixo de 768px a moldura encosta nas
+     bordas da janela e o cartão fica com a largura de um app (343px a 375),
+     com a margem de 16px da .ov-tela. */
+  .celular-ex { padding: 0 var(--ov-esp-6) var(--ov-esp-8); }
+  .celular-ex > h2 { margin: 0 0 var(--ov-esp-4); }
+  .celular-ex .controles-moldura + .moldura-rotulo { margin-top: var(--ov-esp-6); }
+  .celular-ex .ov-cartao:has(> .ov-tabela) { overflow-x: auto; }
+  @media (max-width: 767px) {
+    .celular-ex { padding: 0 var(--ov-esp-4) var(--ov-esp-8); }
+    .celular-ex .controles-moldura { margin: 0 calc(-1 * var(--ov-esp-4)); padding: var(--ov-esp-4); border-radius: 0; border-left: 0; border-right: 0; }
+  }
   .topo { display: flex; align-items: center; justify-content: space-between; gap: var(--ov-esp-4); padding: var(--ov-esp-4) var(--ov-esp-6); border-bottom: 1px solid var(--ov-borda); }
 </style>
 </head>
@@ -2296,6 +2307,69 @@
         <a class="ov-btn ov-btn-secundario" href="#"><i data-icone="printer"></i>Página de impressão</a>
         <a class="ov-btn ov-btn-fantasma" href="#">Ver tudo</a>
         <a href="#">Link de texto (sublinhado pela base do app)</a>
+      </div>
+    </div>
+</section>
+
+<section class="celular-ex">
+  <h2 class="ov-titulo-1">Correções do celular (v3.34.0)</h2>
+  <p class="ov-legenda">Abaixo de 768px: o título do item do Precisa de você quebra em até duas linhas (sem reticências na primeira); no cabeçalho, o título e o "Ver tudo" ficam na primeira linha e as tags descem; na lista do celular da <code>.ov-tabela</code>, o "·" vai preso ao fim da célula anterior e nunca começa linha. A partir de 768px, nada muda. E o "Pular para o conteúdo" (<code>.ov-pular</code>) escondido não tem mais sombra: ela descia sobre o topo da tela, por cima da Gaveta. Dados fictícios.</p>
+
+    <p class="ov-rotulo moldura-rotulo">Precisa de você e lista do celular · tema escuro</p>
+    <div class="controles-moldura" data-theme="escuro">
+      <section class="ov-cartao ov-pendencias" aria-labelledby="cel-pv-escuro">
+        <div class="ov-pendencias-cab">
+          <h2 class="ov-titulo-3" id="cel-pv-escuro">Precisa de você</h2>
+          <span class="ov-tag" data-tom="erro"><span class="ov-tag-ponto"></span>Urgente <span class="ov-tnum">2</span></span>
+          <span class="ov-tag" data-tom="atencao"><span class="ov-tag-ponto"></span>Atenção <span class="ov-tnum">3</span></span>
+          <a class="ov-pendencias-ver-tudo" href="#">Ver tudo</a>
+        </div>
+        <ul class="ov-pendencias-lista">
+          <li><a class="ov-pendencia" data-tom="erro" href="#"><span class="ov-estado ov-pendencia-estado" data-tom="erro">Urgente</span><span class="ov-pendencia-texto"><span class="ov-pendencia-titulo"><span class="ov-pendencia-id">4817</span>DTM · 3 divergências no recebimento da remessa de outubro</span><span class="ov-pendencia-contexto">conferido ontem · 2 caixas a mais, 1 a menos</span></span><i class="ov-pendencia-seta" data-icone="chevron-right"></i></a></li>
+          <li><a class="ov-pendencia" data-tom="erro" href="#"><span class="ov-estado ov-pendencia-estado" data-tom="erro">Urgente</span><span class="ov-pendencia-texto"><span class="ov-pendencia-titulo">Report urgente da equipe de mergulho a bordo</span><span class="ov-pendencia-contexto">aberto há 2h · equipe a bordo</span></span><i class="ov-pendencia-seta" data-icone="chevron-right"></i></a></li>
+          <li><a class="ov-pendencia" data-tom="atencao" href="#"><span class="ov-estado ov-pendencia-estado" data-tom="atencao">Atenção</span><span class="ov-pendencia-texto"><span class="ov-pendencia-titulo">João Pereira sem leito</span><span class="ov-pendencia-contexto">embarcou hoje, 08:10</span></span><i class="ov-pendencia-seta" data-icone="chevron-right"></i></a></li>
+          <li><div class="ov-pendencia" data-tom="atencao"><span class="ov-estado ov-pendencia-estado" data-tom="atencao">Atenção</span><span class="ov-pendencia-texto"><span class="ov-pendencia-titulo">Desembarque previsto de Ana Lima, técnica de segurança</span><span class="ov-pendencia-contexto">era 16/10 · sem link: quem resolve é o painel</span></span></div></li>
+        </ul>
+      </section>
+      <div class="ov-cartao">
+        <table class="ov-tabela">
+          <thead><tr><th><input class="ov-check" type="checkbox" aria-label="Selecionar todos"></th><th>Nome</th><th>Função</th><th>Empresa</th><th>Estado</th><th class="num">Dias</th><th class="ov-fora-do-celular"><span class="ov-sr">Ação</span></th></tr></thead>
+          <tbody>
+            <tr><td><input class="ov-check" type="checkbox" aria-label="Selecionar Beatriz Andrade"></td><td class="nome">Beatriz Andrade</td><td>Técnica de manutenção elétrica</td><td>Oceaneering do Brasil</td><td><span class="ov-estado" data-tom="sucesso">A bordo</span></td><td class="num">21<span class="ov-so-no-celular"> dias a bordo</span></td><td class="ov-fora-do-celular"><button class="ov-btn ov-btn-fantasma ov-btn-sm" type="button">Excluir</button></td></tr>
+            <tr><td><input class="ov-check" type="checkbox" aria-label="Selecionar Ana Lima"></td><td class="nome">Ana Lima</td><td>Técnica de segurança</td><td>Petrobras</td><td><span class="ov-estado">Reservado</span></td><td class="num">3<span class="ov-so-no-celular"> dias a bordo</span></td><td class="ov-fora-do-celular"><button class="ov-btn ov-btn-fantasma ov-btn-sm" type="button">Excluir</button></td></tr>
+            <tr><td><input class="ov-check" type="checkbox" aria-label="Selecionar Carlos Souza"></td><td class="nome">Carlos Souza</td><td>Cozinheiro</td><td>Empresa de hotelaria marítima</td><td><span class="ov-estado" data-tom="atencao">Sem leito</span></td><td class="num">1<span class="ov-so-no-celular"> dia a bordo</span></td><td class="ov-fora-do-celular"><button class="ov-btn ov-btn-fantasma ov-btn-sm" type="button">Excluir</button></td></tr>
+            <tr><td><input class="ov-check" type="checkbox" aria-label="Selecionar Rafael Moura"></td><td class="nome">Rafael Moura</td><td>Operador de ROV</td><td>DOF Subsea</td><td><span class="ov-estado" data-tom="sucesso">A bordo</span></td><td class="num">14<span class="ov-so-no-celular"> dias a bordo</span></td><td class="ov-fora-do-celular"><button class="ov-btn ov-btn-fantasma ov-btn-sm" type="button">Excluir</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="ov-rotulo moldura-rotulo">Precisa de você e lista do celular · tema claro</p>
+    <div class="controles-moldura" data-theme="claro">
+      <section class="ov-cartao ov-pendencias" aria-labelledby="cel-pv-claro">
+        <div class="ov-pendencias-cab">
+          <h2 class="ov-titulo-3" id="cel-pv-claro">Precisa de você</h2>
+          <span class="ov-tag" data-tom="erro"><span class="ov-tag-ponto"></span>Urgente <span class="ov-tnum">2</span></span>
+          <span class="ov-tag" data-tom="atencao"><span class="ov-tag-ponto"></span>Atenção <span class="ov-tnum">3</span></span>
+          <a class="ov-pendencias-ver-tudo" href="#">Ver tudo</a>
+        </div>
+        <ul class="ov-pendencias-lista">
+          <li><a class="ov-pendencia" data-tom="erro" href="#"><span class="ov-estado ov-pendencia-estado" data-tom="erro">Urgente</span><span class="ov-pendencia-texto"><span class="ov-pendencia-titulo"><span class="ov-pendencia-id">4817</span>DTM · 3 divergências no recebimento da remessa de outubro</span><span class="ov-pendencia-contexto">conferido ontem · 2 caixas a mais, 1 a menos</span></span><i class="ov-pendencia-seta" data-icone="chevron-right"></i></a></li>
+          <li><a class="ov-pendencia" data-tom="erro" href="#"><span class="ov-estado ov-pendencia-estado" data-tom="erro">Urgente</span><span class="ov-pendencia-texto"><span class="ov-pendencia-titulo">Report urgente da equipe de mergulho a bordo</span><span class="ov-pendencia-contexto">aberto há 2h · equipe a bordo</span></span><i class="ov-pendencia-seta" data-icone="chevron-right"></i></a></li>
+          <li><a class="ov-pendencia" data-tom="atencao" href="#"><span class="ov-estado ov-pendencia-estado" data-tom="atencao">Atenção</span><span class="ov-pendencia-texto"><span class="ov-pendencia-titulo">João Pereira sem leito</span><span class="ov-pendencia-contexto">embarcou hoje, 08:10</span></span><i class="ov-pendencia-seta" data-icone="chevron-right"></i></a></li>
+          <li><div class="ov-pendencia" data-tom="atencao"><span class="ov-estado ov-pendencia-estado" data-tom="atencao">Atenção</span><span class="ov-pendencia-texto"><span class="ov-pendencia-titulo">Desembarque previsto de Ana Lima, técnica de segurança</span><span class="ov-pendencia-contexto">era 16/10 · sem link: quem resolve é o painel</span></span></div></li>
+        </ul>
+      </section>
+      <div class="ov-cartao">
+        <table class="ov-tabela">
+          <thead><tr><th><input class="ov-check" type="checkbox" aria-label="Selecionar todos"></th><th>Nome</th><th>Função</th><th>Empresa</th><th>Estado</th><th class="num">Dias</th><th class="ov-fora-do-celular"><span class="ov-sr">Ação</span></th></tr></thead>
+          <tbody>
+            <tr><td><input class="ov-check" type="checkbox" aria-label="Selecionar Beatriz Andrade"></td><td class="nome">Beatriz Andrade</td><td>Técnica de manutenção elétrica</td><td>Oceaneering do Brasil</td><td><span class="ov-estado" data-tom="sucesso">A bordo</span></td><td class="num">21<span class="ov-so-no-celular"> dias a bordo</span></td><td class="ov-fora-do-celular"><button class="ov-btn ov-btn-fantasma ov-btn-sm" type="button">Excluir</button></td></tr>
+            <tr><td><input class="ov-check" type="checkbox" aria-label="Selecionar Ana Lima"></td><td class="nome">Ana Lima</td><td>Técnica de segurança</td><td>Petrobras</td><td><span class="ov-estado">Reservado</span></td><td class="num">3<span class="ov-so-no-celular"> dias a bordo</span></td><td class="ov-fora-do-celular"><button class="ov-btn ov-btn-fantasma ov-btn-sm" type="button">Excluir</button></td></tr>
+            <tr><td><input class="ov-check" type="checkbox" aria-label="Selecionar Carlos Souza"></td><td class="nome">Carlos Souza</td><td>Cozinheiro</td><td>Empresa de hotelaria marítima</td><td><span class="ov-estado" data-tom="atencao">Sem leito</span></td><td class="num">1<span class="ov-so-no-celular"> dia a bordo</span></td><td class="ov-fora-do-celular"><button class="ov-btn ov-btn-fantasma ov-btn-sm" type="button">Excluir</button></td></tr>
+            <tr><td><input class="ov-check" type="checkbox" aria-label="Selecionar Rafael Moura"></td><td class="nome">Rafael Moura</td><td>Operador de ROV</td><td>DOF Subsea</td><td><span class="ov-estado" data-tom="sucesso">A bordo</span></td><td class="num">14<span class="ov-so-no-celular"> dias a bordo</span></td><td class="ov-fora-do-celular"><button class="ov-btn ov-btn-fantasma ov-btn-sm" type="button">Excluir</button></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 </section>

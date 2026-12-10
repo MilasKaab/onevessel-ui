@@ -172,7 +172,8 @@ test('medirAcaoDoToast sem linha, ou sem ação, ou sem texto: não faz nada e d
 
 // Desde a v3.32.0, a versão e a tag ficam com o teste da versão mais nova.
 test('package.json com o export novo depois do barra-nucleo; README com a seção, a marcação, a função e o React', () => {
-  const lista = Object.keys(pacote.exports);
+  // Desde a v3.35.0, o paginacao-nucleo.js fica fora da conta: nasce na v3.35.0.
+  const lista = Object.keys(pacote.exports).filter((k) => k !== './js/paginacao-nucleo.js');
   assert.equal(lista.length, 33);
   assert.equal(lista[lista.indexOf('./js/toast-acao.js') - 1], './js/barra-nucleo.js');
   assert.match(leiame, /### Toast com a ação embaixo \(v3\.31\.0\)/);

@@ -182,6 +182,15 @@
     .celular-ex { padding: 0 var(--ov-esp-4) var(--ov-esp-8); }
     .celular-ex .controles-moldura { margin: 0 calc(-1 * var(--ov-esp-4)); padding: var(--ov-esp-4); border-radius: 0; border-left: 0; border-right: 0; }
   }
+  /* Paginação (v3.35.0). Como na seção de cima, abaixo de 768px a moldura
+     encosta nas bordas e o cartão fica com a largura de um app. */
+  .paginacao-ex { padding: 0 var(--ov-esp-6) var(--ov-esp-8); }
+  .paginacao-ex > h2 { margin: 0 0 var(--ov-esp-4); }
+  .paginacao-ex .controles-moldura + .moldura-rotulo { margin-top: var(--ov-esp-6); }
+  @media (max-width: 767px) {
+    .paginacao-ex { padding: 0 var(--ov-esp-4) var(--ov-esp-8); }
+    .paginacao-ex .controles-moldura { margin: 0 calc(-1 * var(--ov-esp-4)); padding: var(--ov-esp-4); border-radius: 0; border-left: 0; border-right: 0; }
+  }
   .topo { display: flex; align-items: center; justify-content: space-between; gap: var(--ov-esp-4); padding: var(--ov-esp-4) var(--ov-esp-6); border-bottom: 1px solid var(--ov-borda); }
 </style>
 </head>
@@ -2311,6 +2320,59 @@
     </div>
 </section>
 
+<section class="paginacao-ex">
+  <h2 class="ov-titulo-1">Paginação (v3.35.0)</h2>
+  <p class="ov-legenda">Colada embaixo da lista, dentro do cartão, com a linha de cima; só com mais de uma página. À esquerda a faixa à vista; à direita primeira, anterior, "Página N de M", próxima e última, botões de 32px (48 no toque). Botão sem destino desativado e fora do Tab. Abaixo de 768px: a faixa sem "itens" e "‹ N de M ›", sem primeira e última; onde os números não cabem numa linha (o claro, na última página, a 375 no toque), os botões descem para a segunda linha, à direita. Os botões trocam de página pelo <code>js/paginacao-nucleo.js</code>, que leva ao topo da lista com o foco nela (a lista mostra só três linhas de cada página). O escuro começa na primeira página, o claro na última. Dados fictícios.</p>
+
+    <p class="ov-rotulo moldura-rotulo">Paginação · tema escuro</p>
+    <div class="controles-moldura" data-theme="escuro">
+      <div class="ov-cartao" data-lista-paginada data-total="2847" data-pagina="1">
+        <table class="ov-tabela">
+          <thead><tr><th>Requisição</th><th>Material</th><th>Situação</th><th>Setor</th></tr></thead>
+          <tbody>
+            <tr><td class="nome">REQ 48001</td><td>Filtro de óleo lubrificante</td><td><span class="ov-estado" data-tom="info">Em compras</span></td><td class="meta">Convés</td></tr>
+            <tr><td class="nome">REQ 48002</td><td>Luva proteção nitrílica sem pó azul G</td><td><span class="ov-estado" data-tom="info">Em compras</span></td><td class="meta">Máquinas</td></tr>
+            <tr><td class="nome">REQ 48003</td><td>Anel de vedação 2 pol.</td><td><span class="ov-estado" data-tom="info">Em compras</span></td><td class="meta">Convés</td></tr>
+          </tbody>
+        </table>
+        <nav class="ov-paginacao" aria-label="Paginação">
+          <span class="ov-paginacao-faixa">1–25 de 2.847<span class="ov-paginacao-palavra"> itens</span></span>
+          <span class="ov-paginacao-botoes">
+            <button class="ov-paginacao-botao ov-paginacao-extremo" type="button" aria-label="Primeira página" title="Primeira página" data-ir="primeira" disabled><i data-icone="chevron-first"></i></button>
+            <button class="ov-paginacao-botao" type="button" aria-label="Página anterior" title="Página anterior" data-ir="anterior" disabled><i data-icone="chevron-left"></i></button>
+            <span class="ov-paginacao-pagina"><span class="ov-paginacao-palavra">Página </span>1 de 114</span>
+            <button class="ov-paginacao-botao" type="button" aria-label="Próxima página" title="Próxima página" data-ir="proxima"><i data-icone="chevron-right"></i></button>
+            <button class="ov-paginacao-botao ov-paginacao-extremo" type="button" aria-label="Última página" title="Última página" data-ir="ultima"><i data-icone="chevron-last"></i></button>
+          </span>
+        </nav>
+      </div>
+    </div>
+
+    <p class="ov-rotulo moldura-rotulo">Paginação · tema claro</p>
+    <div class="controles-moldura" data-theme="claro">
+      <div class="ov-cartao" data-lista-paginada data-total="2847" data-pagina="114">
+        <table class="ov-tabela">
+          <thead><tr><th>Requisição</th><th>Material</th><th>Situação</th><th>Setor</th></tr></thead>
+          <tbody>
+            <tr><td class="nome">REQ 50826</td><td>Filtro de óleo lubrificante</td><td><span class="ov-estado" data-tom="info">Em compras</span></td><td class="meta">Convés</td></tr>
+            <tr><td class="nome">REQ 50827</td><td>Luva proteção nitrílica sem pó azul G</td><td><span class="ov-estado" data-tom="info">Em compras</span></td><td class="meta">Máquinas</td></tr>
+            <tr><td class="nome">REQ 50828</td><td>Anel de vedação 2 pol.</td><td><span class="ov-estado" data-tom="info">Em compras</span></td><td class="meta">Convés</td></tr>
+          </tbody>
+        </table>
+        <nav class="ov-paginacao" aria-label="Paginação">
+          <span class="ov-paginacao-faixa">2.826–2.847 de 2.847<span class="ov-paginacao-palavra"> itens</span></span>
+          <span class="ov-paginacao-botoes">
+            <button class="ov-paginacao-botao ov-paginacao-extremo" type="button" aria-label="Primeira página" title="Primeira página" data-ir="primeira"><i data-icone="chevron-first"></i></button>
+            <button class="ov-paginacao-botao" type="button" aria-label="Página anterior" title="Página anterior" data-ir="anterior"><i data-icone="chevron-left"></i></button>
+            <span class="ov-paginacao-pagina"><span class="ov-paginacao-palavra">Página </span>114 de 114</span>
+            <button class="ov-paginacao-botao" type="button" aria-label="Próxima página" title="Próxima página" data-ir="proxima" disabled><i data-icone="chevron-right"></i></button>
+            <button class="ov-paginacao-botao ov-paginacao-extremo" type="button" aria-label="Última página" title="Última página" data-ir="ultima" disabled><i data-icone="chevron-last"></i></button>
+          </span>
+        </nav>
+      </div>
+    </div>
+</section>
+
 <section class="celular-ex">
   <h2 class="ov-titulo-1">Correções do celular (v3.34.0)</h2>
   <p class="ov-legenda">Abaixo de 768px: o título do item do Precisa de você quebra em até duas linhas (sem reticências na primeira); no cabeçalho, o título e o "Ver tudo" ficam na primeira linha e as tags descem; na lista do celular da <code>.ov-tabela</code>, o "·" vai preso ao fim da célula anterior e nunca começa linha. A partir de 768px, nada muda. E o "Pular para o conteúdo" (<code>.ov-pular</code>) escondido não tem mais sombra: ela descia sobre o topo da tela, por cima da Gaveta. Dados fictícios.</p>
@@ -2409,6 +2471,9 @@
     'chevron-up': '<path d="m18 15-6-6-6 6"/>',
     'chevron-down': '<path d="m6 9 6 6 6-6"/>',
     'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+    'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+    'chevron-first': '<path d="m17 18-6-6 6-6"/><path d="M7 6v12"/>',
+    'chevron-last': '<path d="m7 18 6-6-6-6"/><path d="M17 6v12"/>',
     'triangle-alert': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
     'circle-alert': '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
     clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
@@ -2624,6 +2689,42 @@
     botao.textContent = claro ? 'Tema claro' : 'Tema escuro'
     mostrarValores()
   })
+</script>
+<script type="module">
+  // Paginação (v3.35.0): o que o app faz com o js/paginacao-nucleo.js. A
+  // conta (faixa, "Página N de M", quais botões desativam) vem do núcleo; o
+  // app redesenha a lista e, com ela na tela, chama levarAoTopoDaLista.
+  // Import dinâmico, como o da lateral: sem servidor, o resto não cai.
+  const { paginacao, levarAoTopoDaLista } = await import('../js/paginacao-nucleo.js')
+  const MATERIAIS = ['Filtro de óleo lubrificante', 'Luva proteção nitrílica sem pó azul G', 'Anel de vedação 2 pol.']
+  const SETORES = ['Convés', 'Máquinas', 'Convés']
+  for (const lista of document.querySelectorAll('[data-lista-paginada]')) {
+    const desenhar = (pedida) => {
+      const p = paginacao({ total: Number(lista.dataset.total), pagina: pedida })
+      lista.dataset.pagina = String(p.pagina)
+      const nav = lista.querySelector('.ov-paginacao')
+      nav.querySelector('.ov-paginacao-faixa').firstChild.textContent = p.faixaCurta
+      nav.querySelector('.ov-paginacao-faixa .ov-paginacao-palavra').textContent = ` ${p.nomeDoItem}`
+      nav.querySelector('.ov-paginacao-pagina').lastChild.textContent = p.rotuloCurto
+      for (const botao of nav.querySelectorAll('[data-ir]')) botao.disabled = p[botao.dataset.ir] === null
+      const linhas = lista.querySelectorAll('tbody tr')
+      linhas.forEach((tr, i) => {
+        const n = p.inicio + i
+        tr.hidden = n > p.fim
+        tr.cells[0].textContent = `REQ ${48000 + n}`
+        tr.cells[1].textContent = MATERIAIS[(n - 1) % 3]
+        tr.cells[3].textContent = SETORES[(n - 1) % 3]
+      })
+      return p
+    }
+    lista.addEventListener('click', (e) => {
+      const botao = e.target.closest('.ov-paginacao [data-ir]')
+      if (!botao || botao.disabled) return
+      const agora = paginacao({ total: Number(lista.dataset.total), pagina: Number(lista.dataset.pagina) })
+      desenhar(agora[botao.dataset.ir])
+      levarAoTopoDaLista(lista)
+    })
+  }
 </script>
 </body>
 </html>

@@ -140,7 +140,8 @@ test('os outros CSS, os tokens, o preset e os outros js com os bytes da v3.31.0;
   for (const [arquivo, sha] of Object.entries(DA_V3310)) assert.equal(sha256(arquivo), sha, arquivo);
   const css = readdirSync(url('css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`).sort();
   assert.deepEqual(css, [...Object.keys(DA_V3310).filter((a) => a.startsWith('css/')), 'css/casca.css'].sort(), 'nenhum CSS nasce nem some');
-  const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n)).map((n) => `js/${n}`).sort();
+  // Desde a v3.35.0, o paginacao-nucleo fica fora da conta: nasce na v3.35.0.
+  const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n) && !n.startsWith('paginacao-nucleo.')).map((n) => `js/${n}`).sort();
   assert.deepEqual(js, [...Object.keys(DA_V3310).filter((a) => a.startsWith('js/')), 'js/tema-nucleo.d.ts', 'js/tema-nucleo.js'].sort(), 'nenhum js nasce nem some');
   assert.equal(sha256('test/fixtures/casca-v3.31.0.css'), 'dec8032af2c2ca28e82bdfe576d867610c546bb768a9fdc0a1728e24ae0be338');
   assert.equal(sha256('test/fixtures/tema-nucleo-v3.31.0.js'), '86d8cbd3b750dcb064e6167dcba79549c49a0e2bbdf504273bacd01358618870');
@@ -203,7 +204,7 @@ test('sem preferência do sistema, o escuro: o caminho novo, e o booleano de ant
 
 // Desde a v3.33.0, a versão e a tag ficam com o teste da versão mais nova.
 test('package.json com os mesmos exports; README com a seção, a API e a adoção de cada app', () => {
-  assert.equal(Object.keys(pacote.exports).length, 33, 'nenhum export novo');
+  assert.equal(Object.keys(pacote.exports).filter((k) => k !== './js/paginacao-nucleo.js').length, 33, 'nenhum export novo');
   assert.match(leiame, /### Tema escuro sem preferência do sistema e o menu no toque \(v3\.32\.0\)/);
   assert.match(leiame, /\*\*Alteradas pelo nome:\*\*/);
   assert.match(leiame, /\*\*Por que a v3\.32\.0 é minor:\*\*/);

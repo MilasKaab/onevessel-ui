@@ -164,7 +164,7 @@ test('exemplo: o título de seção dentro de uma Gaveta, nos dois temas, escrit
 // Desde a v3.31.0, a versão e a tag ficam com o teste da versão mais nova, e
 // o toast-acao.js fica fora da conta de exports: nasce na v3.31.0.
 test('package.json sem export novo; README com a seção, o exemplo em Janelas e a regra da caixa normal', () => {
-  assert.equal(Object.keys(pacote.exports).filter((k) => k !== './js/toast-acao.js').length, 32);
+  assert.equal(Object.keys(pacote.exports).filter((k) => !['./js/toast-acao.js', './js/paginacao-nucleo.js'].includes(k)).length, 32);
   assert.match(leiame, /### Título de seção da Gaveta e da Folha \(v3\.30\.0\)/);
   assert.match(leiame, /\*\*Alteradas pelo nome:\*\* nenhuma regra muda de valor nem de seletor; nenhum token muda/);
   assert.match(leiame, /\*\*Por que a v3\.30\.0 é minor:\*\*/);

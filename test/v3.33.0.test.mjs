@@ -262,7 +262,8 @@ test('relatorio, impressao e previa com os bytes da v3.32.0; nenhum CSS nem js n
   for (const [arquivo, sha] of Object.entries(DA_V3320)) assert.equal(sha256(arquivo), sha, arquivo);
   const css = readdirSync(url('css')).filter((n) => n.endsWith('.css')).sort();
   assert.deepEqual(css, ['casca.css', 'controles.css', 'fontes.css', 'impressao.css', 'janelas.css', 'onevessel.css', 'previa.css', 'relatorio.css', 'telas.css', 'tokens.css']);
-  assert.equal(readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n)).length, 36, 'nenhum js nasce nem some');
+  // Desde a v3.35.0, o paginacao-nucleo fica fora da conta: nasce na v3.35.0.
+  assert.equal(readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n) && !n.startsWith('paginacao-nucleo.')).length, 36, 'nenhum js nasce nem some');
   // As fixtures guardam a tag v3.32.0: o tokens.css dela tinha as três da mono.
   assert.match(ler('test/fixtures/tokens-v3.32.0.css'), /--font-mono: ui-monospace/);
   assert.match(ler('test/fixtures/onevessel-v3.32.0.css'), /\.ov-codigo \{ font: 400 13px\/20px var\(--font-mono\); \}/);
@@ -274,7 +275,7 @@ test('relatorio, impressao e previa com os bytes da v3.32.0; nenhum CSS nem js n
 
 // Desde a v3.34.0, a versão e a tag ficam com o teste da versão mais nova.
 test('package.json com os mesmos exports; README com a seção, o que sai e o que usar, as exceções e a adoção', () => {
-  assert.equal(Object.keys(pacote.exports).length, 33, 'nenhum export muda');
+  assert.equal(Object.keys(pacote.exports).filter((k) => k !== './js/paginacao-nucleo.js').length, 33, 'nenhum export muda');
   assert.match(leiame, /### Tipografia sem monoespaçada \(v3\.33\.0\)/);
   assert.match(leiame, /\*\*Alteradas pelo nome:\*\*/);
   assert.match(leiame, /\*\*Por que a v3\.33\.0 é minor:\*\*/);

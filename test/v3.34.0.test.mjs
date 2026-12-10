@@ -23,7 +23,12 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.35.0, o telas.css é lido pela fixture da v3.34.0 (os bytes da
+// tag, fixos): a paginação muda as telas.
+const FIXTURAS_V3340 = {
+  'css/telas.css': 'test/fixtures/telas-v3.34.0.css',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3340[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const pacote = JSON.parse(ler('package.json'));
 const leiame = ler('README.md');
@@ -122,10 +127,11 @@ test('as fixtures da v3.33.0 existem (os bytes da tag)', () => {
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.34.0 com os mesmos exports; README com a tag, a seção e o que muda na tela', () => {
-  assert.equal(pacote.version, '3.34.0');
-  assert.equal(Object.keys(pacote.exports).length, 33, 'nenhum export muda');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.34\.0"/);
+// Desde a v3.35.0, a versão e a tag ficam com o teste da versão mais nova, e
+// o paginacao-nucleo.js (e a entrada dele em exports) fica fora da conta:
+// nasce na v3.35.0.
+test('package.json com os mesmos exports; README com a seção e o que muda na tela', () => {
+  assert.equal(Object.keys(pacote.exports).filter((k) => k !== './js/paginacao-nucleo.js').length, 33, 'nenhum export muda');
   assert.match(leiame, /### Correções do celular \(v3\.34\.0\)/);
   assert.match(leiame, /\*\*O que muda na tela dos apps:\*\*/);
   assert.match(leiame, /\*\*Alteradas pelo nome:\*\*/);

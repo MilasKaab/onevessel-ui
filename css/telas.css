@@ -1,6 +1,6 @@
 /* OneVessel — telas (v3.12): tipografia, cartão e indicadores, Precisa de
    você (com o miolo do item), visões e filtros, contador, progresso, segmentado, checkbox,
-   tabela, barra de ações em massa e esqueleto.
+   tabela, paginação, barra de ações em massa e esqueleto.
    Importável sozinho, como a casca e as janelas: depende de tokens.css e,
    só para o movimento reduzido da barra de massa, do @keyframes ovFade de
    casca.css. Sem regra de html, body, a, button, *, tamanho de fonte base,
@@ -310,6 +310,44 @@ a.ov-indicador:hover { background-image: linear-gradient(var(--ov-linha-hover), 
     radial-gradient(farthest-side at 0 50%, var(--rolagem-sombra, var(--ov-texto-secundario)) -150%, transparent) left center / 14px 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, var(--rolagem-sombra, var(--ov-texto-secundario)) -150%, transparent) right center / 14px 100% no-repeat scroll;
   background-color: var(--rolagem-fundo, var(--ov-superficie)); }
+
+/* ---------- Paginação (v3.35.0) ---------- */
+/* Regra da suíte de 09/12 (componentes.md, Tabela; opção B): colada embaixo
+   da lista, dentro do cartão dela, com a linha de cima; só existe com mais de
+   uma página (o app não a põe com uma). À esquerda a faixa à vista, à direita
+   os botões quadrados de ícone (o svg 16px do app: chevron-first,
+   chevron-left, chevron-right, chevron-last) com o "Página N de M" no meio.
+   Botão sem destino é disabled: fica fora do Tab, esmaecido como o .ov-btn
+   (.6). A linha de cima sobe 1px e cobre a linha de baixo da última linha da
+   lista (uma linha só, não duas). Abaixo de 768px saem primeira e última e as
+   palavras em .ov-paginacao-palavra ("Página" e o nome do item, como no
+   esboço da opção B): "1–25 de 2.847" à esquerda e "‹ 1 de 114 ›" à direita.
+   Onde os números não cabem numa linha (a 375 no toque, a partir de uns
+   300px dos dois lados), os botões descem para uma segunda linha, à direita.
+     <nav class="ov-paginacao" aria-label="Paginação">
+       <span class="ov-paginacao-faixa">1–25 de 2.847<span class="ov-paginacao-palavra"> itens</span></span>
+       <span class="ov-paginacao-botoes">
+         <button class="ov-paginacao-botao ov-paginacao-extremo" type="button" aria-label="Primeira página" title="Primeira página" disabled><svg aria-hidden="true">…</svg></button>
+         <button class="ov-paginacao-botao" type="button" aria-label="Página anterior" title="Página anterior" disabled>…</button>
+         <span class="ov-paginacao-pagina"><span class="ov-paginacao-palavra">Página </span>1 de 114</span>
+         <button class="ov-paginacao-botao" type="button" aria-label="Próxima página" title="Próxima página">…</button>
+         <button class="ov-paginacao-botao ov-paginacao-extremo" type="button" aria-label="Última página" title="Última página">…</button>
+       </span>
+     </nav> */
+.ov-paginacao { box-sizing: border-box; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -1px 0 0; padding: 10px 16px; border-top: 1px solid var(--ov-borda); color: var(--ov-texto-secundario); font: var(--ov-fonte-legenda); }
+.ov-paginacao-faixa { min-width: 0; font-variant-numeric: tabular-nums; }
+.ov-paginacao-botoes { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.ov-paginacao-pagina { padding: 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ov-paginacao-botao { box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--ov-borda-controle); border-radius: var(--ov-raio-sm); background: transparent; color: var(--ov-texto); cursor: pointer; }
+.ov-paginacao-botao:hover:not(:disabled) { background: var(--ov-linha-hover); }
+.ov-paginacao-botao:focus-visible { outline: 2px solid var(--ov-foco); outline-offset: 2px; }
+.ov-paginacao-botao:disabled { opacity: .6; cursor: not-allowed; }
+.ov-paginacao-botao svg { flex: none; width: 16px; height: 16px; }
+/* Toque: 48, o alvo do livro. */
+@media (pointer: coarse) { .ov-paginacao-botao { width: var(--ov-altura-toque); height: var(--ov-altura-toque); } }
+@media (max-width: 767px) {
+  .ov-paginacao-extremo, .ov-paginacao-palavra { display: none; }
+}
 
 /* ---------- Barra de ações em massa ---------- */
 .ov-acoes-massa { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 8px 0 16px; border-radius: var(--ov-raio-lg); background: var(--ov-superficie-elevada); border: 1px solid var(--ov-borda-forte); box-shadow: var(--ov-sombra-1); }

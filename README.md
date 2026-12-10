@@ -12,7 +12,7 @@ Este repositório é a única fonte das cores, tipografia, espaçamentos, CSS de
 | `css/tokens.css` | Gerado do arquivo acima. Variáveis CSS (`--ov-*`), tema escuro na raiz e claro em `[data-theme="claro"]` |
 | `css/casca.css` | Só a estrutura das telas: barra lateral (240px; 56px recolhida abaixo de 1024px e, desde a v3.15.0, por escolha da pessoa, com o botão `.ov-lateral-alternar`), barra superior, cabeçalho e barra inferior do celular (abaixo de 768px), seletor de embarcação, conta, sincronização, menu (com o rótulo de grupo e o item da seção aberta), paleta (com a lista, o aviso e o anel do campo), folha móvel do "Mais" (com o topo, a lista e a conta, desde a v3.11.0), etiqueta, estado (`.ov-estado`), faixa e estados de tela. Importável sozinha: sem `body`, sem base de 14px, sem impressão |
 | `css/janelas.css` | As camadas sobre a tela: Diálogo, Toast, Painel lateral, rodapé e alturas da folha móvel, e o `ov-btn-perigo`. Importável sozinho, como a casca (depende de `tokens.css` e `casca.css`; o `ov-btn-perigo`, da base do `controles.css`) |
-| `css/telas.css` | O que vai dentro da tela (v3.7.0; o miolo do item do Precisa de você e o cartão que estica na grade desde a v3.8.0): tipografia, cartão e indicadores (grade 4/2/1), Precisa de você, visões e filtros, contador, progresso, segmentado, checkbox, tabela (lista de linhas abaixo de 768px), barra de ações em massa e esqueleto. Importável sozinho, como a casca (depende de `tokens.css` e, para o movimento reduzido, de `casca.css`) |
+| `css/telas.css` | O que vai dentro da tela (v3.7.0; o miolo do item do Precisa de você e o cartão que estica na grade desde a v3.8.0): tipografia, cartão e indicadores (grade 4/2/1), Precisa de você, visões e filtros, contador, progresso, segmentado, checkbox, tabela (lista de linhas abaixo de 768px), paginação (desde a v3.35.0), barra de ações em massa e esqueleto. Importável sozinho, como a casca (depende de `tokens.css` e, para o movimento reduzido, de `casca.css`) |
 | `css/controles.css` | Botões e campo (v3.12.0; antes, só no `onevessel.css`): `.ov-btn` e as variantes, `.ov-campo-grupo`, `.ov-label`, `.ov-campo`, `.ov-ajuda` e `.ov-erro-campo`; desde a v3.13.0, o `textarea.ov-campo`, o campo de linha (`.ov-campo[data-densidade="linha"]`) e o ícone do erro. Importável sozinho, como a casca (depende só de `tokens.css`) |
 | `css/onevessel.css` | A base de 14px, o ícone de app e a matriz de permissões. Começa importando `casca.css`, `janelas.css`, `telas.css`, `relatorio.css` e `controles.css` |
 | `css/relatorio.css` | O papel dos relatórios internos (v3.10.0): folha, timbre, resumo, seções, tabela, coluna numérica e estado com símbolo. Só `.rel-*`; importável sozinho, como a casca (depende de `tokens.css` e `fontes.css`). Importa o `previa.css` |
@@ -24,7 +24,7 @@ Este repositório é a única fonte das cores, tipografia, espaçamentos, CSS de
 | `icons/` | `plataforma/`: os ícones do PWA da OneVessel (192, 512, maskable, apple-touch-icon e o SVG de origem); `bordo/`, `paradas/` e `materiais/`: só o `icone.svg` de cada módulo, que não é instalável (v3.14.0) |
 | `marca/` | O logo horizontal da BRAM Offshore (`bram-offshore-horizontal.png`, 2425×1073, fundo transparente), para o timbre dos relatórios (v3.10.0) |
 | `manifestos/` | O `plataforma.webmanifest`, modelo do manifesto do PWA da OneVessel, o único instalável (desde a v3.14.0; os dos módulos saíram) |
-| `js/` | O comportamento que os apps repetiam linha a linha (D1): o núcleo da paleta de comandos, o foco preso dos diálogos e, desde a v3.6.0, o núcleo do Toast, o teclado do Painel lateral, a pilha de camadas modais e o registro de alterações, e, desde a v3.8.0, o teclado da linha da tabela; desde a v3.15.0, a lateral recolhida por escolha; desde a v3.20.0, o plural, as datas e os teclados das abas, da lista de cards, do menu e do "+ Filtro"; desde a v3.26.0, o tema, o cookie do navio e a barra inferior; desde a v3.31.0, a medida da ação do Toast. ESM puro, sem dependência (nem de React), com `.d.ts` |
+| `js/` | O comportamento que os apps repetiam linha a linha (D1): o núcleo da paleta de comandos, o foco preso dos diálogos e, desde a v3.6.0, o núcleo do Toast, o teclado do Painel lateral, a pilha de camadas modais e o registro de alterações, e, desde a v3.8.0, o teclado da linha da tabela; desde a v3.15.0, a lateral recolhida por escolha; desde a v3.20.0, o plural, as datas e os teclados das abas, da lista de cards, do menu e do "+ Filtro"; desde a v3.26.0, o tema, o cookie do navio e a barra inferior; desde a v3.31.0, a medida da ação do Toast; desde a v3.35.0, a conta da paginação. ESM puro, sem dependência (nem de React), com `.d.ts` |
 | `exemplo/` | Página de conferência com tudo aplicado nos dois temas, inclusive a casca |
 | `scripts/conferir.mjs` | `npm run conferir`: confere a divisão entre `casca.css`, `janelas.css`, `telas.css`, `controles.css`, `relatorio.css`, `previa.css`, `onevessel.css` e `impressao.css` (o `relatorio.css` só com `.rel-*`, sem base e importando o `previa.css`; o `previa.css` só com a barra e a área, sem `@page` e, no papel, só escondendo; o `impressao.css` só com `.rel-*` e `@page` com nome, sem `visibility` nem `position: absolute`; e que todo CSS está em `exports`), que nenhum CSS tem `outline: none` (sem exceção desde a v3.12.0), que nenhum nome antigo de app sobrou e que `js/` só importa caminho relativo, tem um `.d.ts` por `.js` e está todo em `exports` |
 | `test/` | `npm run testar`: os testes de `js/`, sem DOM, e os da divisão do CSS (`css.test.mjs`: o que saiu do `onevessel.css` na v3.5.0 mora no `janelas.css`, o `.ov-estado` da v3.6.0 no `casca.css` e as telas da v3.7.0 no `telas.css`, com os mesmos valores; na v3.8.0, toda regra do `telas.css` da v3.7.0 com os mesmos valores, mais o miolo do item e o cartão que estica; na v3.9.0, toda regra do `casca.css` e do `janelas.css` da v3.8.0 igual, fora a lista que ganhou o recuo lateral, e nela a fórmula da v3.8.0 com o recuo em 0; e o contraste dos estados novos nos dois temas, pelos tokens; e `relatorio.test.mjs`, da v3.10.0: o `onevessel.css` com o que importa igual ao da v3.9.0 fora as três regras alteradas pelo nome, o `relatorio.css` e o `impressao.css` sem seletor global, `th` com 8,5pt ou mais, as duas páginas com nome e o logo pelo sha256; `temas.test.mjs`, da v3.10.1: o `tokens.css` com `color-scheme: dark` na raiz e no escuro e `light` no claro; e `v3.11.0.test.mjs`: toda regra dos CSS da v3.10.1 igual, fora as alteradas pelo nome (a sombra do cartão no claro, a alça, o campo da paleta e o hover do primário), o que nasceu exatamente pela lista, os valores das classes novas, o `previa.css` e o contraste do hover do primário, do cartão aberto e da paleta; e `v3.12.0.test.mjs`: toda regra dos CSS da v3.11.0 igual, fora as alteradas pelo nome (o campo, o foco do campo, o botão no toque e o hover do indicador), o que nasceu exatamente pela lista, o `controles.css` importável sozinho e importado por último pelo `onevessel.css`, nenhum `outline: none`, o cartão clicável, os alvos de toque e o contraste do campo e do realce; e `v3.13.0.test.mjs`: toda regra dos CSS da v3.12.0 igual, sem alterada nenhuma, o que nasceu exatamente pela lista (com a barra de ações em massa no toque pelo nome), o campo de linha no computador e no toque, o `textarea`, o ícone do erro, o `controles.css` importável sozinho e o exemplo; e `v3.14.0.test.mjs`: `manifestos/` e `icons/` com exatamente os 9 arquivos que ficam, com o sha256 da v3.13.0, os módulos sem manifesto nem PNG, o `gerar-icones.mjs` com PNG só para a plataforma e o exemplo; e `v3.15.0.test.mjs`: toda regra do `casca.css` da v3.14.0 igual, o que nasceu exatamente pela lista, a lateral recolhida por escolha com as mesmas declarações da de abaixo de 1024px (sem a margem), nenhuma `transition`, o botão escondido abaixo de 1024px, o núcleo (ler, gravar, alternar, aplicar, armazenamento quebrado, evento de outra aba) e o exemplo; e `v3.15.1.test.mjs`: toda regra do `casca.css` da v3.15.0 igual, fora as alteradas pelo nome (o `data-fixo` e o botão), nenhuma nascida, os dois blocos de recolhido ainda iguais, o botão com texto, o rodapé na ordem e, com o Chromium do Playwright instalado, os centros dos ícones medidos no exemplo recolhido (iguais, com 1px de tolerância, a 1280px pelo atributo e a 900px pela largura). Desde a v3.11.0, os testes das versões anteriores comparam fixture com fixture). Roda `node --test "test/*.test.mjs"`, com o glob do próprio Node: no Node 24, `node --test test/` não abre pasta |
@@ -43,7 +43,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.34.0"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.35.0"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -791,6 +791,82 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
 
+### Paginação (v3.35.0)
+
+A regra da suíte decidida pelo Salim em 09/12, opção B (`componentes.md`, Tabela, "Paginação"; os ícones e a exceção do `chevron-right` em `icones.md`; o esboço em `relatorios/paginacao-opcoes.html`): colada embaixo da lista, dentro do cartão dela, com a linha de cima; à esquerda a faixa à vista, à direita os botões de ícone com o "Página N de M" no meio.
+
+```html
+<div class="ov-cartao">
+  <table class="ov-tabela">…</table>
+  <nav class="ov-paginacao" aria-label="Paginação">
+    <span class="ov-paginacao-faixa">1–25 de 2.847<span class="ov-paginacao-palavra"> itens</span></span>
+    <span class="ov-paginacao-botoes">
+      <button class="ov-paginacao-botao ov-paginacao-extremo" type="button" aria-label="Primeira página" title="Primeira página" disabled><svg aria-hidden="true">…</svg></button>  <!-- chevron-first -->
+      <button class="ov-paginacao-botao" type="button" aria-label="Página anterior" title="Página anterior" disabled><svg aria-hidden="true">…</svg></button>                         <!-- chevron-left -->
+      <span class="ov-paginacao-pagina"><span class="ov-paginacao-palavra">Página </span>1 de 114</span>
+      <button class="ov-paginacao-botao" type="button" aria-label="Próxima página" title="Próxima página"><svg aria-hidden="true">…</svg></button>                                   <!-- chevron-right -->
+      <button class="ov-paginacao-botao ov-paginacao-extremo" type="button" aria-label="Última página" title="Última página"><svg aria-hidden="true">…</svg></button>             <!-- chevron-last -->
+    </span>
+  </nav>
+</div>
+```
+
+- **As regras** (do `componentes.md`, que manda): só aparece com **mais de uma página** (com uma, o app não põe a `nav`); **25 por página, sem seletor**, salvo motivo da tela; **a página não vai à URL** (filtro e busca recomeçam da primeira); trocar de página **leva ao topo da lista**. Botão sem destino é `disabled`: fica fora do Tab. Cada botão com `aria-label` e `title` iguais.
+- **O CSS** (`telas.css`, classes novas): `.ov-paginacao` (flex, `padding: 10px 16px`, a linha de cima em `ov-borda`, `legenda` em `ov-texto-secundario`; `margin-top: -1px`, para a linha de cima cobrir a de baixo da última linha da tabela: uma linha só); `.ov-paginacao-faixa` e `.ov-paginacao-pagina` com `tabular-nums`; `.ov-paginacao-botoes` à direita (`margin-left: auto`, `gap: 6px`); `.ov-paginacao-botao`, quadrado de 32px (48 no toque), contorno `ov-borda-controle` (o do `.ov-btn-secundario`, que se vê nos dois temas), raio `ov-raio-sm`, hover `ov-linha-hover`, anel de foco de 2px, `disabled` a .6 como o `.ov-btn`, ícone de 16px. Abaixo de 768px, `.ov-paginacao-extremo` (primeira e última) e `.ov-paginacao-palavra` ("Página" e o nome do item, como no esboço da opção B) saem da vista: "1–25 de 2.847" à esquerda e "‹ 1 de 114 ›" à direita.
+- **Os ícones** vêm do app, como em todo o pacote (o Lucide 1.74.0 fixo dos apps, `ChevronFirst`, `ChevronLeft`, `ChevronRight`, `ChevronLast`, de 16px e `aria-hidden`): o pacote não publica glifo de interface, só os ícones de PWA em `icons/`.
+- **Onde não cabe numa linha:** a 375 no toque, o cartão de 343px deixa 309 para a faixa e os botões. "1–25 de 2.847" (89px) e "‹ 1 de 114 ›" (175) cabem; "2.826–2.847 de 2.847" (137) e "‹ 114 de 114 ›" (191) não, e os botões descem para uma segunda linha, à direita (a `nav` vai de 69 a 95px). Medido no exemplo.
+- **`js/paginacao-nucleo.js`** (módulo novo, opcional): a conta que cada app faria a seu modo. `paginacao({ total, pagina = 1, porPagina = 25, nome = ["item", "itens"] })` devolve `pagina` (a pedida, trazida para dentro do intervalo: o total encolheu, a última que existe), `paginas`, `inicio`, `fim`, `visivel` (mais de uma página), `primeira`, `anterior`, `proxima` e `ultima` (o número da página, ou `null` para desativar), `faixa` ("1–25 de 2.847 itens"; "26 de 26 itens" com um item na página; "0 itens"), `faixaCurta` ("1–25 de 2.847"), `nomeDoItem` ("itens" ou "item"), `rotulo` ("Página 1 de 114") e `rotuloCurto` ("1 de 114"); números em pt-BR. `levarAoTopoDaLista(lista)`, chamado com a página nova já na tela: põe o foco na lista (com `tabindex="-1"` se ela não tiver) e, se o topo dela ficou acima da vista, sobe a janela até ele, abaixo da barra superior (`--ov-barra-superior`) com 16px de folga, sem animação. **Por que vale o JS:** os três apps repetiriam a mesma conta (o travessão, o milhar, o plural, o "N de M" curto, a página fora do intervalo, quais botões desativam), e o Materiais já tem a dele; e o "leva ao topo" com o foco é o que se esquece. Quem não quiser, escreve à mão a mesma marcação.
+
+**Como cada app chama.** No React:
+
+```jsx
+import { useEffect, useRef, useState } from "react";
+import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight } from "lucide-react";
+import { paginacao, levarAoTopoDaLista, POR_PAGINA } from "onevessel-ui/js/paginacao-nucleo.js";
+
+function Paginacao({ total, pagina, aoIr, nome }) {
+  const p = paginacao({ total, pagina, nome });
+  if (!p.visivel) return null;
+  const botao = (destino, rotulo, Icone, extremo) => (
+    <button type="button" className={`ov-paginacao-botao${extremo ? " ov-paginacao-extremo" : ""}`}
+      aria-label={rotulo} title={rotulo} disabled={destino === null} onClick={() => aoIr(destino)}>
+      <Icone size={16} aria-hidden="true" />
+    </button>
+  );
+  return (
+    <nav className="ov-paginacao" aria-label="Paginação">
+      <span className="ov-paginacao-faixa">{p.faixaCurta}<span className="ov-paginacao-palavra"> {p.nomeDoItem}</span></span>
+      <span className="ov-paginacao-botoes">
+        {botao(p.primeira, "Primeira página", ChevronFirst, true)}
+        {botao(p.anterior, "Página anterior", ChevronLeft)}
+        <span className="ov-paginacao-pagina"><span className="ov-paginacao-palavra">Página </span>{p.rotuloCurto}</span>
+        {botao(p.proxima, "Próxima página", ChevronRight)}
+        {botao(p.ultima, "Última página", ChevronLast, true)}
+      </span>
+    </nav>
+  );
+}
+
+// Na tela: a página no estado (nunca na URL), de volta a 1 quando o filtro ou
+// a busca mudam; depois de trocar, com a lista nova desenhada, o topo e o foco.
+const [pagina, setPagina] = useState(1);
+const lista = useRef(null);
+const trocou = useRef(false);
+useEffect(() => { setPagina(1); }, [filtro, busca]);
+useEffect(() => { if (trocou.current) { trocou.current = false; levarAoTopoDaLista(lista.current); } }, [linhasDaPagina]);
+const irPara = (n) => { trocou.current = true; setPagina(n); };
+// <div className="ov-cartao" ref={lista}> <table className="ov-tabela">…</table> <Paginacao total={total} pagina={pagina} aoIr={irPara} /> </div>
+```
+
+Com a página buscada no servidor, a dependência do efeito é o resultado que chegou (não a página pedida), para o topo e o foco irem depois do desenho. A lista que recebe o foco é o cartão (ou a tabela); o anel do `:focus-visible` dele aparece só quando se trocou de página pelo teclado.
+
+- **Alteradas pelo nome:** nenhuma regra muda de valor nem de seletor; nenhum token muda. Nascem, no `telas.css`, logo depois da `.ov-rolagem`: `.ov-paginacao`, `.ov-paginacao-faixa`, `.ov-paginacao-botoes`, `.ov-paginacao-pagina`, `.ov-paginacao-botao` (e o `:hover:not(:disabled)`, o `:focus-visible`, o `:disabled` e o `svg` dele), o `.ov-paginacao-botao` no toque e, abaixo de 768px, `.ov-paginacao-extremo` e `.ov-paginacao-palavra`. Nasce o `js/paginacao-nucleo.js` (com `.d.ts`), com entrada nova em `exports`, depois do `toast-acao.js`.
+- **Por que a v3.35.0 é minor:** classes, regras e módulo novos; nada de antes muda (`CLAUDE.md`, "Versão").
+- **O que muda na tela dos apps:** nada, até o app pôr a `nav`. Onde puser: a paginação da suíte embaixo da lista, igual nos apps.
+- **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app). Lido no código de hoje:
+  - **Materiais:** já tem a paginação B local, `src/conteudo/Paginacao.jsx` com `.mat-paginacao*` no `src/conteudo/tabelas.css` (marcada "LOCAL até o PR do pacote"), usada na Atividade da Administração (paginada no servidor, `plural="registros"`). Na adoção: as classes passam a `ov-paginacao*` (os botões deixam o `ov-btn ov-btn-secundario ov-btn-icone` e o tamanho de 32 que a regra local forçava, e levam `ov-paginacao-botao`); a faixa ganha o `ov-paginacao-palavra` em volta de "registros"; o "Página " deixa o `mat-paginacao-extremo` e leva `ov-paginacao-palavra`; a conta passa a `paginacao({ …, nome: ["registro", "registros"] })` (o botão sem destino fica `disabled`, como já era); o `irPara` troca o `scrollIntoView` do topo por `levarAoTopoDaLista` depois que os dados chegam; sai o bloco local do `tabelas.css`. O Catálogo (`App.jsx`, seletor de 50 e botões `bp-icobtn`) passa às 25 fixas com a paginação da suíte no F5-7d, como decidido (D2), e as Requisições no ajuste seguinte.
+  - **Paradas, Bordo, plataforma e Certificados:** nenhuma lista pagina hoje (lido no código); só trocam a tag. Quando uma lista passar a paginar, é esta.
+
 ### Correções do celular (v3.34.0)
 
 Quatro defeitos vistos nos apps a 375px em 07 e 08/12 (`implementacao.md`, "[Suíte] v3.33.0 adotada no Paradas, na Bordo e na plataforma — 07/12", "[Materiais F5] F5-4" e "F5-6"). Tudo abaixo de 768px, fora o `.ov-pular`; a partir de 768px a tela não muda (as capturas de 1280 do exemplo são idênticas byte a byte, fora a mancha da sombra do item 4).
@@ -1116,7 +1192,7 @@ Os utilitários próprios do app (`bg-painel`, `text-texto`) continuam funcionan
 
 ## js/
 
-Comportamento sem framework que a Bordo e o Paradas tinham igual, linha a linha (D1; desde a v3.4.0). ESM puro, sem DOM (fora o `toast-acao.js`, desde a v3.31.0, que mede o Toast na tela) e sem importar pacote nenhum; os tipos vêm junto, para TypeScript strict.
+Comportamento sem framework que a Bordo e o Paradas tinham igual, linha a linha (D1; desde a v3.4.0). ESM puro, sem DOM (fora o `toast-acao.js`, desde a v3.31.0, que mede o Toast na tela, e o `levarAoTopoDaLista` do `paginacao-nucleo.js`, desde a v3.35.0, que recebe a lista) e sem importar pacote nenhum; os tipos vêm junto, para TypeScript strict.
 
 | Arquivo | O que é |
 | --- | --- |
@@ -1137,7 +1213,8 @@ Comportamento sem framework que a Bordo e o Paradas tinham igual, linha a linha 
 | `js/tema-nucleo.js` | O tema da suíte (v3.26.0, MC17): `CHAVE_TEMA` (`ov-tema`), `lerPreferenciaTema`, `gravarPreferenciaTema` (devolve se gravou, desde a v3.32.0), `temaEfetivo`, `ehTema` e `migrarTemaAntigo` (a chave antiga, o mapa e quais valores migram, do app); desde a v3.32.0, `temaDoSistema` (`"claro"`, `"escuro"` ou `null`; sem preferência nenhuma, o tema é o escuro), `CONSULTA_ESCURO` e `CONSULTA_CLARO` |
 | `js/embarcacao-nucleo.js` | O cookie do navio (v3.26.0, MC17): `lerIdDeEmbarcacao`, `embarcacaoDoCookie` (o id num texto de cookies), `cookieDeEmbarcacao` (o texto do `document.cookie`), `OPCOES_DO_COOKIE_EMBARCACAO` (as do `cookies().set` do Next), `idsNoEscopo` e `idNoEscopo`. A regra D4 (qual navio abrir) fica no app |
 | `js/barra-nucleo.js` | A barra inferior do celular (v3.26.0, MC17): `destinosDaBarra(secoes, { foraDoTurno, naBarra })`, `DESTINOS_NA_BARRA` (4) e `SECOES_NA_BARRA` (3) |
-| `js/toast-acao.js` | Onde fica a ação do Toast (v3.31.0): `medirAcaoDoToast(linha)` põe ou tira `data-acao="embaixo"` na `.ov-toast-linha` e devolve a limpeza; `passaDeDuasLinhas`, `MARCA` e `EMBAIXO`. **O único de `js/` com DOM** (recebe o elemento); ver "Toast com a ação embaixo (v3.31.0)" |
+| `js/toast-acao.js` | Onde fica a ação do Toast (v3.31.0): `medirAcaoDoToast(linha)` põe ou tira `data-acao="embaixo"` na `.ov-toast-linha` e devolve a limpeza; `passaDeDuasLinhas`, `MARCA` e `EMBAIXO`. Com DOM (recebe o elemento); ver "Toast com a ação embaixo (v3.31.0)" |
+| `js/paginacao-nucleo.js` | A paginação da suíte (v3.35.0): `paginacao({ total, pagina, porPagina, nome })` devolve a página dentro do intervalo, a faixa ("1–25 de 2.847 itens" e a curta, sem o nome), o "Página N de M" e o "N de M", o destino de cada botão (`null` desativa) e se aparece; `POR_PAGINA` (25); `levarAoTopoDaLista(lista)`, o foco na lista e a janela no topo dela. Ver "Paginação (v3.35.0)" |
 
 ```js
 import { abrir, digitar, teclar, anuncio } from 'onevessel-ui/js/paleta-nucleo.js'
@@ -1158,6 +1235,7 @@ import { lerPreferenciaTema, gravarPreferenciaTema, temaEfetivo, temaDoSistema }
 import { embarcacaoDoCookie, cookieDeEmbarcacao, idNoEscopo } from 'onevessel-ui/js/embarcacao-nucleo.js'
 import { destinosDaBarra } from 'onevessel-ui/js/barra-nucleo.js'
 import { medirAcaoDoToast } from 'onevessel-ui/js/toast-acao.js'
+import { paginacao, levarAoTopoDaLista } from 'onevessel-ui/js/paginacao-nucleo.js'
 ```
 
 Desde a v3.20.0, os seis da rodada de UX (plural, datas e os quatro de teclado); o contrato e um exemplo de cada estão em **Texto, datas e teclado (v3.20.0)**.

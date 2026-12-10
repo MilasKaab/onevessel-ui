@@ -17,7 +17,10 @@ const DA_V3260 = ['barra-nucleo.js', 'embarcacao-nucleo.js', 'tema-nucleo.js'];
 // Desde a v3.31.0, o toast-acao.js (e a entrada dele em exports) também
 // fica fora da conta desta versão: nasce na v3.31.0.
 const DA_V3310 = ['toast-acao.js'];
-const FORA_DA_CONTA = [...DA_V3260, ...DA_V3310];
+// Desde a v3.35.0, o paginacao-nucleo.js (e a entrada dele em exports)
+// também fica fora da conta desta versão: nasce na v3.35.0.
+const DA_V3350 = ['paginacao-nucleo.js'];
+const FORA_DA_CONTA = [...DA_V3260, ...DA_V3310, ...DA_V3350];
 
 // Desde a v3.25.0, estes arquivos são lidos pelas fixtures da v3.24.3 (os
 // bytes da tag, fixos): teste de versão passada compara fixture com fixture.

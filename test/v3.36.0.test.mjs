@@ -19,7 +19,14 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.37.0, os tokens (e a casca, onde ainda era o arquivo atual)
+// são lidos pelas fixtures da v3.36.0: o tom atencao-alta muda os dois.
+const FIXTURAS_V3360 = {
+  'css/casca.css': 'test/fixtures/casca-v3.36.0.css',
+  'css/tokens.css': 'test/fixtures/tokens-v3.36.0.css',
+  'tokens/tokens.json': 'test/fixtures/tokens-v3.36.0.json',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3360[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -155,10 +162,9 @@ test('os outros CSS, os tokens, o preset e todo js/ com os bytes da v3.35.0; nen
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.36.0 com os mesmos exports; README com a tag, a seção, a marcação, a medida e a adoção', () => {
-  assert.equal(pacote.version, '3.36.0');
+// Desde a v3.37.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com os mesmos exports; README com a seção, a marcação, a medida e a adoção', () => {
   assert.equal(Object.keys(pacote.exports).length, 34, 'nenhum export muda');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.36\.0"/);
   const titulo = '### Barra de ações em massa no celular (v3.36.0)';
   assert.equal(leiame.split(titulo).length, 2);
   assert.ok(leiame.indexOf(titulo) < leiame.indexOf('### Paginação (v3.35.0)'), 'a seção nova antes da anterior');

@@ -23,10 +23,15 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
+// Desde a v3.37.0, os tokens (e a casca, onde ainda era o arquivo atual)
+// são lidos pelas fixtures da v3.36.0: o tom atencao-alta muda os dois.
 // Desde a v3.35.0, o telas.css é lido pela fixture da v3.34.0 (os bytes da
 // tag, fixos): a paginação muda as telas.
 const FIXTURAS_V3340 = {
   'css/telas.css': 'test/fixtures/telas-v3.34.0.css',
+  'css/casca.css': 'test/fixtures/casca-v3.36.0.css',
+  'css/tokens.css': 'test/fixtures/tokens-v3.36.0.css',
+  'tokens/tokens.json': 'test/fixtures/tokens-v3.36.0.json',
 };
 const url = (p) => new URL(`../${FIXTURAS_V3340[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');

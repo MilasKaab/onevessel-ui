@@ -239,18 +239,22 @@ a.ov-paleta-item { color: inherit; text-decoration: none; }
    próprio fundo em toda superfície dos dois temas. O .ov-tag-ponto (6px) só
    no cabeçalho do "Precisa de você", com a contagem em .ov-tnum:
      <span class="ov-tag" data-tom="erro"><span class="ov-tag-ponto"></span>Urgente <span class="ov-tnum">2</span></span>
+   O tom atencao-alta (v3.37) é o laranja entre a atenção e o erro: precisa
+   de alguém logo; sem token de ponto próprio, o ponto usa a cor do texto.
    A tag forte, data-tom="critico", é só o Crítico: fundo ov-critico, texto
    ov-sobre-erro e o ícone (triangle-alert, 14px, currentColor). */
 .ov-tag { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: var(--ov-raio-sm); background: var(--ov-tag-neutro-fundo); color: var(--ov-tag-neutro-texto); font: 500 12px/16px var(--font-sans); white-space: nowrap; }
 .ov-tag[data-tom="neutro"] { background: var(--ov-tag-neutro-fundo); color: var(--ov-tag-neutro-texto); }
 .ov-tag[data-tom="info"] { background: var(--ov-tag-info-fundo); color: var(--ov-tag-info-texto); }
 .ov-tag[data-tom="atencao"] { background: var(--ov-tag-atencao-fundo); color: var(--ov-tag-atencao-texto); }
+.ov-tag[data-tom="atencao-alta"] { background: var(--ov-tag-atencao-alta-fundo); color: var(--ov-tag-atencao-alta-texto); }
 .ov-tag[data-tom="erro"] { background: var(--ov-tag-erro-fundo); color: var(--ov-tag-erro-texto); }
 .ov-tag[data-tom="sucesso"] { background: var(--ov-tag-sucesso-fundo); color: var(--ov-tag-sucesso-texto); }
 .ov-tag .ov-tnum { font-variant-numeric: tabular-nums; }
 .ov-tag-ponto { width: 6px; height: 6px; flex: none; border-radius: var(--ov-raio-pill); background: var(--ov-neutro); }
 .ov-tag[data-tom="info"] .ov-tag-ponto { background: var(--ov-info); }
 .ov-tag[data-tom="atencao"] .ov-tag-ponto { background: var(--ov-atencao); }
+.ov-tag[data-tom="atencao-alta"] .ov-tag-ponto { background: var(--ov-tag-atencao-alta-texto); }
 .ov-tag[data-tom="erro"] .ov-tag-ponto { background: var(--ov-erro); }
 .ov-tag[data-tom="sucesso"] .ov-tag-ponto { background: var(--ov-sucesso); }
 .ov-tag[data-tom="critico"] { gap: 4px; background: var(--ov-critico); color: var(--ov-sobre-erro); }

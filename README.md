@@ -43,7 +43,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.36.0"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.37.0"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -795,6 +795,31 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **Por que a v3.27.0 é minor:** classes, regras, keyframe e token novos; nenhum valor de antes muda, nenhum JS nem `exports` muda.
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
+
+### Tom atencao-alta da tag (v3.37.0)
+
+Decisão do Salim de 11/12 (`implementacao.md`, "[Suíte] Tom novo de tag pastel: `atencao-alta`"). A `.ov-tag` ganha um sexto tom, **laranja**, entre a atenção (amarela, que não muda) e o erro: **atenção com prazo curto, precisa de alguém logo**. Nasceu para a escala de prazo do Certificados; qualquer app pode usar com esse sentido.
+
+```html
+<span class="ov-tag" data-tom="atencao-alta">Vence em 12 dias</span>
+<span class="ov-tag" data-tom="atencao-alta"><span class="ov-tag-ponto"></span>Vence em até 30 dias <span class="ov-tnum">3</span></span>
+```
+
+| | Fundo (`ov-tag-atencao-alta-fundo`) | Texto (`ov-tag-atencao-alta-texto`) | Contraste |
+|---|---|---|---|
+| Escuro | `rgba(249,115,22,.20)` | `#fdba74` | 7,15:1 na superfície elevada (a pior), 9,18:1 no fundo |
+| Claro | `#fed7aa` | `#7c2d12` | 6,92:1 (fundo opaco) |
+
+- **Contraste calculado no teste** (WCAG 2.x, com o fundo translúcido do escuro composto sobre `ov-fundo`, `ov-superficie`, `ov-superficie-elevada` e `ov-superficie-recuada`): 4,5:1 ou mais em toda superfície, e 6,1:1 ou mais, como as outras tags.
+- **Distinto da atenção e do erro**: o teste mede a distância de cor (CIE76) — fundos 10 ou mais em toda superfície dos dois temas; textos 20 ou mais no escuro (23,6 da atenção, 38,1 do erro) e 15 ou mais no claro, onde os três textos são escuros e quem separa é o fundo (13,7 da atenção, 24,2 do erro).
+- **O ponto** (`.ov-tag-ponto`, só no cabeçalho com contagem) usa a cor do texto do tom: não há token de ponto laranja de estado, e o `ov-destaque` é a borda do indicador em alerta, não tom de estado.
+- **O CSS** (`casca.css`; nascem, cada uma logo depois da da atenção): `.ov-tag[data-tom="atencao-alta"] { background: var(--ov-tag-atencao-alta-fundo); color: var(--ov-tag-atencao-alta-texto) }` e `.ov-tag[data-tom="atencao-alta"] .ov-tag-ponto { background: var(--ov-tag-atencao-alta-texto) }`. Os dois tokens nascem no `tokens.json` (e no `tokens.css`) logo depois do `ov-tag-atencao-texto`.
+- **Alteradas pelo nome:** nenhuma regra muda de valor nem de seletor; nenhum token velho muda (a `atencao` continua a mesma em toda a suíte). Nenhum `exports` muda.
+- **Por que a v3.37.0 é minor:** tokens e regras novos (`CLAUDE.md`, "Versão").
+- **O que muda na tela dos apps:** nada até o app usar `data-tom="atencao-alta"`; quem não usa só troca a tag.
+- **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app):
+  - **Certificados:** passa "Vence em até 30 dias" e "Pendente de certificação" de `atencao` para `atencao-alta` (escala: `erro` vencido e reprovado; `atencao-alta` até 30 dias e pendente; `atencao` 31 a 60, sem certificado anexado e validade a confirmar; `info` 61 a 90; `sucesso` válido; neutro sob demanda).
+  - **Bordo, Paradas, Materiais e plataforma:** só a tag.
 
 ### Barra de ações em massa no celular (v3.36.0)
 

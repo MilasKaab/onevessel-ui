@@ -182,6 +182,22 @@
     .celular-ex { padding: 0 var(--ov-esp-4) var(--ov-esp-8); }
     .celular-ex .controles-moldura { margin: 0 calc(-1 * var(--ov-esp-4)); padding: var(--ov-esp-4); border-radius: 0; border-left: 0; border-right: 0; }
   }
+  /* Barra de ações em massa no celular (v3.36.0). Cada palco é uma tela
+     de mentira: a barra é fixa, e o translateZ faz dela a referência do
+     fixed (a 24px do pé do palco). Abaixo de 768px a moldura encosta nas
+     bordas da janela, como nas seções de baixo: o palco fica com a largura
+     de um app (343px a 375) e a barra, com 100vw − 32px, igual a ele. */
+  .acoes-massa-ex { padding: 0 var(--ov-esp-6) var(--ov-esp-8); }
+  .acoes-massa-ex > h2 { margin: 0 0 var(--ov-esp-4); }
+  .acoes-massa-ex .controles-moldura + .moldura-rotulo { margin-top: var(--ov-esp-6); }
+  .acoes-massa-ex .massa-palco { position: relative; transform: translateZ(0); height: 200px; border-radius: var(--ov-raio-md); background: var(--ov-superficie); }
+  .acoes-massa-ex .massa-palco[data-acoes="2"] { height: 252px; }
+  .acoes-massa-ex .massa-palco[data-acoes="3"] { height: 304px; }
+  .acoes-massa-ex .massa-palco > .ov-legenda { margin: 0; padding: var(--ov-esp-3) var(--ov-esp-4); }
+  @media (max-width: 767px) {
+    .acoes-massa-ex { padding: 0 var(--ov-esp-4) var(--ov-esp-8); }
+    .acoes-massa-ex .controles-moldura { margin: 0 calc(-1 * var(--ov-esp-4)); padding: var(--ov-esp-4); border-radius: 0; border-left: 0; border-right: 0; }
+  }
   /* Paginação (v3.35.0). Como na seção de cima, abaixo de 768px a moldura
      encosta nas bordas e o cartão fica com a largura de um app. */
   .paginacao-ex { padding: 0 var(--ov-esp-6) var(--ov-esp-8); }
@@ -2317,6 +2333,27 @@
         <a class="ov-btn ov-btn-fantasma" href="#">Ver tudo</a>
         <a href="#">Link de texto (sublinhado pela base do app)</a>
       </div>
+    </div>
+</section>
+
+<section class="acoes-massa-ex">
+  <h2 class="ov-titulo-1">Barra de ações em massa no celular (v3.36.0)</h2>
+  <p class="ov-legenda">A <code>.ov-acoes-massa[data-flutuante]</code> de sempre, na mesma marcação: a contagem (o primeiro filho), as ações e o ✕ (<code>.ov-btn-icone</code>). Abaixo de 768px ela tem a largura da tela menos 32px e duas linhas: a contagem e o ✕ em cima, cada ação numa linha embaixo, na largura toda; o rótulo quebra em vez de ser cortado; o ✕ e as ações têm 44px ou mais (48 no toque). A posição (24px acima do pé, ou da barra inferior) e a entrada não mudam. A partir de 768px, nada muda. Cada palco faz as vezes da tela. Dados fictícios.</p>
+
+    <p class="ov-rotulo moldura-rotulo">Ações em massa · tema escuro</p>
+    <div class="controles-moldura" data-theme="escuro">
+      <div class="massa-palco" data-acoes="1"><p class="ov-legenda">Uma ação (o Embarcar da Bordo)</p><div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="3 selecionadas"><span>3 selecionadas</span><button class="ov-btn ov-btn-primario ov-btn-sm" type="button">Embarcar</button><button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" aria-label="Limpar seleção" title="Limpar seleção">✕</button></div></div>
+      <div class="massa-palco" data-acoes="2"><p class="ov-legenda">Duas ações</p><div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="12 selecionados"><span>12 selecionados</span><button class="ov-btn ov-btn-primario" type="button">Definir área</button><button class="ov-btn ov-btn-secundario" type="button">Imprimir etiquetas</button><button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" aria-label="Limpar seleção" title="Limpar seleção">✕</button></div></div>
+      <div class="massa-palco" data-acoes="3"><p class="ov-legenda">Três ações</p><div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="5 selecionadas"><span>5 selecionadas</span><button class="ov-btn ov-btn-primario" type="button">Aprovar</button><button class="ov-btn ov-btn-secundario" type="button">Mandar de volta ao celular</button><button class="ov-btn ov-btn-secundario" type="button">Exportar</button><button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" aria-label="Limpar seleção" title="Limpar seleção">✕</button></div></div>
+      <div class="massa-palco" data-acoes="longo"><p class="ov-legenda">Rótulo longo, com ícone</p><div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="12 contagens selecionadas"><span>12 contagens selecionadas</span><button class="ov-btn ov-btn-primario" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Ver o que a aprovação faria nas contagens selecionadas</button><button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" aria-label="Limpar seleção" title="Limpar seleção">✕</button></div></div>
+    </div>
+
+    <p class="ov-rotulo moldura-rotulo">Ações em massa · tema claro</p>
+    <div class="controles-moldura" data-theme="claro">
+      <div class="massa-palco" data-acoes="1"><p class="ov-legenda">Uma ação (o Embarcar da Bordo)</p><div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="3 selecionadas"><span>3 selecionadas</span><button class="ov-btn ov-btn-primario ov-btn-sm" type="button">Embarcar</button><button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" aria-label="Limpar seleção" title="Limpar seleção">✕</button></div></div>
+      <div class="massa-palco" data-acoes="2"><p class="ov-legenda">Duas ações</p><div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="12 selecionados"><span>12 selecionados</span><button class="ov-btn ov-btn-primario" type="button">Definir área</button><button class="ov-btn ov-btn-secundario" type="button">Imprimir etiquetas</button><button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" aria-label="Limpar seleção" title="Limpar seleção">✕</button></div></div>
+      <div class="massa-palco" data-acoes="3"><p class="ov-legenda">Três ações</p><div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="5 selecionadas"><span>5 selecionadas</span><button class="ov-btn ov-btn-primario" type="button">Aprovar</button><button class="ov-btn ov-btn-secundario" type="button">Mandar de volta ao celular</button><button class="ov-btn ov-btn-secundario" type="button">Exportar</button><button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" aria-label="Limpar seleção" title="Limpar seleção">✕</button></div></div>
+      <div class="massa-palco" data-acoes="longo"><p class="ov-legenda">Rótulo longo, com ícone</p><div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="12 contagens selecionadas"><span>12 contagens selecionadas</span><button class="ov-btn ov-btn-primario" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Ver o que a aprovação faria nas contagens selecionadas</button><button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" aria-label="Limpar seleção" title="Limpar seleção">✕</button></div></div>
     </div>
 </section>
 

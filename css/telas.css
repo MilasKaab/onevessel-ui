@@ -441,6 +441,23 @@ a.ov-indicador:hover { background-image: linear-gradient(var(--ov-linha-hover), 
 
   /* Acima da .ov-barra-inferior, quando a casca tem uma. */
   .ov-casca:has(.ov-barra-inferior) .ov-acoes-massa[data-flutuante] { bottom: calc(var(--ov-barra-inferior) + env(safe-area-inset-bottom, 0px) + 24px); }
+
+  /* A barra em duas linhas (v3.36.0, opção A do Salim, 11/12): na largura
+     da tela menos 32px, a contagem e o ✕ em cima, cada ação numa linha
+     embaixo, na largura toda, com o rótulo que quebra em vez de cortar.
+     A marcação é a de sempre: o primeiro filho é a contagem, o
+     .ov-btn-icone é o ✕ e os outros filhos são as ações. O ✕ e as ações
+     têm 44px ou mais (48 no toque, pelo controles.css e pela regra de
+     baixo). A posição e a entrada não mudam. */
+  .ov-acoes-massa[data-flutuante] { box-sizing: border-box; flex-wrap: wrap; width: calc(100vw - 32px); height: auto; padding: 4px 4px 8px 8px; row-gap: 4px; white-space: normal; }
+  .ov-acoes-massa[data-flutuante] > :first-child { flex: 1 1 0; min-width: 0; padding-left: 8px; }
+  .ov-acoes-massa[data-flutuante] > .ov-btn-icone { order: 1; min-width: 44px; min-height: 44px; }
+  .ov-acoes-massa[data-flutuante] > :not(:first-child, .ov-btn-icone) { order: 2; flex: 1 1 100%; box-sizing: border-box; height: auto; min-height: 44px; margin-right: 4px; padding-top: 4px; padding-bottom: 4px; white-space: normal; text-align: center; }
+}
+/* No toque, a ação fica nos 48 de todo controle (o height: auto acima
+   tiraria os 48 do .ov-btn). */
+@media (max-width: 767px) and (pointer: coarse) {
+  .ov-acoes-massa[data-flutuante] > :not(:first-child, .ov-btn-icone) { min-height: var(--ov-altura-toque); }
 }
 
 /* ---------- Movimento reduzido ---------- */

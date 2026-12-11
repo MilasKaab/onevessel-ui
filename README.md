@@ -43,7 +43,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.35.0"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.36.0"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -380,8 +380,13 @@ Desde a v3.7.0 (D1 da F5). O CSS que ficava só no `onevessel.css` (e que a Bord
 </div>
 <p class="ov-aviso" data-tom="erro" role="alert"><svg aria-hidden="true">…</svg><span class="ov-aviso-texto">Não consegui enviar.</span></p>
 
-<!-- Barra de ações em massa: data-flutuante dá a posição e a entrada -->
-<div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="3 selecionadas">…</div>
+<!-- Barra de ações em massa: data-flutuante dá a posição e a entrada.
+     A ordem conta (v3.36.0): a contagem primeiro, depois as ações, o ✕ com .ov-btn-icone -->
+<div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="3 selecionadas">
+  <span>3 selecionadas</span>
+  <button class="ov-btn ov-btn-primario ov-btn-sm" type="button">Embarcar</button>
+  <button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" aria-label="Limpar seleção" title="Limpar seleção (Esc)"><svg aria-hidden="true">…</svg></button>
+</div>
 
 <!-- Esqueleto: no formato da tela, sem spinner -->
 <div aria-busy="true"><div aria-hidden="true">
@@ -406,7 +411,7 @@ Desde a v3.7.0 (D1 da F5). O CSS que ficava só no `onevessel.css` (e que a Bord
 - **Alvos de toque** (v3.12.0): em `pointer: coarse`, a `.ov-visao` e os botões do `.ov-segmentado` têm 48px de altura mínima (eram 32 e 30; o segmentado fica com 56). Uma linha de `.ov-visoes` que quebra ganha outra fileira de 48px, 4px abaixo: 52px a mais por fileira.
 - **Miolo do item** (v3.8.0): o `.ov-pendencia-estado` vai ao lado do `.ov-estado`, numa coluna de 88px (as palavras alinham); título (`.ov-pendencia-titulo`, 600, com elipse) e contexto (`.ov-pendencia-contexto`, 12px/16px) em duas linhas; o identificador (`.ov-pendencia-id`, no rótulo 12/16 da fonte do sistema, peso 400, com algarismos tabulares desde a v3.33.0; era mono) antes do título; a seta (`.ov-pendencia-seta`) no fim. Identificador, contexto e seta em `ov-texto-terciario`. **Item sem link** é `div.ov-pendencia`, sem a seta e sem CSS próprio: o realce e o anel de foco são só do `a`. O título da caixa é do app.
 - **Indicadores**: a grade é a `.ov-indicadores`, em `div` ou `ul`; o máximo de 4 é do app. Em `ul`, desde a v3.8.0 o `li` é flex e o cartão ocupa a altura dele: os cartões de uma linha ficam da mesma altura nas duas formas. A grade continua 4/2/1 (1 coluna até 767px).
-- **Barra de ações em massa**: `data-flutuante` põe a `.ov-acoes-massa` fixa, centrada, 24px acima do rodapé e da área segura (no celular, acima da `.ov-barra-inferior`), em `--ov-z-flutuante` e `--ov-fundo-barra` sem desfoque, entrando de 12px em 180ms. Sem o atributo, a caixa é a da v3.6. Com ela na tela, a `.ov-toasts` leva `data-com-barra`. Esc e ✕ limpam a seleção no app.
+- **Barra de ações em massa**: `data-flutuante` põe a `.ov-acoes-massa` fixa, centrada, 24px acima do rodapé e da área segura (no celular, acima da `.ov-barra-inferior`), em `--ov-z-flutuante` e `--ov-fundo-barra` sem desfoque, entrando de 12px em 180ms. Sem o atributo, a caixa é a da v3.6. Com ela na tela, a `.ov-toasts` leva `data-com-barra`. Esc e ✕ limpam a seleção no app. Abaixo de 768px, em duas linhas (v3.36.0; a marcação e o espaço que a lista reserva estão na seção da versão).
 - **Aviso em bloco** (v3.25.0): `.ov-aviso`, uma frase que fica na tela, dentro do conteúdo (o que flutua e some é o Toast). Tons da tag pastel, com o mesmo vocabulário da `.ov-tag`: `data-tom="atencao"` (precisa de uma ação de alguém) e `data-tom="erro"` (não deu certo); sem `data-tom`, a tag neutra. Texto sobre o próprio fundo com 6,15:1 (atenção) e 6,80:1 (erro) no claro, 9,99:1 e 9,39:1 no escuro sobre `--ov-superficie`. O ícone (`svg` filho direto, 16px) vem do app e herda a cor do texto; `.ov-aviso-texto` leva a frase (num `p` ou num `div` com parágrafos), e `.ov-aviso-titulo`, opcional, fica em 600. O `role` (`status` ou `alert`) é do app.
 - **Esqueleto**: `.ov-esqueleto` é o bloco (o app dá a altura; 48px sem ela), `.ov-esqueleto-texto` uma linha de texto (o app dá a largura) e `.ov-esqueleto-linha` uma linha de tabela (44px; 64px no celular). Também serve uma `<tr>` da `.ov-tabela` com um `.ov-esqueleto-texto` por célula. Pulsa só na opacidade.
 - **Movimento reduzido** (`telas.css`): a barra de massa só aparece, já no lugar (`ovFade`, da casca), e o esqueleto não pulsa.
@@ -790,6 +795,49 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **Por que a v3.27.0 é minor:** classes, regras, keyframe e token novos; nenhum valor de antes muda, nenhum JS nem `exports` muda.
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
+
+### Barra de ações em massa no celular (v3.36.0)
+
+Decisão do Salim de 11/12, opção A (`componentes.md`, "Barra de ações em massa (`AcoesMassa`)"; `implementacao.md`, "[Suíte] Barra de ações em massa no celular (v3.36.0)"). Até a v3.35.0, abaixo de 768px a `.ov-acoes-massa[data-flutuante]` era uma linha só (`white-space: nowrap`, `max-width: calc(100vw - 32px)`): com rótulo longo ou mais de uma ação, a ação passava da borda da tela e era cortada. Agora, abaixo de 768px:
+
+- **Largura da tela menos 32px**, em **duas linhas**: a contagem à esquerda e o ✕ à direita em cima; a ação embaixo, na largura toda. Com mais de uma ação, **uma por linha**, na ordem do HTML.
+- **O rótulo da ação quebra** em vez de ser cortado (centrado; o ícone fica à esquerda dele).
+- **Toque de 44px ou mais** no ✕ e nas ações: 44 com mouse (numa janela estreita no computador, onde o `.ov-btn-sm` tinha 28 e o `.ov-btn-icone`, 36) e **48 em `pointer: coarse`**, como todo controle no toque (livro da marca; o celular de verdade é sempre o 48).
+- **A posição e a entrada não mudam**: centrada, 24px acima do pé da tela e da área segura, ou da `.ov-barra-inferior`; sobe 12px em 180ms (só aparece com movimento reduzido).
+- **A partir de 768px nada muda** (as capturas de 1280 do exemplo são idênticas byte a byte às da v3.35.0).
+
+**A marcação continua a mesma** (o app não muda o HTML). O CSS reconhece as partes pelos **filhos diretos** da barra:
+
+```html
+<div class="ov-acoes-massa" data-flutuante role="toolbar" aria-label="3 selecionadas">
+  <span>3 selecionadas</span>                                                  <!-- o primeiro filho: a contagem -->
+  <button class="ov-btn ov-btn-primario ov-btn-sm" type="button">Embarcar</button>  <!-- os outros filhos: as ações -->
+  <button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" aria-label="Limpar seleção" title="Limpar seleção (Esc)"><svg aria-hidden="true">…</svg></button>  <!-- .ov-btn-icone: o ✕ -->
+</div>
+```
+
+- **A contagem é o primeiro filho** (`> :first-child`), seja qual for a tag (o `span` dos três usos de hoje).
+- **O ✕ é o filho com `.ov-btn-icone`** (`> .ov-btn-icone`). Vai para o fim da primeira linha pela ordem visual (`order: 1`); no HTML e no Tab ele continua onde o app o pôs (hoje, depois das ações).
+- **As ações são todos os outros filhos** (`> :not(:first-child, .ov-btn-icone)`): um `.ov-btn`, ou o gatilho de um menu (o "Definir área" do Recebimento do Materiais é o botão filho direto; o menu abre num portal, fora da barra). Cada uma ocupa uma linha.
+- Conferido no código de hoje: a **Bordo** (`src/app/(protegido)/embarque/embarque-painel.tsx`, o Embarcar: `span` com a frase da seleção, o botão "Embarcar" ou "Desembarcar" e o ✕ com `ov-btn-icone`) e o **Materiais** (`src/estoque/Inventario.jsx`: `span.mat-inv-massa-n`, "Ver o que a aprovação faria" e o ✕ `ov-btn-icone`; `src/estoque/Recebimento.jsx`: `span.mat-inv-massa-n`, o gatilho "Definir área" e o mesmo ✕) seguem essa ordem. O Paradas não tem ação em massa.
+
+**A medida da barra de duas linhas**, para o espaço que o app reserva embaixo da lista (medida no exemplo, borda incluída):
+
+| Abaixo de 768px | 1 ação | 2 ações | 3 ações | por linha a mais no rótulo |
+|---|---|---|---|---|
+| No toque (`pointer: coarse`, o celular) | 114px | 166px | 218px | +2px (o botão com rótulo de duas linhas tem 50, não 48) |
+| Com mouse (janela estreita) | 106px | 154px | 202px | +6px (o botão com rótulo de duas linhas tem 50, não 44) |
+
+A barra fica 24px acima do pé (ou da barra inferior); a lista reserva **a altura da barra + 40px** (24 até a barra e 16 de folga), a mesma conta dos 88px do computador (48 + 40). No celular, com uma ação: **154px**. O Materiais usa hoje `padding-bottom: 136px` (`.mat-inv-com-barra`, no `src/conteudo/tabelas.css`): com a barra de 114, a última linha da lista ficava 2px por baixo dela; na adoção, 154.
+
+- **O CSS** (`telas.css`, dentro do `@media (max-width: 767px)` que já existia, logo depois da regra da barra acima da `.ov-barra-inferior`; nascem): `.ov-acoes-massa[data-flutuante] { box-sizing: border-box; flex-wrap: wrap; width: calc(100vw - 32px); height: auto; padding: 4px 4px 8px 8px; row-gap: 4px; white-space: normal }`; `> :first-child { flex: 1 1 0; min-width: 0; padding-left: 8px }` (o texto da contagem fica a 16px da borda, como antes); `> .ov-btn-icone { order: 1; min-width: 44px; min-height: 44px }`; `> :not(:first-child, .ov-btn-icone) { order: 2; flex: 1 1 100%; box-sizing: border-box; height: auto; min-height: 44px; margin-right: 4px; padding-top: 4px; padding-bottom: 4px; white-space: normal; text-align: center }` (8px de cada lado dentro da barra). E um bloco novo, `@media (max-width: 767px) and (pointer: coarse)`, com `min-height: var(--ov-altura-toque)` na ação: o `height: auto` tiraria os 48 que o `controles.css` dá ao `.ov-btn` no toque. O ✕ não precisa: o `min-*` de 44 só sobe, e no toque ele fica nos 48 do `.ov-btn-icone`.
+- **Alteradas pelo nome:** nenhuma regra muda de valor nem de seletor; nenhum token muda. A regra `.ov-acoes-massa[data-flutuante]` de fora do `@media` fica igual; as novas, só abaixo de 768px, ganham dela pela ordem e pelo `@media`. Nenhum `exports` muda.
+- **Por que a v3.36.0 é minor:** regras novas no `telas.css` (`CLAUDE.md`, "Versão").
+- **O que muda na tela dos apps:** abaixo de 768px, a barra de ações em massa deixa de cortar a ação: fica com a largura da tela menos 32px, a contagem e o ✕ em cima, a ação embaixo na largura toda (o Embarcar e o Desembarcar da Bordo; o "Ver o que a aprovação faria" e o "Definir área" do Materiais). A barra fica mais alta (114px no celular, eram 50). A partir de 768px, nada muda.
+- **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app):
+  - **Materiais:** tira a correção local do `src/conteudo/tabelas.css` (o bloco do `@media (max-width: 767px)` com `.ov-acoes-massa[data-flutuante]:has(.mat-inv-massa-ver)`, `.ov-acoes-massa .mat-inv-massa-n`, `.ov-acoes-massa .mat-inv-massa-limpar` e `.ov-acoes-massa .mat-inv-massa-ver`) e passa o `.mat-inv-com-barra` do celular de 136 para 154px. O Recebimento (que não tinha a correção, por não ter o `.mat-inv-massa-ver`) passa a ter as duas linhas sem mudança no JSX, e a lista dele já usa a mesma `.mat-inv-com-barra`; confere a 375.
+  - **Bordo:** só a tag; confere o Embarcar a 375 no toque (a contagem e o ✕ em cima, o "Embarcar"/"Desembarcar" embaixo) e o espaço embaixo da lista com a barra na tela (154px com uma ação).
+  - **Paradas e plataforma:** só a tag (não têm ação em massa).
 
 ### Paginação (v3.35.0)
 

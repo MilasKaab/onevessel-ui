@@ -21,7 +21,12 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.36.0, o telas.css é lido pela fixture da v3.35.0 (os bytes da
+// tag, fixos): a barra de ações em massa do celular muda as telas.
+const FIXTURAS_V3350 = {
+  'css/telas.css': 'test/fixtures/telas-v3.35.0.css',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3350[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -225,12 +230,11 @@ test('levarAoTopoDaLista: o foco na lista (tabindex -1 se não tiver) e a janela
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.35.0 com o export novo depois do toast-acao; README com a tag, a seção, o HTML, as regras e a adoção', () => {
-  assert.equal(pacote.version, '3.35.0');
+// Desde a v3.36.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com o export novo depois do toast-acao; README com a seção, o HTML, as regras e a adoção', () => {
   const lista = Object.keys(pacote.exports);
   assert.equal(lista.length, 34);
   assert.equal(lista[lista.indexOf('./js/paginacao-nucleo.js') - 1], './js/toast-acao.js');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.35\.0"/);
   assert.match(leiame, /### Paginação \(v3\.35\.0\)/);
   assert.ok(leiame.indexOf('### Paginação (v3.35.0)') < leiame.indexOf('### Correções do celular (v3.34.0)'), 'a seção nova antes da anterior');
   assert.match(leiame, /<nav class="ov-paginacao" aria-label="Paginação">/);

@@ -200,6 +200,13 @@
   }
   /* Paginação (v3.35.0). Como na seção de cima, abaixo de 768px a moldura
      encosta nas bordas e o cartão fica com a largura de um app. */
+  .painel-filtros-ex { padding: 0 var(--ov-esp-6) var(--ov-esp-8); }
+  .painel-filtros-ex > h2 { margin: 0 0 var(--ov-esp-4); }
+  .painel-filtros-ex .controles-moldura + .moldura-rotulo { margin-top: var(--ov-esp-6); }
+  .painel-filtros-ex .ov-cartao { padding: var(--ov-esp-4); }
+  .painel-filtros-ex .painel-ex-caso { margin: 0 0 var(--ov-esp-3); }
+  .painel-filtros-ex .painel-ex-lista { margin: var(--ov-esp-3) 0 0; padding-left: 18px; }
+  .painel-filtros-ex .painel-ex-url { margin: var(--ov-esp-2) 0 0; }
   .paginacao-ex { padding: 0 var(--ov-esp-6) var(--ov-esp-8); }
   .paginacao-ex > h2 { margin: 0 0 var(--ov-esp-4); }
   .paginacao-ex .controles-moldura + .moldura-rotulo { margin-top: var(--ov-esp-6); }
@@ -2342,6 +2349,31 @@
     </div>
 </section>
 
+<section class="painel-filtros-ex">
+  <h2 class="ov-titulo-1">Painel de filtros (v3.39.0)</h2>
+  <p class="ov-legenda">Para a lista com muitos campos de filtro: a busca na largura disponível, "Filtros N" (N = campos ligados) e "Limpar" (com filtro ou busca, tira os dois). O painel abre abaixo, com os campos rotulados em grade de 3, 2 e 1 colunas e a contagem de cada opção sobre a visão, sem os outros filtros nem a busca; a opção que nenhum item usa some, salvo a ligada. Campo com uma opção só, ou nenhuma, fica desabilitado no lugar (o Fabricante, aqui), salvo com filtro ligado nele. As etiquetas ficam à vista com o painel fechado, e abaixo delas o "N de M itens" em <code>aria-live</code>. Abaixo de 768px o mesmo botão abre a Folha de tela cheia, com "Limpar" e "Ver N itens"; fechar a Folha depois de mudar algo regrava os filtros na URL (a linha "URL" faz as vezes da barra). Depois de tirar uma etiqueta, de "Limpar" ou de fechar a Folha, o foco volta ao "Filtros". Tudo pelo <code>js/painel-filtros-nucleo.js</code>. Dados fictícios.</p>
+
+    <p class="ov-rotulo moldura-rotulo">Painel de filtros · tema escuro</p>
+    <div class="controles-moldura" data-theme="escuro">
+      <div class="ov-cartao" data-painel-ex="escuro-fechado" data-filtros='{"local":"conves","certificado":"vencido"}' data-aberto="nao">
+        <p class="ov-rotulo painel-ex-caso">Fechado, com duas etiquetas</p>
+      </div>
+      <div class="ov-cartao" data-painel-ex="escuro-aberto" data-filtros='{"categoria":"Manilha"}' data-aberto="sim">
+        <p class="ov-rotulo painel-ex-caso">Aberto, com o Fabricante desabilitado</p>
+      </div>
+    </div>
+
+    <p class="ov-rotulo moldura-rotulo">Painel de filtros · tema claro</p>
+    <div class="controles-moldura" data-theme="claro">
+      <div class="ov-cartao" data-painel-ex="claro-fechado" data-filtros='{"local":"conves","certificado":"vencido"}' data-aberto="nao">
+        <p class="ov-rotulo painel-ex-caso">Fechado, com duas etiquetas</p>
+      </div>
+      <div class="ov-cartao" data-painel-ex="claro-aberto" data-filtros='{"categoria":"Manilha"}' data-aberto="sim">
+        <p class="ov-rotulo painel-ex-caso">Aberto, com o Fabricante desabilitado</p>
+      </div>
+    </div>
+</section>
+
 <section class="acoes-massa-ex">
   <h2 class="ov-titulo-1">Barra de ações em massa no celular (v3.36.0)</h2>
   <p class="ov-legenda">A <code>.ov-acoes-massa[data-flutuante]</code> de sempre, na mesma marcação: a contagem (o primeiro filho), as ações e o ✕ (<code>.ov-btn-icone</code>). Abaixo de 768px ela tem a largura da tela menos 32px e duas linhas: a contagem e o ✕ em cima, cada ação numa linha embaixo, na largura toda; o rótulo quebra em vez de ser cortado; o ✕ e as ações têm 44px ou mais (48 no toque). A posição (24px acima do pé, ou da barra inferior) e a entrada não mudam. A partir de 768px, nada muda. Cada palco faz as vezes da tela. Dados fictícios.</p>
@@ -2767,6 +2799,156 @@
       desenhar(agora[botao.dataset.ir])
       levarAoTopoDaLista(lista)
     })
+  }
+</script>
+<script type="module">
+  // Painel de filtros (v3.39.0): o que o app faz com o
+  // js/painel-filtros-nucleo.js. As opções contadas, o campo desabilitado,
+  // as etiquetas, o N e o "Limpar" vêm do núcleo; o app desenha, guarda os
+  // filtros (aqui, a linha "URL" faz as vezes da barra) e devolve o foco ao
+  // "Filtros". Import dinâmico, como o da paginação.
+  const { camposDoPainel, textoDaOpcao, resumoDoPainel, semOFiltro, criarMarcaDaFolha } = await import('../js/painel-filtros-nucleo.js')
+  const { FOCAVEIS, focoQueGira } = await import('../js/foco-preso.js')
+  const { plural } = await import('../js/texto.js')
+
+  const SVG = {
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    filtros: '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+    expandir: '<path d="m6 9 6 6 6-6"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  }
+  const icone = (nome, tamanho = 16, classe = '') => `<svg${classe ? ` class="${classe}"` : ''} width="${tamanho}" height="${tamanho}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[nome]}</svg>`
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+
+  const ITENS = [
+    { nome: 'Cinta de poliéster 2 t', local: 'conves', categoria: 'Cinta', certificado: 'valido', inspecao: '2026-11-03' },
+    { nome: 'Cinta de poliéster 5 t', local: 'conves', categoria: 'Cinta', certificado: 'vencido', inspecao: '2026-06-18' },
+    { nome: 'Manilha curva 3/4 pol.', local: 'conves', categoria: 'Manilha', certificado: 'vencido', inspecao: '2026-05-02' },
+    { nome: 'Manilha reta 1 pol.', local: 'paiol', categoria: 'Manilha', certificado: 'a_vencer', inspecao: '2026-09-21' },
+    { nome: 'Manilha curva 1/2 pol.', local: 'paiol', categoria: 'Manilha', certificado: 'valido', inspecao: '2026-12-01' },
+    { nome: 'Estropo de cabo de aço 3 m', local: 'conves', categoria: 'Estropo', certificado: 'a_vencer', inspecao: '2026-08-14' },
+    { nome: 'Olhal giratório M20', local: 'paiol', categoria: 'Olhal', certificado: 'valido', inspecao: '2026-10-30' },
+    { nome: 'Gancho com trava 3,2 t', local: 'conves', categoria: 'Gancho', certificado: 'vencido', inspecao: '2026-04-09' },
+  ].map((item) => ({ ...item, fabricante: 'Içamentos Atlântico' }))
+  const CERTIFICADO = [{ valor: 'valido', rotulo: 'Válido' }, { valor: 'a_vencer', rotulo: 'A vencer' }, { valor: 'vencido', rotulo: 'Vencido' }]
+  const daLista = (chave) => (linhas) => [...new Set(linhas.map((l) => l[chave]))].sort((a, b) => a.localeCompare(b, 'pt-BR')).map((v) => ({ valor: v, rotulo: v }))
+  const CAMPOS = [
+    { chave: 'local', rotulo: 'Local', vazio: 'Todos os locais', etiqueta: 'Local é', opcoes: [{ valor: 'conves', rotulo: 'Convés' }, { valor: 'paiol', rotulo: 'Paiol' }, { valor: 'oficina', rotulo: 'Oficina' }], casa: (l, v) => l.local === v },
+    { chave: 'categoria', rotulo: 'Categoria', vazio: 'Todas as categorias', etiqueta: 'Categoria é', opcoes: daLista('categoria'), casa: (l, v) => l.categoria === v },
+    { chave: 'certificado', rotulo: 'Certificado', vazio: 'Todas as situações', etiqueta: 'Certificado é', opcoes: CERTIFICADO, casa: (l, v) => l.certificado === v },
+    { chave: 'fabricante', rotulo: 'Fabricante', vazio: 'Todos os fabricantes', etiqueta: 'Fabricante é', opcoes: daLista('fabricante'), casa: (l, v) => l.fabricante === v },
+    { chave: 'desde', rotulo: 'Inspecionado desde', etiqueta: 'Inspecionado desde', tipo: 'data', valorDaEtiqueta: (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v.split('-').reverse().join('/') : null) },
+  ]
+  const casaTudo = (l, filtros, busca) => CAMPOS.every((c) => {
+    const v = filtros[c.chave]
+    if (!v) return true
+    return c.tipo === 'data' ? l.inspecao >= v : c.casa(l, v)
+  }) && (!busca.trim() || l.nome.toLocaleLowerCase('pt-BR').includes(busca.trim().toLocaleLowerCase('pt-BR')))
+  const textoDaContagem = (n, total) => (n === total ? plural(total, 'item', 'itens') : `${n} de ${plural(total, 'item', 'itens')}`)
+  const celular = matchMedia('(max-width: 767px)')
+
+  // O "aberto" do exemplo vale a partir de 768px: no celular, o painel é a
+  // Folha, que abre pelo botão.
+  for (const raiz of document.querySelectorAll('[data-painel-ex]')) {
+    const id = `painel-${raiz.dataset.painelEx}`
+    const estado = { filtros: JSON.parse(raiz.dataset.filtros), busca: '', aberto: raiz.dataset.aberto === 'sim' && !celular.matches, url: '', nota: '' }
+    const marca = criarMarcaDaFolha()
+    const caso = raiz.querySelector('.painel-ex-caso').outerHTML
+    const gravarUrl = (nota) => {
+      const q = new URLSearchParams(CAMPOS.filter((c) => estado.filtros[c.chave]).map((c) => [c.chave, estado.filtros[c.chave]])).toString()
+      estado.url = q ? `?${q}` : '(sem filtro)'
+      estado.nota = nota
+    }
+    gravarUrl('')
+
+    const camposHtml = (campos) => `<div class="ov-painel-filtros-campos"${!celular.matches ? ` id="${id}-campos"` : ''}>${campos.map((c) => {
+      const idc = `${id}-${c.chave}`
+      const controle = c.tipo === 'data'
+        ? `<input class="ov-campo" type="date" id="${idc}" data-campo="${c.chave}" value="${esc(c.valor ?? '')}">`
+        : `<select class="ov-campo" id="${idc}" data-campo="${c.chave}"${c.desabilitado ? ' disabled' : ''}><option value="">${esc(c.vazio)}</option>${c.opcoes.map((o) => `<option value="${esc(o.valor)}"${o.valor === c.valor ? ' selected' : ''}>${esc(textoDaOpcao(o))}</option>`).join('')}</select>`
+      return `<div class="ov-campo-grupo"><label class="ov-label" for="${idc}">${esc(c.rotulo)}</label>${controle}</div>`
+    }).join('')}</div>`
+
+    const desenhar = (focar) => {
+      const campos = camposDoPainel(CAMPOS, ITENS, estado.filtros)
+      const { etiquetas, n, podeLimpar } = resumoDoPainel(campos, estado.filtros, estado.busca)
+      const visiveis = ITENS.filter((l) => casaTudo(l, estado.filtros, estado.busca))
+      const folha = estado.aberto && celular.matches
+      const ativo = document.activeElement
+      const manter = raiz.contains(ativo) ? (ativo.dataset.campo ? `[data-campo="${ativo.dataset.campo}"]` : ativo.dataset.acao ? `[data-acao="${ativo.dataset.acao}"]` : null) : null
+      raiz.innerHTML = `${caso}
+        <div class="ov-painel-filtros">
+          <div class="ov-painel-filtros-linha">
+            <label class="ov-painel-filtros-busca">${icone('search')}<input class="ov-campo" type="search" data-campo="busca" value="${esc(estado.busca)}" placeholder="Buscar por nome do item…" aria-label="Buscar nos itens"></label>
+            <button class="ov-btn ov-btn-secundario" type="button" data-acao="filtros" aria-expanded="${estado.aberto}"${celular.matches ? '' : ` aria-controls="${id}-campos"`}>${icone('filtros')}Filtros${n > 0 ? `<span class="ov-painel-filtros-n">${n}</span>` : ''}${celular.matches ? '' : icone('expandir', 16, 'ov-painel-filtros-expandir')}</button>
+            ${podeLimpar ? `<button class="ov-btn ov-btn-fantasma" type="button" data-acao="limpar">${icone('x')}Limpar</button>` : ''}
+          </div>
+          ${estado.aberto && !celular.matches ? camposHtml(campos) : ''}
+          <div class="ov-painel-filtros-etiquetas">
+            ${etiquetas.map((e) => `<span class="ov-chip-filtro"><span><span class="campo">${esc(e.campo)}</span> ${esc(e.valor)}</span><button type="button" data-tirar="${e.chave}" aria-label="Tirar o filtro ${esc(e.campo.replace(/ é$/, ''))}" title="Tirar o filtro">${icone('x', 14)}</button></span>`).join('')}
+            <span class="ov-painel-filtros-contagem" aria-live="polite">${textoDaContagem(visiveis.length, ITENS.length)}</span>
+          </div>
+        </div>
+        <ul class="painel-ex-lista ov-legenda">${visiveis.map((l) => `<li>${esc(l.nome)}</li>`).join('')}</ul>
+        <p class="ov-legenda painel-ex-url">URL: <code>${esc(estado.url)}</code>${estado.nota ? ` · ${esc(estado.nota)}` : ''}</p>
+        ${folha ? `<div class="ov-veu" aria-hidden="true" data-acao="fechar"></div>
+        <div class="ov-folha" data-altura="cheia" role="dialog" aria-modal="true" aria-labelledby="${id}-titulo" tabindex="-1">
+          <div class="ov-folha-topo"><h2 class="ov-folha-titulo" id="${id}-titulo">Filtros</h2><button class="ov-btn ov-btn-fantasma ov-btn-icone" type="button" data-acao="fechar" aria-label="Fechar" title="Fechar">${icone('x')}</button></div>
+          <div class="ov-folha-corpo ov-painel-filtros-folha">${camposHtml(campos)}</div>
+          <div class="ov-folha-rodape"><button class="ov-btn ov-btn-secundario" type="button" data-acao="limpar-folha"${podeLimpar ? '' : ' disabled'}>Limpar</button><button class="ov-btn ov-btn-primario" type="button" data-acao="fechar">Ver ${plural(visiveis.length, 'item', 'itens')}</button></div>
+        </div>` : ''}`
+      const alvo = focar ?? manter
+      const el = alvo ? raiz.querySelector(alvo) : null
+      if (el && !el.disabled) {
+        el.focus()
+        if (el.dataset.campo === 'busca') el.setSelectionRange(el.value.length, el.value.length)
+      }
+    }
+    const folhaAberta = () => estado.aberto && celular.matches
+    const filtrar = (novos) => {
+      marca.filtrou(folhaAberta())
+      estado.filtros = novos
+      gravarUrl(folhaAberta() ? 'gravada na entrada da Folha' : '')
+    }
+    const fecharFolha = () => {
+      estado.aberto = false
+      if (marca.fechou()) gravarUrl('regravada na entrada da lista ao fechar a Folha')
+      desenhar('[data-acao="filtros"]')
+    }
+
+    raiz.addEventListener('click', (e) => {
+      const tirar = e.target.closest('[data-tirar]')
+      if (tirar) { filtrar(semOFiltro(estado.filtros, tirar.dataset.tirar)); desenhar('[data-acao="filtros"]'); return }
+      const acao = e.target.closest('[data-acao]')?.dataset.acao
+      if (acao === 'filtros') { estado.aberto = !estado.aberto; desenhar(folhaAberta() ? '.ov-folha select:not([disabled]), .ov-folha input' : '[data-acao="filtros"]') }
+      else if (acao === 'limpar' || acao === 'limpar-folha') {
+        estado.busca = ''
+        if (Object.keys(estado.filtros).length) filtrar({})
+        if (acao === 'limpar-folha') desenhar('[data-acao="limpar-folha"]:not([disabled]), .ov-folha select:not([disabled])')
+        else desenhar('[data-acao="filtros"]')
+      } else if (acao === 'fechar') fecharFolha()
+    })
+    raiz.addEventListener('change', (e) => {
+      const chave = e.target.dataset.campo
+      if (!chave || chave === 'busca') return
+      filtrar(e.target.value ? { ...semOFiltro(estado.filtros, chave), [chave]: e.target.value } : semOFiltro(estado.filtros, chave))
+      desenhar()
+    })
+    raiz.addEventListener('input', (e) => {
+      if (e.target.dataset.campo !== 'busca') return
+      estado.busca = e.target.value
+      desenhar()
+    })
+    raiz.addEventListener('keydown', (e) => {
+      if (!folhaAberta()) return
+      if (e.key === 'Escape') { e.preventDefault(); fecharFolha(); return }
+      if (e.key !== 'Tab') return
+      const focaveis = [...raiz.querySelectorAll('.ov-folha ' + FOCAVEIS.split(', ').join(', .ov-folha '))]
+      const proximo = focoQueGira(focaveis, document.activeElement, e.shiftKey)
+      if (proximo) { e.preventDefault(); proximo.focus() }
+    })
+    celular.addEventListener('change', () => desenhar())
+    desenhar(null)
   }
 </script>
 </body>

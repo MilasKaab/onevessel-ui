@@ -12,7 +12,7 @@ Este repositório é a única fonte das cores, tipografia, espaçamentos, CSS de
 | `css/tokens.css` | Gerado do arquivo acima. Variáveis CSS (`--ov-*`), tema escuro na raiz e claro em `[data-theme="claro"]` |
 | `css/casca.css` | Só a estrutura das telas: barra lateral (240px; 56px recolhida abaixo de 1024px e, desde a v3.15.0, por escolha da pessoa, com o botão `.ov-lateral-alternar`), barra superior, cabeçalho e barra inferior do celular (abaixo de 768px), seletor de embarcação, conta, sincronização, menu (com o rótulo de grupo e o item da seção aberta), paleta (com a lista, o aviso e o anel do campo), folha móvel do "Mais" (com o topo, a lista e a conta, desde a v3.11.0), etiqueta, estado (`.ov-estado`), faixa e estados de tela. Importável sozinha: sem `body`, sem base de 14px, sem impressão |
 | `css/janelas.css` | As camadas sobre a tela: Diálogo, Toast, Painel lateral, rodapé e alturas da folha móvel, e o `ov-btn-perigo`. Importável sozinho, como a casca (depende de `tokens.css` e `casca.css`; o `ov-btn-perigo`, da base do `controles.css`) |
-| `css/telas.css` | O que vai dentro da tela (v3.7.0; o miolo do item do Precisa de você e o cartão que estica na grade desde a v3.8.0): tipografia, cartão e indicadores (grade 4/2/1), Precisa de você, visões e filtros, contador, progresso, segmentado, checkbox, tabela (lista de linhas abaixo de 768px), paginação (desde a v3.35.0), barra de ações em massa e esqueleto. Importável sozinho, como a casca (depende de `tokens.css` e, para o movimento reduzido, de `casca.css`) |
+| `css/telas.css` | O que vai dentro da tela (v3.7.0; o miolo do item do Precisa de você e o cartão que estica na grade desde a v3.8.0): tipografia, cartão e indicadores (grade 4/2/1), Precisa de você, visões e filtros, contador, progresso, segmentado, checkbox, tabela (lista de linhas abaixo de 768px), paginação (desde a v3.35.0), painel de filtros (desde a v3.39.0), barra de ações em massa e esqueleto. Importável sozinho, como a casca (depende de `tokens.css` e, para o movimento reduzido, de `casca.css`) |
 | `css/controles.css` | Botões e campo (v3.12.0; antes, só no `onevessel.css`): `.ov-btn` e as variantes, `.ov-campo-grupo`, `.ov-label`, `.ov-campo`, `.ov-ajuda` e `.ov-erro-campo`; desde a v3.13.0, o `textarea.ov-campo`, o campo de linha (`.ov-campo[data-densidade="linha"]`) e o ícone do erro. Importável sozinho, como a casca (depende só de `tokens.css`) |
 | `css/onevessel.css` | A base de 14px, o ícone de app e a matriz de permissões. Começa importando `casca.css`, `janelas.css`, `telas.css`, `relatorio.css` e `controles.css` |
 | `css/relatorio.css` | O papel dos relatórios internos (v3.10.0): folha, timbre, resumo, seções, tabela, coluna numérica e estado com símbolo. Só `.rel-*`; importável sozinho, como a casca (depende de `tokens.css` e `fontes.css`). Importa o `previa.css` |
@@ -24,7 +24,7 @@ Este repositório é a única fonte das cores, tipografia, espaçamentos, CSS de
 | `icons/` | `plataforma/`: os ícones do PWA da OneVessel (192, 512, maskable, apple-touch-icon e o SVG de origem); `bordo/`, `paradas/` e `materiais/`: só o `icone.svg` de cada módulo, que não é instalável (v3.14.0) |
 | `marca/` | O logo horizontal da BRAM Offshore (`bram-offshore-horizontal.png`, 2425×1073, fundo transparente), para o timbre dos relatórios (v3.10.0) |
 | `manifestos/` | O `plataforma.webmanifest`, modelo do manifesto do PWA da OneVessel, o único instalável (desde a v3.14.0; os dos módulos saíram) |
-| `js/` | O comportamento que os apps repetiam linha a linha (D1): o núcleo da paleta de comandos, o foco preso dos diálogos e, desde a v3.6.0, o núcleo do Toast, o teclado do Painel lateral, a pilha de camadas modais e o registro de alterações, e, desde a v3.8.0, o teclado da linha da tabela; desde a v3.15.0, a lateral recolhida por escolha; desde a v3.20.0, o plural, as datas e os teclados das abas, da lista de cards, do menu e do "+ Filtro"; desde a v3.26.0, o tema, o cookie do navio e a barra inferior; desde a v3.31.0, a medida da ação do Toast; desde a v3.35.0, a conta da paginação. ESM puro, sem dependência (nem de React), com `.d.ts` |
+| `js/` | O comportamento que os apps repetiam linha a linha (D1): o núcleo da paleta de comandos, o foco preso dos diálogos e, desde a v3.6.0, o núcleo do Toast, o teclado do Painel lateral, a pilha de camadas modais e o registro de alterações, e, desde a v3.8.0, o teclado da linha da tabela; desde a v3.15.0, a lateral recolhida por escolha; desde a v3.20.0, o plural, as datas e os teclados das abas, da lista de cards, do menu e do "+ Filtro"; desde a v3.26.0, o tema, o cookie do navio e a barra inferior; desde a v3.31.0, a medida da ação do Toast; desde a v3.35.0, a conta da paginação; desde a v3.39.0, o painel de filtros. ESM puro, sem dependência (nem de React), com `.d.ts` |
 | `exemplo/` | Página de conferência com tudo aplicado nos dois temas, inclusive a casca |
 | `scripts/conferir.mjs` | `npm run conferir`: confere a divisão entre `casca.css`, `janelas.css`, `telas.css`, `controles.css`, `relatorio.css`, `previa.css`, `onevessel.css` e `impressao.css` (o `relatorio.css` só com `.rel-*`, sem base e importando o `previa.css`; o `previa.css` só com a barra e a área, sem `@page` e, no papel, só escondendo; o `impressao.css` só com `.rel-*` e `@page` com nome, sem `visibility` nem `position: absolute`; e que todo CSS está em `exports`), que nenhum CSS tem `outline: none` (sem exceção desde a v3.12.0), que nenhum nome antigo de app sobrou e que `js/` só importa caminho relativo, tem um `.d.ts` por `.js` e está todo em `exports` |
 | `test/` | `npm run testar`: os testes de `js/`, sem DOM, e os da divisão do CSS (`css.test.mjs`: o que saiu do `onevessel.css` na v3.5.0 mora no `janelas.css`, o `.ov-estado` da v3.6.0 no `casca.css` e as telas da v3.7.0 no `telas.css`, com os mesmos valores; na v3.8.0, toda regra do `telas.css` da v3.7.0 com os mesmos valores, mais o miolo do item e o cartão que estica; na v3.9.0, toda regra do `casca.css` e do `janelas.css` da v3.8.0 igual, fora a lista que ganhou o recuo lateral, e nela a fórmula da v3.8.0 com o recuo em 0; e o contraste dos estados novos nos dois temas, pelos tokens; e `relatorio.test.mjs`, da v3.10.0: o `onevessel.css` com o que importa igual ao da v3.9.0 fora as três regras alteradas pelo nome, o `relatorio.css` e o `impressao.css` sem seletor global, `th` com 8,5pt ou mais, as duas páginas com nome e o logo pelo sha256; `temas.test.mjs`, da v3.10.1: o `tokens.css` com `color-scheme: dark` na raiz e no escuro e `light` no claro; e `v3.11.0.test.mjs`: toda regra dos CSS da v3.10.1 igual, fora as alteradas pelo nome (a sombra do cartão no claro, a alça, o campo da paleta e o hover do primário), o que nasceu exatamente pela lista, os valores das classes novas, o `previa.css` e o contraste do hover do primário, do cartão aberto e da paleta; e `v3.12.0.test.mjs`: toda regra dos CSS da v3.11.0 igual, fora as alteradas pelo nome (o campo, o foco do campo, o botão no toque e o hover do indicador), o que nasceu exatamente pela lista, o `controles.css` importável sozinho e importado por último pelo `onevessel.css`, nenhum `outline: none`, o cartão clicável, os alvos de toque e o contraste do campo e do realce; e `v3.13.0.test.mjs`: toda regra dos CSS da v3.12.0 igual, sem alterada nenhuma, o que nasceu exatamente pela lista (com a barra de ações em massa no toque pelo nome), o campo de linha no computador e no toque, o `textarea`, o ícone do erro, o `controles.css` importável sozinho e o exemplo; e `v3.14.0.test.mjs`: `manifestos/` e `icons/` com exatamente os 9 arquivos que ficam, com o sha256 da v3.13.0, os módulos sem manifesto nem PNG, o `gerar-icones.mjs` com PNG só para a plataforma e o exemplo; e `v3.15.0.test.mjs`: toda regra do `casca.css` da v3.14.0 igual, o que nasceu exatamente pela lista, a lateral recolhida por escolha com as mesmas declarações da de abaixo de 1024px (sem a margem), nenhuma `transition`, o botão escondido abaixo de 1024px, o núcleo (ler, gravar, alternar, aplicar, armazenamento quebrado, evento de outra aba) e o exemplo; e `v3.15.1.test.mjs`: toda regra do `casca.css` da v3.15.0 igual, fora as alteradas pelo nome (o `data-fixo` e o botão), nenhuma nascida, os dois blocos de recolhido ainda iguais, o botão com texto, o rodapé na ordem e, com o Chromium do Playwright instalado, os centros dos ícones medidos no exemplo recolhido (iguais, com 1px de tolerância, a 1280px pelo atributo e a 900px pela largura). Desde a v3.11.0, os testes das versões anteriores comparam fixture com fixture). Roda `node --test "test/*.test.mjs"`, com o glob do próprio Node: no Node 24, `node --test test/` não abre pasta |
@@ -43,7 +43,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.38.0"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.39.0"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -796,6 +796,59 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
 
+### Painel de filtros (v3.39.0)
+
+Decisão do Salim de 12/12 (`implementacao.md`, "[Suíte] Painel de filtros como componente do `onevessel-ui`", PF1 a PF3, e "[Suíte] Painel de filtros: API do núcleo e cinco condutas"; `componentes.md`, "Painel de filtros (`PainelDeFiltros`)"). O painel das Requisições do Materiais, que o Certificados copiou como código local no L1, vira componente do pacote: **CSS + núcleo sem framework**, como a Paleta e o Toast. Cada app mantém o JSX.
+
+```html
+<div class="ov-painel-filtros">
+  <div class="ov-painel-filtros-linha">
+    <label class="ov-painel-filtros-busca"><svg aria-hidden="true">…</svg><input class="ov-campo" type="search" placeholder="Buscar por nome do item…" aria-label="Buscar nos itens"></label>
+    <button class="ov-btn ov-btn-secundario" type="button" aria-expanded="true" aria-controls="campos">
+      <svg aria-hidden="true">…</svg>Filtros<span class="ov-painel-filtros-n">2</span><svg class="ov-painel-filtros-expandir" aria-hidden="true">…</svg>
+    </button>
+    <button class="ov-btn ov-btn-fantasma" type="button"><svg aria-hidden="true">…</svg>Limpar</button>
+  </div>
+  <div class="ov-painel-filtros-campos" id="campos">
+    <div class="ov-campo-grupo"><label class="ov-label" for="local">Local</label><select class="ov-campo" id="local">…</select></div>
+    <div class="ov-campo-grupo"><label class="ov-label" for="fab">Fabricante</label><select class="ov-campo" id="fab" disabled>…</select></div>
+  </div>
+  <div class="ov-painel-filtros-etiquetas">
+    <span class="ov-chip-filtro"><span><span class="campo">Local é</span> Convés</span><button type="button" aria-label="Tirar o filtro Local">…</button></span>
+    <span class="ov-painel-filtros-contagem" aria-live="polite">3 de 8 itens</span>
+  </div>
+</div>
+```
+
+- **Classes novas** (`telas.css`, logo depois do `.ov-chip-filtro` no toque): `.ov-painel-filtros` (a caixa, sem padding: vai dentro do cartão da lista), `-linha`, `-busca` (a lupa dentro do campo), `-n` (a pílula do N), `-expandir` (a seta, girada pelo `aria-expanded="true"` do botão, sem transição), `-campos` (grade de **3 colunas, 2 de 768 a 1023px e 1 abaixo de 768px**), `-data` (o campo de data abaixo de um select), `-etiquetas`, `-contagem` (abaixo de 768px, na linha de baixo) e `-folha` (o corpo da Folha, uma coluna). O campo desabilitado fica no lugar, com o `.6` do botão desabilitado. Dentro, só classes que já existiam: `.ov-campo-grupo`, `.ov-label`, `.ov-campo`, `.ov-chip-filtro`, `.ov-btn`. 48px no toque pelas regras que elas já têm.
+- **No celular** (abaixo de 768px), o mesmo botão "Filtros" abre a Folha que já existe, `.ov-folha[data-altura="cheia"]`, com o corpo `.ov-folha-corpo.ov-painel-filtros-folha` e "Limpar" e "Ver N itens" no `.ov-folha-rodape`. O app põe o `.ov-veu` e prende o foco (`foco-preso.js`).
+- **O núcleo** (`js/painel-filtros-nucleo.js`, com `.d.ts`), que não toca o DOM nem a URL:
+
+```ts
+camposDoPainel(campos, linhas, filtros): CampoContado[]   // opções contadas, valor, desabilitado
+textoDaOpcao(opcao): string                               // "Convés (1.234)"
+etiquetasDosFiltros(campos, filtros): Etiqueta[]          // { chave, campo: "Local é", valor: "Convés" }
+resumoDoPainel(campos, filtros, busca?): { etiquetas, n, podeLimpar }
+semOFiltro(filtros, chave, junto?): Record<string, string>
+criarMarcaDaFolha(): { filtrou(folhaAberta), fechou(): boolean }
+```
+
+- **As condutas, uma só na suíte:**
+  - **A contagem é sobre a visão aberta, sem os outros filtros nem a busca** (o app passa essas linhas). Toda opção tem contagem; a que nenhum item usa some, salvo a ligada, que fica com 0. Não há campo "fixo" sem número.
+  - **Campo com uma opção só, ou nenhuma, fica desabilitado**, salvo com filtro ligado nele (PF2). O campo de data (`tipo: "data"`) nunca. Os campos nunca somem nem mudam de ordem.
+  - **Um valor por campo.** O N do "Filtros" é o número de etiquetas; sem nada, só "Filtros".
+  - **"Limpar" aparece com filtro ou busca e tira os dois**; a palavra é "Limpar" na linha e no rodapé da Folha.
+  - **Fechar a Folha depois de mudar algo regrava os filtros de agora na URL** (D102 do Certificados): com a Folha aberta, o `replaceState` cai na entrada do histórico dela, e voltar à lista devolveria a URL de antes. O app chama `marca.filtrou(folhaAberta)` a cada filtro e, ao fechar por qualquer caminho, regrava se `marca.fechou()` der `true`.
+  - **O foco volta ao botão "Filtros"** depois de tirar uma etiqueta, de "Limpar" ou de fechar a Folha. É do app; o exemplo mostra.
+- **Fixture:** `test/fixtures/telas-v3.38.0.css` (os bytes da tag). Os testes da v3.36.0, v3.37.0 e v3.38.0 passam a ler o `telas.css` por ela, e os de antes deixam o `painel-filtros-nucleo` fora da conta de `js/` e de `exports`.
+- **Alteradas pelo nome:** nenhuma regra muda de valor nem de seletor; nenhum token muda.
+- **Por que a v3.39.0 é minor:** classes, regras, arquivo e `exports` novos (`./js/painel-filtros-nucleo.js`, depois do `paginacao-nucleo`).
+- **O que muda na tela dos apps:** nada, até cada app adotar. Na adoção, o painel passa a ser o do pacote.
+- **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app; ordem do `implementacao.md`):
+  - **Certificados:** troca a lógica local do `PainelDeFiltros.jsx` e o CSS `painel-filtros-*` pelo núcleo e pelas classes. Fica para o levantamento da adoção: hoje o "Até a data…" do "Vence em" não tem contagem, e a conduta nova pede contagem em toda opção.
+  - **Materiais:** primeiro a correção da Folha (D102, PR próprio); depois a adoção: PO, Urgência, Etapa e Recorte passam a contar e a perder as opções vazias, o campo de uma opção desabilita, a contagem passa a ser sobre a aba aberta, "Limpar filtros" vira "Limpar" e o foco volta ao "Filtros".
+  - **Bordo, Paradas e plataforma:** só sobem a tag.
+
 ### Ponto de estado atencao-alta, o token ov-atencao-alta e a tag laranja abaixo do erro (v3.38.0)
 
 Decisão do Salim de 12/12, opção A do levantamento da adoção da v3.37.0 no Certificados (a ficha mostra as exigências com ponto, `.ov-estado`, e não com tag). Até a v3.37.0 o laranja existia só na `.ov-tag` e no `.ov-tag-ponto`; com `data-tom="atencao-alta"` o ponto de estado caía no neutro. Agora o `.ov-estado` também tem o tom:
@@ -1318,6 +1371,7 @@ Comportamento sem framework que a Bordo e o Paradas tinham igual, linha a linha 
 | `js/barra-nucleo.js` | A barra inferior do celular (v3.26.0, MC17): `destinosDaBarra(secoes, { foraDoTurno, naBarra })`, `DESTINOS_NA_BARRA` (4) e `SECOES_NA_BARRA` (3) |
 | `js/toast-acao.js` | Onde fica a ação do Toast (v3.31.0): `medirAcaoDoToast(linha)` põe ou tira `data-acao="embaixo"` na `.ov-toast-linha` e devolve a limpeza; `passaDeDuasLinhas`, `MARCA` e `EMBAIXO`. Com DOM (recebe o elemento); ver "Toast com a ação embaixo (v3.31.0)" |
 | `js/paginacao-nucleo.js` | A paginação da suíte (v3.35.0): `paginacao({ total, pagina, porPagina, nome })` devolve a página dentro do intervalo, a faixa ("1–25 de 2.847 itens" e a curta, sem o nome), o "Página N de M" e o "N de M", o destino de cada botão (`null` desativa) e se aparece; `POR_PAGINA` (25); `levarAoTopoDaLista(lista)`, o foco na lista e a janela no topo dela. Ver "Paginação (v3.35.0)" |
+| `js/painel-filtros-nucleo.js` | O Painel de filtros (v3.39.0): `camposDoPainel(campos, linhas, filtros)` conta as opções sobre as linhas da visão (a vazia some, a ligada fica com 0) e desabilita o campo com uma opção só ou nenhuma, salvo com filtro ligado; `textoDaOpcao`, `etiquetasDosFiltros`, `resumoDoPainel` (as etiquetas, o N do "Filtros" e o `podeLimpar`), `semOFiltro` e `criarMarcaDaFolha` (fechar a Folha depois de mudar algo pede regravar a URL). Não toca o DOM nem a URL |
 
 ```js
 import { abrir, digitar, teclar, anuncio } from 'onevessel-ui/js/paleta-nucleo.js'

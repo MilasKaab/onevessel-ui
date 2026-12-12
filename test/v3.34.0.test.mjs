@@ -136,7 +136,7 @@ test('as fixtures da v3.33.0 existem (os bytes da tag)', () => {
 // o paginacao-nucleo.js (e a entrada dele em exports) fica fora da conta:
 // nasce na v3.35.0.
 test('package.json com os mesmos exports; README com a seção e o que muda na tela', () => {
-  assert.equal(Object.keys(pacote.exports).filter((k) => k !== './js/paginacao-nucleo.js').length, 33, 'nenhum export muda');
+  assert.equal(Object.keys(pacote.exports).filter((k) => !['./js/paginacao-nucleo.js', './js/painel-filtros-nucleo.js'].includes(k)).length, 33, 'nenhum export muda');
   assert.match(leiame, /### Correções do celular \(v3\.34\.0\)/);
   assert.match(leiame, /\*\*O que muda na tela dos apps:\*\*/);
   assert.match(leiame, /\*\*Alteradas pelo nome:\*\*/);

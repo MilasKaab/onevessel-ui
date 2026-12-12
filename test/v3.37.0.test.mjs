@@ -21,7 +21,11 @@ import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mj
 // Desde a v3.38.0, a casca e os tokens são lidos pelas fixtures da v3.37.0
 // (os bytes da tag, fixos): o ponto atencao-alta e o token ov-atencao-alta
 // mudam os três.
+// Desde a v3.39.0, o telas.css é lido pela fixture da v3.38.0 (os bytes da
+// tag, fixos; iguais aos desta versão): o painel de filtros muda as telas, e
+// o painel-filtros-nucleo.js (e o export dele) fica fora da conta.
 const FIXTURAS_V3370 = {
+  'css/telas.css': 'test/fixtures/telas-v3.38.0.css',
   'css/casca.css': 'test/fixtures/casca-v3.37.0.css',
   'css/tokens.css': 'test/fixtures/tokens-v3.37.0.css',
   'tokens/tokens.json': 'test/fixtures/tokens-v3.37.0.json',
@@ -227,7 +231,7 @@ test('os outros CSS, o preset e todo js/ com os bytes da v3.36.0; nenhum arquivo
   for (const [arquivo, sha] of Object.entries(DA_V3360)) assert.equal(sha256(arquivo), sha, arquivo);
   const css = readdirSync(url('css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`).sort();
   assert.deepEqual(css, [...Object.keys(DA_V3360).filter((a) => a.startsWith('css/')), 'css/casca.css', 'css/tokens.css'].sort(), 'nenhum CSS nasce nem some');
-  const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n)).map((n) => `js/${n}`).sort();
+  const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n) && !n.startsWith('painel-filtros-nucleo.')).map((n) => `js/${n}`).sort();
   assert.deepEqual(js, Object.keys(DA_V3360).filter((a) => a.startsWith('js/')).sort(), 'nenhum js nasce nem some');
   assert.equal(sha256(FIX.casca), '96a91d59667ca154bf1e802bf4e6725734efb601edaeb8e8f30d452f974aeff9', 'casca da tag v3.36.0');
   assert.equal(sha256(FIX.tokensCss), '54ab5fbf16ee95db775db35fb8cb1d78b6d9ed985e3181acb49a21f304757557', 'tokens.css da tag v3.36.0');
@@ -238,7 +242,7 @@ test('os outros CSS, o preset e todo js/ com os bytes da v3.36.0; nenhum arquivo
 
 // Desde a v3.38.0, a versão e a tag ficam com o teste da versão mais nova.
 test('package.json com os mesmos exports; README com a seção, os valores, o contraste e a adoção; exemplo nos dois temas', () => {
-  assert.equal(Object.keys(pacote.exports).length, 34, 'nenhum export muda');
+  assert.equal(Object.keys(pacote.exports).filter((k) => k !== './js/painel-filtros-nucleo.js').length, 34, 'nenhum export muda');
   const titulo = '### Tom atencao-alta da tag (v3.37.0)';
   const anterior = '### Barra de ações em massa no celular (v3.36.0)';
   assert.equal(leiame.split(titulo).length, 2);

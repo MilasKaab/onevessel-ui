@@ -28,6 +28,7 @@
   --ov-marca-laranja: #ec6a3b;
   --ov-sucesso: #34d399;
   --ov-atencao: #facc15;
+  --ov-atencao-alta: #fb923c;
   --ov-erro: #f87171;
   --ov-sobre-erro: #040a12;
   --ov-info: #60a5fa;
@@ -40,7 +41,7 @@
   --ov-tag-info-texto: #bfdbfe;
   --ov-tag-atencao-fundo: rgba(250,204,21,.16);
   --ov-tag-atencao-texto: #fde68a;
-  --ov-tag-atencao-alta-fundo: rgba(249,115,22,.20);
+  --ov-tag-atencao-alta-fundo: rgba(249,115,22,.17);
   --ov-tag-atencao-alta-texto: #fdba74;
   --ov-tag-erro-fundo: rgba(248,113,113,.18);
   --ov-tag-erro-texto: #fecaca;
@@ -89,6 +90,7 @@
   --ov-destaque-texto: #9a4508;
   --ov-sucesso: #047857;
   --ov-atencao: #a16207;
+  --ov-atencao-alta: #ea580c;
   --ov-erro: #dc2626;
   --ov-sobre-erro: #ffffff;
   --ov-info: #2563eb;
@@ -101,8 +103,8 @@
   --ov-tag-info-texto: #1e40af;
   --ov-tag-atencao-fundo: #fef3c7;
   --ov-tag-atencao-texto: #854d0e;
-  --ov-tag-atencao-alta-fundo: #fed7aa;
-  --ov-tag-atencao-alta-texto: #7c2d12;
+  --ov-tag-atencao-alta-fundo: #ffedd5;
+  --ov-tag-atencao-alta-texto: #9a3412;
   --ov-tag-erro-fundo: #fee2e2;
   --ov-tag-erro-texto: #991b1b;
   --ov-tag-sucesso-fundo: #d1fae5;

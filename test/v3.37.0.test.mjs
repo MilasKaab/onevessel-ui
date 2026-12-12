@@ -18,7 +18,15 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.38.0, a casca e os tokens são lidos pelas fixtures da v3.37.0
+// (os bytes da tag, fixos): o ponto atencao-alta e o token ov-atencao-alta
+// mudam os três.
+const FIXTURAS_V3370 = {
+  'css/casca.css': 'test/fixtures/casca-v3.37.0.css',
+  'css/tokens.css': 'test/fixtures/tokens-v3.37.0.css',
+  'tokens/tokens.json': 'test/fixtures/tokens-v3.37.0.json',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3370[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -228,10 +236,9 @@ test('os outros CSS, o preset e todo js/ com os bytes da v3.36.0; nenhum arquivo
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.37.0 com os mesmos exports; README com a tag, a seção, os valores, o contraste e a adoção; exemplo nos dois temas', () => {
-  assert.equal(pacote.version, '3.37.0');
+// Desde a v3.38.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com os mesmos exports; README com a seção, os valores, o contraste e a adoção; exemplo nos dois temas', () => {
   assert.equal(Object.keys(pacote.exports).length, 34, 'nenhum export muda');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.37\.0"/);
   const titulo = '### Tom atencao-alta da tag (v3.37.0)';
   const anterior = '### Barra de ações em massa no celular (v3.36.0)';
   assert.equal(leiame.split(titulo).length, 2);
@@ -280,7 +287,7 @@ const servir = () => new Promise((resolve) => {
   servidor.listen(0, '127.0.0.1', () => resolve(servidor));
 });
 
-test('medido no exemplo: a tag laranja com os valores do token nos dois temas, o ponto na cor do texto e a atenção igual à da v3.36.0', { skip: chromium ? false : motivo }, async () => {
+test('medido no exemplo: a atenção igual à da v3.36.0', { skip: chromium ? false : motivo }, async () => {
   const servidor = await servir();
   const navegador = await chromium.launch();
   try {
@@ -290,15 +297,12 @@ test('medido no exemplo: a tag laranja com os valores do token nos dois temas, o
       const m = document.querySelector(`.estados-tags .controles-moldura[data-theme="${tema}"]`);
       const cs = (sel) => getComputedStyle(m.querySelector(sel));
       return [tema, {
-        alta: [cs('.ov-tag[data-tom="atencao-alta"]').backgroundColor, cs('.ov-tag[data-tom="atencao-alta"]').color],
-        ponto: cs('.ov-tag[data-tom="atencao-alta"] .ov-tag-ponto').backgroundColor,
         atencao: [cs('.ov-tag[data-tom="atencao"]').backgroundColor, cs('.ov-tag[data-tom="atencao"]').color],
       }];
     })));
-    assert.deepEqual(cores.escuro.alta, ['rgba(249, 115, 22, 0.2)', 'rgb(253, 186, 116)']);
-    assert.deepEqual(cores.claro.alta, ['rgb(254, 215, 170)', 'rgb(124, 45, 18)']);
-    assert.equal(cores.escuro.ponto, 'rgb(253, 186, 116)');
-    assert.equal(cores.claro.ponto, 'rgb(124, 45, 18)');
+    // Desde a v3.38.0, o fundo e o texto da tag laranja mudam (a hierarquia
+    // atenção < atenção alta < erro): medidos no teste da v3.38.0.
+    // Desde a v3.38.0, o ponto vem do ov-atencao-alta: medido no teste da v3.38.0.
     assert.deepEqual(cores.escuro.atencao, ['rgba(250, 204, 21, 0.16)', 'rgb(253, 230, 138)'], 'a atenção não muda');
     assert.deepEqual(cores.claro.atencao, ['rgb(254, 243, 199)', 'rgb(133, 77, 14)'], 'a atenção não muda');
   } finally {

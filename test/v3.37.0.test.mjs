@@ -287,7 +287,7 @@ const servir = () => new Promise((resolve) => {
   servidor.listen(0, '127.0.0.1', () => resolve(servidor));
 });
 
-test('medido no exemplo: a tag laranja com os valores do token nos dois temas e a atenção igual à da v3.36.0', { skip: chromium ? false : motivo }, async () => {
+test('medido no exemplo: a atenção igual à da v3.36.0', { skip: chromium ? false : motivo }, async () => {
   const servidor = await servir();
   const navegador = await chromium.launch();
   try {
@@ -297,12 +297,11 @@ test('medido no exemplo: a tag laranja com os valores do token nos dois temas e 
       const m = document.querySelector(`.estados-tags .controles-moldura[data-theme="${tema}"]`);
       const cs = (sel) => getComputedStyle(m.querySelector(sel));
       return [tema, {
-        alta: [cs('.ov-tag[data-tom="atencao-alta"]').backgroundColor, cs('.ov-tag[data-tom="atencao-alta"]').color],
         atencao: [cs('.ov-tag[data-tom="atencao"]').backgroundColor, cs('.ov-tag[data-tom="atencao"]').color],
       }];
     })));
-    assert.deepEqual(cores.escuro.alta, ['rgba(249, 115, 22, 0.2)', 'rgb(253, 186, 116)']);
-    assert.deepEqual(cores.claro.alta, ['rgb(254, 215, 170)', 'rgb(124, 45, 18)']);
+    // Desde a v3.38.0, o fundo e o texto da tag laranja mudam (a hierarquia
+    // atenção < atenção alta < erro): medidos no teste da v3.38.0.
     // Desde a v3.38.0, o ponto vem do ov-atencao-alta: medido no teste da v3.38.0.
     assert.deepEqual(cores.escuro.atencao, ['rgba(250, 204, 21, 0.16)', 'rgb(253, 230, 138)'], 'a atenção não muda');
     assert.deepEqual(cores.claro.atencao, ['rgb(254, 243, 199)', 'rgb(133, 77, 14)'], 'a atenção não muda');

@@ -97,6 +97,54 @@ a.ov-visao { text-decoration: none; }
   .ov-chip-filtro button { width: var(--ov-altura-toque); height: var(--ov-altura-toque); }
 }
 
+/* ---------- Painel de filtros (v3.39.0) ---------- */
+/* Filtros com rótulo num painel recolhido, para a lista com muitos campos
+   (componentes.md, Painel de filtros). O comportamento é o
+   js/painel-filtros-nucleo.js; o app desenha. A caixa vai dentro do cartão
+   da lista, sem padding próprio:
+     <div class="ov-painel-filtros">
+       <div class="ov-painel-filtros-linha">
+         <label class="ov-painel-filtros-busca"><svg aria-hidden="true">…</svg><input class="ov-campo" type="search" …></label>
+         <button class="ov-btn ov-btn-secundario" aria-expanded="false" aria-controls="…">
+           <svg aria-hidden="true">…</svg>Filtros<span class="ov-painel-filtros-n">2</span>
+           <svg class="ov-painel-filtros-expandir" aria-hidden="true">…</svg></button>
+         <button class="ov-btn ov-btn-fantasma"><svg aria-hidden="true">…</svg>Limpar</button>
+       </div>
+       <div class="ov-painel-filtros-campos" id="…">  (só aberto, a partir de 768px)
+         <div class="ov-campo-grupo"><label class="ov-label">Local</label><select class="ov-campo" disabled>…</select></div> …
+       </div>
+       <div class="ov-painel-filtros-etiquetas">
+         <span class="ov-chip-filtro"><span class="campo">Local é</span> Convés <button aria-label="Tirar o filtro Local">…</button></span>
+         <span class="ov-painel-filtros-contagem" aria-live="polite">12 de 48 itens</span>
+       </div>
+     </div>
+   Abaixo de 768px os campos vão numa .ov-folha[data-altura="cheia"], no
+   corpo .ov-folha-corpo.ov-painel-filtros-folha, com "Limpar" e "Ver N
+   itens" no .ov-folha-rodape. A seta gira pelo aria-expanded do botão, sem
+   transição. O campo sem escolha (disabled) fica no lugar, esmaecido como o
+   botão desabilitado. */
+.ov-painel-filtros { box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; min-width: 0; font: var(--ov-fonte-corpo); color: var(--ov-texto); }
+.ov-painel-filtros-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ov-painel-filtros-busca { position: relative; display: block; flex: 1 1 260px; min-width: 0; }
+.ov-painel-filtros-busca > svg { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--ov-texto-terciario); pointer-events: none; }
+.ov-painel-filtros-busca > .ov-campo { padding-left: 36px; }
+.ov-painel-filtros-n { box-sizing: border-box; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--ov-raio-pill); background: var(--ov-acao); color: var(--ov-sobre-acao); font: var(--ov-fonte-rotulo); font-variant-numeric: tabular-nums; }
+.ov-painel-filtros-expandir { flex: none; width: 16px; height: 16px; }
+[aria-expanded="true"] > .ov-painel-filtros-expandir { transform: rotate(180deg); }
+.ov-painel-filtros-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ov-painel-filtros-campos .ov-campo:disabled { opacity: .6; cursor: not-allowed; }
+.ov-painel-filtros-data { margin-top: 2px; }
+.ov-painel-filtros-etiquetas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ov-painel-filtros-etiquetas .ov-chip-filtro button svg { flex: none; }
+.ov-painel-filtros-contagem { margin-left: auto; font: var(--ov-fonte-legenda); font-variant-numeric: tabular-nums; color: var(--ov-texto-terciario); }
+.ov-painel-filtros-folha { padding: 8px 16px 16px; font: var(--ov-fonte-corpo); color: var(--ov-texto); }
+.ov-painel-filtros-folha .ov-painel-filtros-campos { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1023px) { .ov-painel-filtros-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .ov-painel-filtros-campos { grid-template-columns: minmax(0, 1fr); }
+  .ov-painel-filtros-contagem { margin-left: 0; flex-basis: 100%; }
+}
+
 /* ---------- Contador e progresso ---------- */
 /* O texto em ov-destaque-texto (v3.19, VP1/BX14): no claro, 5,52:1 sobre o
    próprio fundo (o ov-destaque dava 4,26); no escuro, o mesmo laranja. */

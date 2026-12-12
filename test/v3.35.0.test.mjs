@@ -151,7 +151,7 @@ test('os outros CSS, os tokens, o preset e todo js/ de antes com os bytes da v3.
   for (const [arquivo, sha] of Object.entries(DA_V3340)) assert.equal(sha256(arquivo), sha, arquivo);
   const css = readdirSync(url('css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`).sort();
   assert.deepEqual(css, [...Object.keys(DA_V3340).filter((a) => a.startsWith('css/')), 'css/telas.css'].sort(), 'nenhum CSS nasce nem some');
-  const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n)).map((n) => `js/${n}`).sort();
+  const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n) && !n.startsWith('painel-filtros-nucleo.')).map((n) => `js/${n}`).sort();
   assert.deepEqual(js, [...Object.keys(DA_V3340).filter((a) => a.startsWith('js/')), 'js/paginacao-nucleo.d.ts', 'js/paginacao-nucleo.js'].sort(), 'nasce só o paginacao-nucleo');
   assert.ok(existsSync(url(FIXTURA)));
   assert.equal(sha256(FIXTURA), '8dfff8f9a5aa2996dc0ac53756bf7024b2bbf62cadb8dd20c172cba57081652b', 'os bytes da tag v3.34.0');
@@ -235,9 +235,10 @@ test('levarAoTopoDaLista: o foco na lista (tabindex -1 se não tiver) e a janela
 
 // ---------- package.json, README e exemplo ----------
 
-// Desde a v3.36.0, a versão e a tag ficam com o teste da versão mais nova.
+// Desde a v3.36.0, a versão e a tag ficam com o teste da versão mais nova;
+// desde a v3.39.0, o painel-filtros-nucleo.js fica fora da conta: nasce na v3.39.0.
 test('package.json com o export novo depois do toast-acao; README com a seção, o HTML, as regras e a adoção', () => {
-  const lista = Object.keys(pacote.exports);
+  const lista = Object.keys(pacote.exports).filter((k) => k !== './js/painel-filtros-nucleo.js');
   assert.equal(lista.length, 34);
   assert.equal(lista[lista.indexOf('./js/paginacao-nucleo.js') - 1], './js/toast-acao.js');
   assert.match(leiame, /### Paginação \(v3\.35\.0\)/);

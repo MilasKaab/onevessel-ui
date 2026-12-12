@@ -43,7 +43,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.37.0"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.38.0"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -795,6 +795,24 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **Por que a v3.27.0 é minor:** classes, regras, keyframe e token novos; nenhum valor de antes muda, nenhum JS nem `exports` muda.
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
+
+### Ponto de estado atencao-alta (v3.38.0)
+
+Decisão do Salim de 12/12, opção A do levantamento da adoção da v3.37.0 no Certificados (a ficha mostra as exigências com ponto, `.ov-estado`, e não com tag). Até a v3.37.0 o laranja existia só na `.ov-tag` e no `.ov-tag-ponto`; com `data-tom="atencao-alta"` o ponto de estado caía no neutro. Agora o `.ov-estado` também tem o tom:
+
+```html
+<span class="ov-estado" data-tom="atencao-alta">Vence em 12 dias</span>
+```
+
+- **A cor do ponto** é a do texto da tag do mesmo tom (`ov-tag-atencao-alta-texto`: `#fdba74` no escuro, `#7c2d12` no claro), a mesma do `.ov-tag-ponto` laranja. **Sem token novo**; a palavra continua em `ov-texto-secundario`, como em todo tom do `.ov-estado`.
+- **Contraste do ponto** (calculado no teste, WCAG 2.x, contra `ov-fundo`, `ov-superficie`, `ov-superficie-elevada` e `ov-superficie-recuada`; ícone/ponto pede 3:1): 9,36:1 ou mais no escuro (a pior, na superfície elevada) e 8,33:1 ou mais no claro (a pior, no fundo).
+- **O CSS** (`casca.css`, logo depois da regra da atenção): `.ov-estado[data-tom="atencao-alta"] { --estado-cor: var(--ov-tag-atencao-alta-texto) }`.
+- **Alteradas pelo nome:** nenhuma regra muda de valor nem de seletor; nenhum token muda. Nenhum `exports` muda.
+- **Por que a v3.38.0 é minor:** regra nova (`CLAUDE.md`, "Versão").
+- **O que muda na tela dos apps:** nada até o app usar `data-tom="atencao-alta"` num `.ov-estado`; quem não usa só troca a tag.
+- **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app):
+  - **Certificados:** tira a troca provisória do ponto (`atencao-alta` → `atencao`) e passa o tom da escala direto ao ponto das exigências.
+  - **Bordo, Paradas, Materiais e plataforma:** só a tag.
 
 ### Tom atencao-alta da tag (v3.37.0)
 

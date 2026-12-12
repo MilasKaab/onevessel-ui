@@ -18,7 +18,12 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.38.0, a casca é lida pela fixture da v3.37.0 (os bytes da
+// tag, fixos): o ponto de estado atencao-alta muda a casca.
+const FIXTURAS_V3370 = {
+  'css/casca.css': 'test/fixtures/casca-v3.37.0.css',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3370[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -228,10 +233,9 @@ test('os outros CSS, o preset e todo js/ com os bytes da v3.36.0; nenhum arquivo
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.37.0 com os mesmos exports; README com a tag, a seção, os valores, o contraste e a adoção; exemplo nos dois temas', () => {
-  assert.equal(pacote.version, '3.37.0');
+// Desde a v3.38.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com os mesmos exports; README com a seção, os valores, o contraste e a adoção; exemplo nos dois temas', () => {
   assert.equal(Object.keys(pacote.exports).length, 34, 'nenhum export muda');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.37\.0"/);
   const titulo = '### Tom atencao-alta da tag (v3.37.0)';
   const anterior = '### Barra de ações em massa no celular (v3.36.0)';
   assert.equal(leiame.split(titulo).length, 2);

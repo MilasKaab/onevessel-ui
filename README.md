@@ -796,7 +796,7 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
 
-### Ponto de estado atencao-alta (v3.38.0)
+### Ponto de estado atencao-alta e o token ov-atencao-alta (v3.38.0)
 
 Decisão do Salim de 12/12, opção A do levantamento da adoção da v3.37.0 no Certificados (a ficha mostra as exigências com ponto, `.ov-estado`, e não com tag). Até a v3.37.0 o laranja existia só na `.ov-tag` e no `.ov-tag-ponto`; com `data-tom="atencao-alta"` o ponto de estado caía no neutro. Agora o `.ov-estado` também tem o tom:
 
@@ -804,12 +804,14 @@ Decisão do Salim de 12/12, opção A do levantamento da adoção da v3.37.0 no 
 <span class="ov-estado" data-tom="atencao-alta">Vence em 12 dias</span>
 ```
 
-- **A cor do ponto** é a do texto da tag do mesmo tom (`ov-tag-atencao-alta-texto`: `#fdba74` no escuro, `#7c2d12` no claro), a mesma do `.ov-tag-ponto` laranja. **Sem token novo**; a palavra continua em `ov-texto-secundario`, como em todo tom do `.ov-estado`.
-- **Contraste do ponto** (calculado no teste, WCAG 2.x, contra `ov-fundo`, `ov-superficie`, `ov-superficie-elevada` e `ov-superficie-recuada`; ícone/ponto pede 3:1): 9,36:1 ou mais no escuro (a pior, na superfície elevada) e 8,33:1 ou mais no claro (a pior, no fundo).
-- **O CSS** (`casca.css`, logo depois da regra da atenção): `.ov-estado[data-tom="atencao-alta"] { --estado-cor: var(--ov-tag-atencao-alta-texto) }`.
-- **Alteradas pelo nome:** nenhuma regra muda de valor nem de seletor; nenhum token muda. Nenhum `exports` muda.
-- **Por que a v3.38.0 é minor:** regra nova (`CLAUDE.md`, "Versão").
-- **O que muda na tela dos apps:** nada até o app usar `data-tom="atencao-alta"` num `.ov-estado`; quem não usa só troca a tag.
+- **Token novo de ponto, `ov-atencao-alta`** (no `tokens.json` e no `tokens.css`, logo depois do `ov-atencao`), como a atenção tem o `ov-atencao`: escuro `#fb923c`, claro `#ea580c`. Só ponto, **nunca texto**. No escuro tem o mesmo valor do `ov-destaque`, mas é outro token.
+- **O ponto de estado e o ponto da tag usam o token:** `.ov-estado[data-tom="atencao-alta"] { --estado-cor: var(--ov-atencao-alta) }` (nasce, logo depois da regra da atenção) e `.ov-tag[data-tom="atencao-alta"] .ov-tag-ponto { background: var(--ov-atencao-alta) }`.
+- **Correção do ponto da tag, que vinha da v3.37.0:** lá o `.ov-tag-ponto` laranja usava a cor do texto da tag (`ov-tag-atencao-alta-texto`), que no claro (`#7c2d12`) sai marrom-escuro, não laranja. O texto da tag (`#fdba74` / `#7c2d12`) e o fundo não mudam.
+- **Contraste do ponto** (calculado no teste, WCAG 2.x, contra `ov-fundo`, `ov-superficie`, `ov-superficie-elevada` e `ov-superficie-recuada`; ícone/ponto pede 3:1): 6,98:1 ou mais no escuro (a pior, na superfície elevada) e 3,16:1 ou mais no claro (a pior, no fundo). Por isso nunca texto.
+- **Distância de cor** (CIE76, medida no teste; 20 ou mais): no escuro, 40,9 da atenção e 39,7 do erro; no claro, 36,9 da atenção e 23,3 do erro (o marrom da v3.37.0 ficava a 29,7 da atenção).
+- **Alteradas pelo nome:** `.ov-tag[data-tom="atencao-alta"] .ov-tag-ponto` (de `var(--ov-tag-atencao-alta-texto)` para `var(--ov-atencao-alta)`). Nenhum token velho muda. Nenhum `exports` muda.
+- **Por que a v3.38.0 é minor:** token e regra novos (`CLAUDE.md`, "Versão").
+- **O que muda na tela dos apps:** o ponto da tag laranja com contagem fica laranja de verdade (no claro, de `#7c2d12` para `#ea580c`; no escuro, de `#fdba74` para `#fb923c`), onde o app já usa o tom; o ponto de estado laranja passa a existir.
 - **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app):
   - **Certificados:** tira a troca provisória do ponto (`atencao-alta` → `atencao`) e passa o tom da escala direto ao ponto das exigências.
   - **Bordo, Paradas, Materiais e plataforma:** só a tag.

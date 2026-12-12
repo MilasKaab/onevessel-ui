@@ -1,9 +1,13 @@
 // v3.38.0 (decisão do Salim de 12/12, opção A do levantamento da adoção da
 // v3.37.0 no Certificados): o ponto de estado (.ov-estado) ganha o tom
-// atencao-alta, na cor do texto da tag do mesmo tom (a mesma do .ov-tag-ponto
-// laranja), sem token novo. Até a v3.37.0 o ponto com esse tom caía no neutro.
-// Minor pela regra do pacote (regra nova): a fixture da v3.37.0 (da tag,
-// fixa) fica igual regra a regra; nada é alterado pelo nome.
+// atencao-alta. No ajuste do PR 44 (12/12), o Salim viu que a cor do texto
+// da tag (#7c2d12 no claro) sai marrom, não laranja, e pediu o token de ponto
+// do tom, como a atenção tem o ov-atencao: nasce ov-atencao-alta (escuro
+// #fb923c, claro #ea580c), usado pelo ponto novo e pelo .ov-tag-ponto do tom,
+// que vinha da v3.37.0 na cor do texto.
+// Minor pela regra do pacote (token e regra novos): as fixtures da v3.37.0
+// (da tag, fixas) ficam iguais regra a regra, fora a lista pelo nome (o
+// .ov-tag-ponto atencao-alta).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -29,16 +33,30 @@ const declaracoesEm = (texto, media, seletor) => {
 const chaves = (texto) => regras(texto).flatMap((r) => r.seletores.map((s) => `${r.media}|${s}`));
 
 const FIX = 'test/fixtures/casca-v3.37.0.css';
+const FIX_TOKENS = { css: 'test/fixtures/tokens-v3.37.0.css', json: 'test/fixtures/tokens-v3.37.0.json' };
 const PONTO = '.ov-estado[data-tom="atencao-alta"]';
-const NOVAS = { [`|${PONTO}`]: ['--estado-cor: var(--ov-tag-atencao-alta-texto)'] };
+const TAG_PONTO = '.ov-tag[data-tom="atencao-alta"] .ov-tag-ponto';
+const NOVAS = { [`|${PONTO}`]: ['--estado-cor: var(--ov-atencao-alta)'] };
+const ALTERADAS = {
+  [`|${TAG_PONTO}`]: { antes: ['background: var(--ov-tag-atencao-alta-texto)'], agora: ['background: var(--ov-atencao-alta)'] },
+};
+const VALOR = { escuro: '#fb923c', claro: '#ea580c' };
 
 // ---------- casca.css: regra a regra contra a tag v3.37.0 ----------
 
-test('css/casca.css: toda regra da v3.37.0 igual; nasce só a do ponto, logo depois da da atenção; as velhas na mesma ordem', () => {
+test('css/casca.css: toda regra da v3.37.0 igual, fora a lista pelo nome; nasce só a do ponto, logo depois da da atenção; as velhas na mesma ordem', () => {
   const ATUAL = ler('css/casca.css');
   const ANTES = ler(FIX);
   for (const r of regras(ANTES)) {
-    for (const s of r.seletores) assert.deepEqual(declaracoesEm(ATUAL, r.media, s), declaracoesEm(ANTES, r.media, s), `${r.media}|${s}`);
+    for (const s of r.seletores) {
+      const chave = `${r.media}|${s}`;
+      if (ALTERADAS[chave]) continue;
+      assert.deepEqual(declaracoesEm(ATUAL, r.media, s), declaracoesEm(ANTES, r.media, s), chave);
+    }
+  }
+  for (const [chave, { antes, agora }] of Object.entries(ALTERADAS)) {
+    assert.deepEqual(declaracoesEm(ANTES, '', chave.slice(1)), antes, `${chave}, antes`);
+    assert.deepEqual(declaracoesEm(ATUAL, '', chave.slice(1)), agora, `${chave}, agora`);
   }
   const velhas = chaves(ANTES);
   const agora = chaves(ATUAL);
@@ -49,13 +67,44 @@ test('css/casca.css: toda regra da v3.37.0 igual; nasce só a do ponto, logo dep
   for (const [chave, esperadas] of Object.entries(NOVAS)) assert.deepEqual(declaracoesEm(ATUAL, '', chave.slice(1)), esperadas, chave);
 });
 
-test('o ponto usa o mesmo token do .ov-tag-ponto laranja; o token existe nos dois temas; nenhum token novo', () => {
-  const casca = ler('css/casca.css');
-  assert.deepEqual(declaracoesEm(casca, '', '.ov-tag[data-tom="atencao-alta"] .ov-tag-ponto'), ['background: var(--ov-tag-atencao-alta-texto)']);
+test('os dois pontos do tom no mesmo token; a cor do texto da tag só no texto; todo var() da casca existe', () => {
+  const casca = semComentario(ler('css/casca.css'));
+  assert.equal((casca.match(/var\(--ov-atencao-alta\)/g) ?? []).length, 2, 'o ponto de estado e o da tag');
+  assert.deepEqual(declaracoesEm(casca, '', '.ov-tag[data-tom="atencao-alta"]'), ['background: var(--ov-tag-atencao-alta-fundo)', 'color: var(--ov-tag-atencao-alta-texto)']);
+  assert.equal((casca.match(/var\(--ov-tag-atencao-alta-texto\)/g) ?? []).length, 1, 'só a cor do texto da tag');
   const tokens = ler('css/tokens.css');
-  assert.equal((tokens.match(/--ov-tag-atencao-alta-texto:/g) ?? []).length, 2, 'escuro e claro');
-  const usados = new Set([...semComentario(casca).matchAll(/var\((--ov-[a-z0-9-]+)/g)].map((m) => m[1]));
+  const usados = new Set([...casca.matchAll(/var\((--ov-[a-z0-9-]+)/g)].map((m) => m[1]));
   for (const v of usados) assert.match(tokens, new RegExp(`${v}:`), v);
+});
+
+// ---------- tokens: só o novo, logo depois do ov-atencao ----------
+
+const listaDeTokens = (json) => json.color.tokens;
+
+test('tokens.json: igual ao da v3.37.0 com o ov-atencao-alta logo depois do ov-atencao', () => {
+  const json = JSON.parse(ler('tokens/tokens.json'));
+  const jsonAntes = JSON.parse(ler(FIX_TOKENS.json));
+  const antes = listaDeTokens(jsonAntes);
+  const agora = listaDeTokens(json);
+  const i = antes.findIndex((t) => t.name === 'ov-atencao');
+  assert.equal(agora[i + 1].name, 'ov-atencao-alta');
+  assert.deepEqual(agora[i + 1].value, VALOR);
+  assert.match(agora[i + 1].usage, /nunca texto/);
+  assert.deepEqual([...agora.slice(0, i + 1), ...agora.slice(i + 2)], antes, 'nenhum token velho muda');
+  const resto = (j) => ({ ...j, color: { ...j.color, tokens: null } });
+  assert.deepEqual(resto(json), resto(jsonAntes), 'o resto do tokens.json igual');
+});
+
+test('tokens.css: igual ao da v3.37.0 com as duas linhas novas, depois do ov-atencao em cada tema', () => {
+  const linhas = (t) => t.split('\n');
+  const antes = linhas(ler(FIX_TOKENS.css));
+  const esperado = antes.flatMap((l) => {
+    if (l === '  --ov-atencao: #facc15;') return [l, '  --ov-atencao-alta: #fb923c;'];
+    if (l === '  --ov-atencao: #a16207;') return [l, '  --ov-atencao-alta: #ea580c;'];
+    return [l];
+  });
+  assert.equal(esperado.length, antes.length + 2);
+  assert.deepEqual(linhas(ler('css/tokens.css')), esperado);
 });
 
 test('casca.css continua importável sozinho, sem outline: none nem !important novo; o ponto em nenhum outro CSS', () => {
@@ -76,18 +125,48 @@ const lum = (c) => { const [r, g, b] = c.map(linear); return 0.2126 * r + 0.7152
 const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const SUPERFICIES = ['ov-fundo', 'ov-superficie', 'ov-superficie-elevada', 'ov-superficie-recuada'];
 
+const tokensAtuais = () => Object.fromEntries(listaDeTokens(JSON.parse(ler('tokens/tokens.json'))).map((t) => [t.name, t.value]));
+
 test('contraste: o ponto laranja sobre toda superfície dos dois temas, 3:1 ou mais (ícone/ponto); a pior de cada tema é a do README', () => {
-  const tokens = Object.fromEntries(JSON.parse(ler('tokens/tokens.json')).color.tokens.map((t) => [t.name, t.value]));
+  const tokens = tokensAtuais();
   const pior = {};
   for (const tema of ['escuro', 'claro']) {
-    const cor = tokens['ov-tag-atencao-alta-texto'][tema];
+    const cor = tokens['ov-atencao-alta'][tema];
     assert.match(cor, /^#[0-9a-f]{6}$/, `${tema}: o ponto é opaco`);
     const medidas = SUPERFICIES.map((s) => contraste(rgb(cor), rgb(tokens[s][tema])));
     for (const [i, m] of medidas.entries()) assert.ok(m >= 3, `${tema} sobre ${SUPERFICIES[i]}: ${m.toFixed(2)}:1`);
     pior[tema] = Math.min(...medidas);
   }
-  assert.equal(pior.escuro.toFixed(2), '9.36', 'escuro, na superfície elevada');
-  assert.equal(pior.claro.toFixed(2), '8.33', 'claro, no fundo');
+  assert.equal(pior.escuro.toFixed(2), '6.98', 'escuro, na superfície elevada');
+  assert.equal(pior.claro.toFixed(2), '3.16', 'claro, no fundo');
+});
+
+// Distância de cor (CIE76, em Lab) do ponto laranja aos pontos vizinhos da
+// escala, a atenção (amarela) e o erro (vermelho). No claro o laranja fica
+// mais perto do erro (23,3) que da atenção (36,9); no escuro, 40,9 e 39,7.
+const lab = (c) => {
+  const [r, g, b] = c.map(linear);
+  const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const [X, Y, Z] = [(r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047, r * 0.2126 + g * 0.7152 + b * 0.0722, (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883];
+  return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))];
+};
+const distancia = (a, b) => { const [p, q] = [lab(a), lab(b)]; return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+
+test('distinto: o ponto laranja a 20 ou mais da atenção e do erro nos dois temas; mais longe do marrom da v3.37.0 no claro', () => {
+  const tokens = tokensAtuais();
+  const medidas = {};
+  for (const tema of ['escuro', 'claro']) {
+    const cor = rgb(tokens['ov-atencao-alta'][tema]);
+    for (const outro of ['ov-atencao', 'ov-erro']) {
+      const d = distancia(cor, rgb(tokens[outro][tema]));
+      assert.ok(d >= 20, `${tema}: contra ${outro}, ${d.toFixed(1)}`);
+      medidas[`${tema}|${outro}`] = d.toFixed(1);
+    }
+  }
+  assert.deepEqual(medidas, { 'escuro|ov-atencao': '40.9', 'escuro|ov-erro': '39.7', 'claro|ov-atencao': '36.9', 'claro|ov-erro': '23.3' });
+  // O ponto da v3.37.0 no claro (#7c2d12) ficava a 29,7 da atenção; o novo fica a 36,9.
+  const velho = distancia(rgb(tokens['ov-tag-atencao-alta-texto'].claro), rgb(tokens['ov-atencao'].claro));
+  assert.ok(distancia(rgb(VALOR.claro), rgb(tokens['ov-atencao'].claro)) > velho);
 });
 
 // ---------- os arquivos que não mudam ----------
@@ -101,8 +180,6 @@ const DA_V3370 = {
   'css/previa.css': '381b9e557fb598785fbe0caed5e322dec6912afe4ec63a8391c159110259554e',
   'css/relatorio.css': '4e541be44ca429a6f113b4fe29478477f9c914af709fddcd2f4556cf22ac50b1',
   'css/telas.css': 'a17d90755b79f017ba44055783c7c045432e04db6eb2a6aa08b268ce041f5fac',
-  'css/tokens.css': '634de8de65aa3631727a829ee6b5a9a0a2fb5ffd3b7bbf221dd08d79fc074948',
-  'tokens/tokens.json': '7506dbf7b812b2339d4a39ba4abaac554a6e85d481d1467a3e001300d524f92d',
   'js/alteracoes-nucleo.d.ts': 'b802858cef25fd528dcf1ef15eb2165eb4aa73d8376a7c4f55044046c5c89c7a',
   'js/alteracoes-nucleo.js': '3275de25a16812f027b05c60b8de52ea78eb9bce2143166437241c4a5b62cc71',
   'js/barra-nucleo.d.ts': '2d8d8da847e9806ad6a9f83dc704a27093af8c08e7c936b98f562b4d03f627c8',
@@ -144,13 +221,15 @@ const DA_V3370 = {
   'tailwind/preset.js': '17bd2f3ddea62c2ab5e675a5e0f3aa04dd193366faef1c4062ff413aa51e90c6',
 };
 
-test('os outros CSS, os tokens, o preset e todo js/ com os bytes da v3.37.0; nenhum arquivo nasce nem some; a fixture é a da tag', () => {
+test('os outros CSS, o preset e todo js/ com os bytes da v3.37.0; nenhum arquivo nasce nem some; as fixtures são as da tag', () => {
   for (const [arquivo, sha] of Object.entries(DA_V3370)) assert.equal(sha256(arquivo), sha, arquivo);
   const css = readdirSync(url('css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`).sort();
-  assert.deepEqual(css, [...Object.keys(DA_V3370).filter((a) => a.startsWith('css/')), 'css/casca.css'].sort(), 'nenhum CSS nasce nem some');
+  assert.deepEqual(css, [...Object.keys(DA_V3370).filter((a) => a.startsWith('css/')), 'css/casca.css', 'css/tokens.css'].sort(), 'nenhum CSS nasce nem some');
   const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n)).map((n) => `js/${n}`).sort();
   assert.deepEqual(js, Object.keys(DA_V3370).filter((a) => a.startsWith('js/')).sort(), 'nenhum js nasce nem some');
   assert.equal(sha256(FIX), 'e1970a2f277cf43666a5e84c6cb9cbb0e08b3522f89a43b7ff54a5422009acd2', 'casca da tag v3.37.0');
+  assert.equal(sha256(FIX_TOKENS.css), '634de8de65aa3631727a829ee6b5a9a0a2fb5ffd3b7bbf221dd08d79fc074948', 'tokens.css da tag v3.37.0');
+  assert.equal(sha256(FIX_TOKENS.json), '7506dbf7b812b2339d4a39ba4abaac554a6e85d481d1467a3e001300d524f92d', 'tokens.json da tag v3.37.0');
 });
 
 // ---------- package.json, README e exemplo ----------
@@ -159,14 +238,14 @@ test('package.json 3.38.0 com os mesmos exports; README com a tag, a seção, a 
   assert.equal(pacote.version, '3.38.0');
   assert.equal(Object.keys(pacote.exports).length, 34, 'nenhum export muda');
   assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.38\.0"/);
-  const titulo = '### Ponto de estado atencao-alta (v3.38.0)';
+  const titulo = '### Ponto de estado atencao-alta e o token ov-atencao-alta (v3.38.0)';
   const anterior = '### Tom atencao-alta da tag (v3.37.0)';
   assert.equal(leiame.split(titulo).length, 2);
   assert.ok(leiame.indexOf(titulo) < leiame.indexOf(anterior), 'a seção nova antes da anterior');
   const secao = leiame.slice(leiame.indexOf(titulo), leiame.indexOf(anterior));
   assert.match(secao, /<span class="ov-estado" data-tom="atencao-alta">/);
-  for (const v of ['ov-tag-atencao-alta-texto', '#fdba74', '#7c2d12', '9,36:1', '8,33:1']) assert.ok(secao.includes(v), v);
-  assert.match(secao, /\*\*Alteradas pelo nome:\*\* nenhuma/);
+  for (const v of ['ov-atencao-alta', '#fb923c', '#ea580c', '6,98:1', '3,16:1', '23,3', '.ov-tag[data-tom="atencao-alta"] .ov-tag-ponto']) assert.ok(secao.includes(v), v);
+  assert.match(secao, /\*\*Alteradas pelo nome:\*\* `\.ov-tag\[data-tom="atencao-alta"\] \.ov-tag-ponto`/);
   assert.match(secao, /\*\*O que muda na tela dos apps:\*\*/);
   assert.match(secao, /\*\*Certificados:\*\*/);
   assert.doesNotMatch(leiame, /@[a-z0-9-]+\.[a-z]{2,}/i, 'nenhum e-mail');
@@ -204,7 +283,7 @@ const servir = () => new Promise((resolve) => {
   servidor.listen(0, '127.0.0.1', () => resolve(servidor));
 });
 
-test('medido no exemplo: o ponto laranja na cor do .ov-tag-ponto laranja nos dois temas, a palavra igual à dos outros tons', { skip: chromium ? false : motivo }, async () => {
+test('medido no exemplo: os dois pontos laranja no ov-atencao-alta nos dois temas, a tag com o texto da v3.37.0, a palavra igual à dos outros tons', { skip: chromium ? false : motivo }, async () => {
   const servidor = await servir();
   const navegador = await chromium.launch();
   try {
@@ -217,13 +296,16 @@ test('medido no exemplo: o ponto laranja na cor do .ov-tag-ponto laranja nos doi
         alta: ponto('.ov-estado[data-tom="atencao-alta"]'),
         tagPonto: getComputedStyle(m.querySelector('.ov-tag[data-tom="atencao-alta"] .ov-tag-ponto')).backgroundColor,
         neutro: ponto('.ov-estado[data-tom="neutro"]'),
+        texto: getComputedStyle(m.querySelector('.ov-tag[data-tom="atencao-alta"]')).color,
         palavra: [getComputedStyle(m.querySelector('.ov-estado[data-tom="atencao-alta"]')).color, getComputedStyle(m.querySelector('.ov-estado[data-tom="erro"]')).color],
       }];
     })));
-    assert.equal(cores.escuro.alta, 'rgb(253, 186, 116)');
-    assert.equal(cores.claro.alta, 'rgb(124, 45, 18)');
+    assert.equal(cores.escuro.alta, 'rgb(251, 146, 60)');
+    assert.equal(cores.claro.alta, 'rgb(234, 88, 12)');
+    assert.equal(cores.escuro.texto, 'rgb(253, 186, 116)', 'o texto da tag não muda');
+    assert.equal(cores.claro.texto, 'rgb(124, 45, 18)', 'o texto da tag não muda');
     for (const tema of ['escuro', 'claro']) {
-      assert.equal(cores[tema].alta, cores[tema].tagPonto, `${tema}: a cor do .ov-tag-ponto laranja`);
+      assert.equal(cores[tema].alta, cores[tema].tagPonto, `${tema}: o ponto de estado e o da tag iguais`);
       assert.notEqual(cores[tema].alta, cores[tema].neutro, `${tema}: não cai no neutro`);
       assert.equal(cores[tema].palavra[0], cores[tema].palavra[1], `${tema}: a palavra como a dos outros tons`);
     }

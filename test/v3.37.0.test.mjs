@@ -18,10 +18,13 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-// Desde a v3.38.0, a casca é lida pela fixture da v3.37.0 (os bytes da
-// tag, fixos): o ponto de estado atencao-alta muda a casca.
+// Desde a v3.38.0, a casca e os tokens são lidos pelas fixtures da v3.37.0
+// (os bytes da tag, fixos): o ponto atencao-alta e o token ov-atencao-alta
+// mudam os três.
 const FIXTURAS_V3370 = {
   'css/casca.css': 'test/fixtures/casca-v3.37.0.css',
+  'css/tokens.css': 'test/fixtures/tokens-v3.37.0.css',
+  'tokens/tokens.json': 'test/fixtures/tokens-v3.37.0.json',
 };
 const url = (p) => new URL(`../${FIXTURAS_V3370[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
@@ -284,7 +287,7 @@ const servir = () => new Promise((resolve) => {
   servidor.listen(0, '127.0.0.1', () => resolve(servidor));
 });
 
-test('medido no exemplo: a tag laranja com os valores do token nos dois temas, o ponto na cor do texto e a atenção igual à da v3.36.0', { skip: chromium ? false : motivo }, async () => {
+test('medido no exemplo: a tag laranja com os valores do token nos dois temas e a atenção igual à da v3.36.0', { skip: chromium ? false : motivo }, async () => {
   const servidor = await servir();
   const navegador = await chromium.launch();
   try {
@@ -295,14 +298,12 @@ test('medido no exemplo: a tag laranja com os valores do token nos dois temas, o
       const cs = (sel) => getComputedStyle(m.querySelector(sel));
       return [tema, {
         alta: [cs('.ov-tag[data-tom="atencao-alta"]').backgroundColor, cs('.ov-tag[data-tom="atencao-alta"]').color],
-        ponto: cs('.ov-tag[data-tom="atencao-alta"] .ov-tag-ponto').backgroundColor,
         atencao: [cs('.ov-tag[data-tom="atencao"]').backgroundColor, cs('.ov-tag[data-tom="atencao"]').color],
       }];
     })));
     assert.deepEqual(cores.escuro.alta, ['rgba(249, 115, 22, 0.2)', 'rgb(253, 186, 116)']);
     assert.deepEqual(cores.claro.alta, ['rgb(254, 215, 170)', 'rgb(124, 45, 18)']);
-    assert.equal(cores.escuro.ponto, 'rgb(253, 186, 116)');
-    assert.equal(cores.claro.ponto, 'rgb(124, 45, 18)');
+    // Desde a v3.38.0, o ponto vem do ov-atencao-alta: medido no teste da v3.38.0.
     assert.deepEqual(cores.escuro.atencao, ['rgba(250, 204, 21, 0.16)', 'rgb(253, 230, 138)'], 'a atenção não muda');
     assert.deepEqual(cores.claro.atencao, ['rgb(254, 243, 199)', 'rgb(133, 77, 14)'], 'a atenção não muda');
   } finally {

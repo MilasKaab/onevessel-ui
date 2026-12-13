@@ -27,7 +27,12 @@ import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mj
 // Desde a v3.39.0, o telas.css é lido pela fixture da v3.38.0 (os bytes da
 // tag, fixos): o painel de filtros muda as telas, e o painel-filtros-nucleo.js
 // (e o export dele) fica fora da conta.
+// Desde a v3.40.1, os tokens (css/tokens.css e tokens/tokens.json) são lidos
+// pelas fixtures da v3.40.0 (os mesmos bytes desta tag, conferidos pelo
+// hash): o --ov-z-menu sobe acima do Toast.
 const FIXTURAS_V3380 = {
+  'css/tokens.css': 'test/fixtures/tokens-v3.40.0.css',
+  'tokens/tokens.json': 'test/fixtures/tokens-v3.40.0.json',
   'css/telas.css': 'test/fixtures/telas-v3.38.0.css',
 };
 const url = (p) => new URL(`../${FIXTURAS_V3380[p] ?? p}`, import.meta.url);

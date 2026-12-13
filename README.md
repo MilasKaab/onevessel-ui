@@ -798,24 +798,79 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
 
-### O cartão e o indicador que são link não sublinham (v3.40.1)
+### O cartão e o indicador que são link não sublinham, e o menu fica acima do Toast (v3.40.1)
+
+São duas correções na mesma versão. As adoções levam as duas.
+
+#### 1. O cartão e o indicador que são link não sublinham
 
 Achado no C6 do Certificados (Painel), em 13/12. O `telas.css` é importável sozinho, sem o `onevessel.css`, e era o `a { text-decoration: none }` da base que tirava o sublinhado do cartão e do indicador que são link. O Certificados importa o `telas.css` sem a base, e o texto do indicador aparecia sublinhado. É o mesmo defeito que o `a.ov-btn` tinha no `controles.css` até a v3.33.0, e a correção segue o mesmo molde.
 
 - **Duas regras novas no `telas.css`:**
   - `a.ov-cartao, a.ov-cartao:hover, a.ov-cartao:focus-visible { text-decoration: none }`, logo depois do hover do cartão clicável;
   - `a.ov-indicador, a.ov-indicador:hover, a.ov-indicador:focus-visible { text-decoration: none }`, logo depois do `a.ov-indicador:hover`. Ela vale com ou sem o `.ov-cartao` no indicador.
-  
+
   Cor, borda, fundo do hover, filete, alerta e anel de foco não mudam.
 - **Os outros links do `telas.css`** já tiravam o próprio sublinhado e ficam como estão: `a.ov-visao`, `.ov-pendencias a.ov-pendencia`, `.ov-pendencias-ver-tudo` e `.ov-tabela td [data-abre-linha]`. O teste da versão confere todo seletor do arquivo que mira um `<a>`.
 - **Medido no navegador** numa página só com `tokens.css` e `telas.css`: `text-decoration-line: none` em repouso, no hover e no foco pelo teclado, nos dois casos e nos links que já estavam certos. Um link solto na mesma página sublinha, o que prova que a base não está ali. Com a fixture da v3.40.0 no lugar do `telas.css`, o cartão e o indicador sublinham: é o defeito.
-- **O exemplo** (`exemplo/index.html`) carrega o `onevessel.css` e por isso nunca mostrou o defeito. Ele não muda; a prova é a página do teste.
-- **Fixture:** `test/fixtures/telas-v3.40.0.css`, com os bytes da tag. O teste da v3.40.0 passa a ler o `telas.css` por ela, e a versão e a tag passam para o teste desta versão.
-- **Alteradas pelo nome:** nenhuma. Nenhuma regra de antes muda de valor nem de seletor, e nenhum token nem `exports` muda.
-- **Por que a v3.40.1 é patch:** não há classe nova, e nenhuma regra de antes muda. As duas regras novas só tiram o sublinhado que a base já tirava, como a do `[data-abre-linha]` na v3.18.2.
-- **O que muda na tela dos apps:** quem importa o `onevessel.css` não vê diferença. Quem importa o `telas.css` sem a base deixa de ver sublinhado no cartão e no indicador que são link.
-- **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app):
-  - **Certificados:** sobe a tag. O Painel do C6 deixa de sublinhar os indicadores.
+- **O exemplo** carrega o `onevessel.css` e por isso nunca mostrou este defeito; a prova é a página do teste.
+
+#### 2. O menu aberto fica acima do Toast
+
+Decisão do Salim de 13/12 (`implementacao.md`, "[Suíte] O menu acima do Toast, junto da v3.40.1"). Em 11/12, no Materiais, o "Desfeito." cobriu a opção "Convés" do menu da barra de massa. O menu (`--ov-z-menu: 40`) ficava abaixo do Toast (`--ov-z-toast: 60`). O menu só existe enquanto a mão está nele e fecha no toque seguinte, e o Toast continua legível depois.
+
+- **`--ov-z-menu` passa de 40 para 70** (`tokens.json` e `tokens.css`, pelo `npm run build`). As outras camadas não mudam:
+
+  | Camada | Token | Valor |
+  |---|---|---|
+  | botão flutuante, barra de massa | `--ov-z-flutuante` | 20 |
+  | barras | `--ov-z-barra` | 30 |
+  | véu, Diálogo, Gaveta, Folha, Paleta | `--ov-z-dialogo` | 50 |
+  | Toast | `--ov-z-toast` | 60 |
+  | **menu aberto** | **`--ov-z-menu`** | **70** |
+
+  O preset do Tailwind usa `var(--ov-z-menu)`, então o `z-menu` acompanha sem mudança no preset.
+- **O "Pular para o conteúdo"** (`.ov-pular`, `calc(var(--ov-z-toast) + 1)` = 61, no `casca.css`, sem mudança) fica abaixo do menu. Os dois não aparecem juntos: o link só aparece com o foco nele, e o menu aberto leva o foco para dentro.
+- **O que muda em cada app** (levantamento só de leitura, `relatorios/onevessel-ui-v3-40-1-menu-toast-levantamento.md`):
+  - **Bordo:** menu e combobox inline. Fora de janela, ficam acima do Toast. Dentro do Diálogo ou da Paleta, nada muda: o z-index vale dentro da janela.
+  - **Paradas e Certificados:** menu num portal no `body`. Fica acima do Toast e de toda camada aberta depois dele.
+  - **Plataforma:** menu inline. Fica acima do Toast; a Plataforma não tem paleta.
+  - **Materiais:** menu no `body` ou, com `dentro=`, no painel do registro. O caso de 11/12 se resolve. Com `dentro=`, nada muda.
+- **O caso que pede a mudança no Menu dos apps:** em nenhum app o Menu fecha quando o foco sai dele. Com um menu aberto pelo teclado, Ctrl K / ⌘K abre a Paleta e o menu continua aberto. A 40, ele ficava escondido atrás do véu; a 70, ficaria por cima da Paleta. O mesmo vale para todo Diálogo que abre sem clique. Por isso a adoção da v3.40.1 leva a mudança abaixo no Menu, junto com a tag.
+- **Fixtures:** `test/fixtures/tokens-v3.40.0.css` e `test/fixtures/tokens-v3.40.0.json`, com os bytes da tag. Os testes da v3.38.0, v3.39.0 e v3.40.0 passam a ler os tokens por elas.
+- **No exemplo:** um menu aberto sobre o Toast "Desfeito.", nos dois temas, na seção "Menu acima do Toast (v3.40.1)".
+
+#### Da versão
+
+- **Fixture do item 1:** `test/fixtures/telas-v3.40.0.css`, com os bytes da tag. O teste da v3.40.0 passa a ler o `telas.css` por ela, e a versão e a tag passam para o teste desta versão.
+- **Alteradas pelo nome:** nenhuma regra de CSS de antes muda de valor nem de seletor.
+  - Muda o valor do token `--ov-z-menu` (40 → 70): `value` e `usage` do `ov-z-menu` no `tokens.json`.
+  - Muda o `usage` do `ov-z-toast`: era "sempre acima de tudo"; passa a dizer que só o menu aberto fica acima dele.
+
+  Nenhum `exports` muda.
+- **Por que a v3.40.1 é patch:** não há classe nova. O token muda de valor e nenhuma regra de antes muda. As duas regras novas só tiram o sublinhado que a base já tirava, como a do `[data-abre-linha]` na v3.18.2.
+- **O que muda na tela dos apps:**
+  - Quem importa o `telas.css` sem a base deixa de ver sublinhado no cartão e no indicador que são link.
+  - Em todos os apps, o menu aberto passa a ficar por cima do Toast.
+- **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app). Cada app sobe a tag e, **no mesmo PR, muda o Menu dele**:
+  - **O que muda no Menu.** Ele fecha quando o foco sai dele: um `focusout` cujo `relatedTarget` está fora da lista do menu e fora do botão que o abriu.
+    - Não fecha quando o foco anda entre os itens do próprio menu (setas, Home, End, letra).
+    - Não fecha quando o foco volta ao botão que o abriu (Escape e a escolha de item já devolvem o foco a ele, como hoje).
+    - Quando o foco sai para fora, fecha **sem** devolver o foco ao botão: o foco fica onde foi parar (a Paleta, um Diálogo, o campo seguinte).
+    - Com `relatedTarget` nulo (o foco saiu da janela ou foi para o `body`), fecha.
+    - O que já fecha hoje continua igual: clique fora, Escape, rolagem, redimensionamento e escolha de item.
+  - **O teste, em cada app.** Um teste do Menu cobre cinco casos:
+    1. Aberto, o foco andando pelas setas entre os itens: o menu continua aberto.
+    2. Aberto, o foco voltando ao botão que o abriu: o menu continua aberto.
+    3. Aberto, o foco indo para um elemento de fora (um campo da página): o menu fecha e o foco fica nesse elemento.
+    4. Aberto pelo teclado, Ctrl K / ⌘K: a Paleta abre e o menu fecha. Este caso só nos apps que têm paleta (Bordo, Paradas, Materiais, Certificados).
+    5. Aberto, um Diálogo que toma o foco: o menu fecha.
+  - **Apps com Menu próprio** (todos os cinco):
+    - **Bordo:** `src/components/casca/menu.tsx`. O combobox (`src/components/combobox/combobox.tsx`) também usa `--ov-z-menu`, mas já fecha no `blur` do campo e não muda.
+    - **Paradas:** `src/components/casca/Menu.jsx`.
+    - **Plataforma:** `src/Menu.jsx`. Não tem paleta; vale o resto.
+    - **Materiais:** `src/casca/Menu.jsx`. Com `dentro=`, a lista fica no painel e o `focusout` vale igual. A `.mat-busca-lista` (`estoque/BuscaDeLocais.jsx`) também usa `--ov-z-menu`, mas já fecha no `blur` do campo e não muda.
+    - **Certificados:** `src/components/casca/Menu.jsx`. Ele adota junto com o C6 (o Painel deixa de sublinhar os indicadores).
 
 ### Filete atencao-alta no indicador e título de grupo (v3.40.0)
 

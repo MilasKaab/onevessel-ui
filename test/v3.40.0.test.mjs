@@ -18,7 +18,12 @@ import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mj
 
 // Desde a v3.40.1, o telas.css é lido pela fixture da v3.40.0 (os bytes da
 // tag, fixos): o cartão e o indicador que são link deixam de sublinhar.
+// Desde a v3.40.1, os tokens (css/tokens.css e tokens/tokens.json) são lidos
+// pelas fixtures da v3.40.0 (os mesmos bytes desta tag, conferidos pelo
+// hash): o --ov-z-menu sobe acima do Toast.
 const FIXTURAS_V3400 = {
+  'css/tokens.css': 'test/fixtures/tokens-v3.40.0.css',
+  'tokens/tokens.json': 'test/fixtures/tokens-v3.40.0.json',
   'css/telas.css': 'test/fixtures/telas-v3.40.0.css',
 };
 const url = (p) => new URL(`../${FIXTURAS_V3400[p] ?? p}`, import.meta.url);

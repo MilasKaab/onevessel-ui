@@ -7,6 +7,12 @@
 // sublinhado em repouso, no hover e no foco. Patch, como a v3.18.2: nenhuma
 // classe nova e nenhuma regra de antes muda; a fixture da v3.40.0
 // (test/fixtures/telas-v3.40.0.css, da tag, fixa) fica igual regra a regra.
+// Segundo item (implementacao.md, "[Suíte] O menu acima do Toast, junto da
+// v3.40.1", 13/12; opção 1 do levantamento, decidida pelo Salim): o
+// --ov-z-menu sobe de 40 para 70, acima do --ov-z-toast (60); as outras
+// camadas não mudam. Alterados pelo nome no tokens.json: o value e o usage do
+// ov-z-menu e o usage do ov-z-toast ("sempre acima de tudo" deixou de valer).
+// Fixtures: tokens-v3.40.0.css e tokens-v3.40.0.json (os bytes da tag).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -110,7 +116,6 @@ const DA_V3400 = {
   'css/onevessel.css': '0c6cd31589e4e715e1e7458fc939248da8e6ea3fcf18bb702500160b3d237c01',
   'css/previa.css': '381b9e557fb598785fbe0caed5e322dec6912afe4ec63a8391c159110259554e',
   'css/relatorio.css': '4e541be44ca429a6f113b4fe29478477f9c914af709fddcd2f4556cf22ac50b1',
-  'css/tokens.css': 'e10db018b5e056cdd6dcc2fa639e31579005f48cfee565690dff4fe5502442ea',
   'js/alteracoes-nucleo.d.ts': 'b802858cef25fd528dcf1ef15eb2165eb4aa73d8376a7c4f55044046c5c89c7a',
   'js/alteracoes-nucleo.js': '3275de25a16812f027b05c60b8de52ea78eb9bce2143166437241c4a5b62cc71',
   'js/barra-nucleo.d.ts': '2d8d8da847e9806ad6a9f83dc704a27093af8c08e7c936b98f562b4d03f627c8',
@@ -153,35 +158,103 @@ const DA_V3400 = {
   'js/toast-nucleo.d.ts': '3a017e3c0e3c2d2a14787aa0d3074b1f1ff57f747cb9595800e691a186e5448d',
   'js/toast-nucleo.js': 'e647098ae7813e085e5094afd28775442ec1241e75a7106c43a0c8fb23226dce',
   'tailwind/preset.js': '17bd2f3ddea62c2ab5e675a5e0f3aa04dd193366faef1c4062ff413aa51e90c6',
-  'tokens/tokens.json': '1b526041421d33b1e9d15af44a8b47adb9747ccbaf21c66f11a4125ceda181aa',
 };
 
-test('os outros CSS, os tokens, o preset e todo js/ com os bytes da v3.40.0; nenhum arquivo nasce; a fixture é a da tag', () => {
+test('os outros CSS, o preset e todo js/ com os bytes da v3.40.0; nenhum arquivo nasce; as fixtures são as da tag', () => {
   for (const [arquivo, sha] of Object.entries(DA_V3400)) assert.equal(sha256(arquivo), sha, arquivo);
   const css = readdirSync(url('css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`).sort();
-  assert.deepEqual(css, [...Object.keys(DA_V3400).filter((a) => a.startsWith('css/')), 'css/telas.css'].sort(), 'nenhum CSS nasce nem some');
+  assert.deepEqual(css, [...Object.keys(DA_V3400).filter((a) => a.startsWith('css/')), 'css/telas.css', 'css/tokens.css'].sort(), 'nenhum CSS nasce nem some');
   const js = readdirSync(url('js')).map((n) => `js/${n}`).sort();
   assert.deepEqual(js, Object.keys(DA_V3400).filter((a) => a.startsWith('js/')).sort(), 'nenhum js nasce nem some');
   assert.ok(existsSync(url(FIXTURA)));
   assert.equal(sha256(FIXTURA), '06dfec05510ff19a0e141959733e378af3f9d81887e15481fc296fe573b0f918', 'os bytes da tag v3.40.0');
+  assert.equal(sha256(TOKENS_CSS), 'e10db018b5e056cdd6dcc2fa639e31579005f48cfee565690dff4fe5502442ea', 'tokens.css da tag v3.40.0');
+  assert.equal(sha256(TOKENS_JSON), '1b526041421d33b1e9d15af44a8b47adb9747ccbaf21c66f11a4125ceda181aa', 'tokens.json da tag v3.40.0');
+});
+
+// ---------- camadas: o menu acima do Toast ----------
+
+const TOKENS_CSS = 'test/fixtures/tokens-v3.40.0.css';
+const TOKENS_JSON = 'test/fixtures/tokens-v3.40.0.json';
+const camadasDoJson = (json) => Object.fromEntries(json.zIndex.tokens.map((t) => [t.name, Number(t.value)]));
+const camadasDoCss = (css) => Object.fromEntries([...css.matchAll(/--(ov-z-[a-z]+):\s*(\d+);/g)].map((m) => [m[1], Number(m[2])]));
+
+test('camadas: o menu (70) acima do Toast (60); flutuante, barra, diálogo e Toast com os valores da v3.40.0; a ordem é flutuante < barra < diálogo < Toast < menu', () => {
+  const agora = camadasDoJson(JSON.parse(ler('tokens/tokens.json')));
+  const antes = camadasDoJson(JSON.parse(ler(TOKENS_JSON)));
+  assert.deepEqual(antes, { 'ov-z-flutuante': 20, 'ov-z-barra': 30, 'ov-z-menu': 40, 'ov-z-dialogo': 50, 'ov-z-toast': 60 });
+  assert.deepEqual(agora, { ...antes, 'ov-z-menu': 70 });
+  const ordem = Object.entries(agora).sort((a, b) => a[1] - b[1]).map(([n]) => n);
+  assert.deepEqual(ordem, ['ov-z-flutuante', 'ov-z-barra', 'ov-z-dialogo', 'ov-z-toast', 'ov-z-menu']);
+  assert.ok(agora['ov-z-menu'] > agora['ov-z-toast'] && agora['ov-z-toast'] > agora['ov-z-dialogo']);
+  // O .ov-pular (casca.css, sem mudança) fica em calc(Toast + 1) = 61: abaixo
+  // do menu, que tira o foco dele ao abrir; os dois não aparecem juntos.
+  assert.match(ler('css/casca.css'), /\.ov-pular \{[^}]*z-index: calc\(var\(--ov-z-toast\) \+ 1\)/);
+});
+
+test('tokens.css tem as mesmas camadas do tokens.json e é a v3.40.0 linha a linha, fora a do --ov-z-menu', () => {
+  const css = ler('css/tokens.css');
+  assert.deepEqual(camadasDoCss(css), camadasDoJson(JSON.parse(ler('tokens/tokens.json'))));
+  const agora = css.split('\n');
+  const antes = ler(TOKENS_CSS).split('\n');
+  assert.equal(agora.length, antes.length);
+  const mudou = agora.map((l, i) => [antes[i], l]).filter(([a, b]) => a !== b);
+  assert.deepEqual(mudou, [['  --ov-z-menu: 40;', '  --ov-z-menu: 70;']]);
+});
+
+test('tokens.json: igual ao da v3.40.0 fora os alterados pelo nome (value e usage do ov-z-menu, usage do ov-z-toast)', () => {
+  const agora = JSON.parse(ler('tokens/tokens.json'));
+  const antes = JSON.parse(ler(TOKENS_JSON));
+  const z = (j, n) => j.zIndex.tokens.find((t) => t.name === n);
+  assert.equal(z(agora, 'ov-z-menu').value, '70');
+  assert.match(z(agora, 'ov-z-menu').usage, /^Menus e popovers\. Acima do Toast desde a v3\.40\.1/);
+  assert.match(z(agora, 'ov-z-menu').usage, /fecha quando o foco sai dele/);
+  assert.doesNotMatch(z(agora, 'ov-z-toast').usage, /acima de tudo/);
+  assert.match(z(agora, 'ov-z-toast').usage, /só o menu aberto fica acima/);
+  // Devolvidos os três campos, é a v3.40.0 byte a byte (o JSON reescrito igual).
+  z(agora, 'ov-z-menu').value = z(antes, 'ov-z-menu').value;
+  z(agora, 'ov-z-menu').usage = z(antes, 'ov-z-menu').usage;
+  z(agora, 'ov-z-toast').usage = z(antes, 'ov-z-toast').usage;
+  assert.deepEqual(agora, antes);
 });
 
 // ---------- package.json e README ----------
 
-test('package.json 3.40.1 com os mesmos exports; README com a tag, a seção, as duas regras e a adoção', () => {
+test('package.json 3.40.1 com os mesmos exports; README com a tag, a seção dos dois itens, as camadas e a adoção do Menu em cada app', () => {
   assert.equal(pacote.version, '3.40.1');
   assert.equal(Object.keys(pacote.exports).length, 35, 'nenhum export muda');
   assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.40\.1"/);
-  const titulo = '### O cartão e o indicador que são link não sublinham (v3.40.1)';
+  const titulo = '### O cartão e o indicador que são link não sublinham, e o menu fica acima do Toast (v3.40.1)';
   const anterior = '### Filete atencao-alta no indicador e título de grupo (v3.40.0)';
   assert.equal(leiame.split(titulo).length, 2);
   assert.ok(leiame.indexOf(titulo) < leiame.indexOf(anterior), 'a seção nova antes da anterior');
   const secao = leiame.slice(leiame.indexOf(titulo), leiame.indexOf(anterior));
-  for (const v of [CARTAO.join(', '), INDICADOR.join(', '), 'a.ov-btn', 'telas-v3.40.0.css', 'onevessel.css']) assert.ok(secao.includes(v), v);
-  assert.match(secao, /\*\*Alteradas pelo nome:\*\* nenhuma/);
+  for (const v of [CARTAO.join(', '), INDICADOR.join(', '), 'a.ov-btn', 'telas-v3.40.0.css', 'onevessel.css',
+    '#### 1. O cartão e o indicador que são link não sublinham', '#### 2. O menu aberto fica acima do Toast',
+    '**`--ov-z-menu` passa de 40 para 70**', 'tokens-v3.40.0.css', 'tokens-v3.40.0.json', '`focusout`', '`relatedTarget`', 'Ctrl K / ⌘K',
+    'src/components/casca/menu.tsx', 'src/components/casca/Menu.jsx', 'src/Menu.jsx', 'src/casca/Menu.jsx', '.ov-pular']) assert.ok(secao.includes(v), v);
+  assert.match(secao, /\*\*Alteradas pelo nome:\*\* nenhuma regra de CSS/);
   assert.match(secao, /\*\*O que muda na tela dos apps:\*\*/);
-  assert.match(secao, /\*\*Certificados:\*\*/);
+  for (const app of ['Bordo', 'Paradas', 'Plataforma', 'Materiais', 'Certificados']) assert.match(secao.slice(secao.indexOf('**Apps com Menu próprio**')), new RegExp(`\\*\\*${app}:\\*\\*`), app);
+  assert.match(secao, /Não fecha quando o foco anda entre os itens/);
+  assert.match(secao, /Não fecha quando o foco volta ao botão/);
+  assert.equal((secao.slice(secao.indexOf('**O teste, em cada app.**')).match(/^ {4}\d\. /gm) ?? []).length, 5, 'os cinco casos do teste');
   assert.doesNotMatch(leiame, /@[a-z0-9-]+\.[a-z]{2,}/i, 'nenhum e-mail');
+});
+
+test('exemplo: menu aberto sobre o Toast, nos dois temas, com o menu da barra de massa (Convés) e o "Desfeito."', () => {
+  const exemplo = ler('exemplo/index.html');
+  for (const tema of ['escuro', 'claro']) {
+    const inicio = exemplo.indexOf(`data-menu-toast-ex="${tema}"`);
+    assert.ok(inicio > 0, tema);
+    const bloco = exemplo.slice(inicio, exemplo.indexOf('</div>\n    </div>', exemplo.indexOf('role="menu"', inicio)));
+    assert.match(exemplo.slice(exemplo.lastIndexOf('<div', inicio), inicio), /class="moldura" data-theme="/);
+    assert.match(bloco, /class="ov-toasts"/);
+    assert.match(bloco, /<span>Desfeito\.<\/span>/);
+    assert.match(bloco, /class="ov-menu menu-aberto" role="menu"/);
+    assert.match(bloco, />Convés</);
+  }
+  assert.match(exemplo, /\.menu-aberto \{ position: absolute; z-index: var\(--ov-z-menu\); \}/);
 });
 
 // ---------- medido no navegador, sem a base ----------
@@ -294,6 +367,45 @@ test('medido sem o onevessel.css, na v3.40.0: o defeito (o cartão e o indicador
     for (const id of CORRIGIDOS) assert.equal(await sublinhado(pagina.locator(`#${id}`)), 'underline', `#${id} sublinhava na v3.40.0`);
     for (const id of JA_SEM) assert.equal(await sublinhado(pagina.locator(`#${id}`)), 'none', `#${id} já sem sublinhado na v3.40.0`);
     await pagina.close();
+  } finally {
+    await navegador.close();
+    servidor.close();
+  }
+});
+
+test('medido no exemplo: nos dois temas e em 1280, 900 e 375px, o menu (z 70) cobre o Toast (z 60) onde os dois se cruzam; sem rolagem lateral', { skip: chromium ? false : motivo }, async () => {
+  const servidor = await servir();
+  const navegador = await chromium.launch();
+  try {
+    for (const largura of [1280, 900, 375]) {
+      const pagina = await navegador.newPage({ viewport: { width: largura, height: 900 } });
+      await pagina.goto(`http://127.0.0.1:${servidor.address().port}/exemplo/index.html`, { waitUntil: 'networkidle' });
+      for (const tema of ['escuro', 'claro']) {
+        const m = await pagina.evaluate((t) => {
+          const raiz = document.querySelector(`[data-menu-toast-ex="${t}"]`);
+          raiz.scrollIntoView({ block: 'center' });
+          const menu = raiz.querySelector('.ov-menu');
+          const toast = raiz.querySelector('.ov-toast');
+          const a = menu.getBoundingClientRect();
+          const b = toast.getBoundingClientRect();
+          const x = (Math.max(a.left, b.left) + Math.min(a.right, b.right)) / 2;
+          const y = (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2;
+          const topo = document.elementFromPoint(x, y);
+          return {
+            z: [getComputedStyle(menu).zIndex, getComputedStyle(raiz.querySelector('.ov-toasts')).zIndex],
+            cruzam: a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom,
+            emCima: menu.contains(topo),
+            tema: getComputedStyle(raiz).getPropertyValue('--ov-z-menu').trim(),
+          };
+        }, tema);
+        assert.deepEqual(m.z, ['70', '60'], `${largura}, ${tema}`);
+        assert.ok(m.cruzam, `${largura}, ${tema}: o menu e o Toast se cruzam`);
+        assert.ok(m.emCima, `${largura}, ${tema}: o menu por cima`);
+        assert.equal(m.tema, '70');
+      }
+      assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth), largura, `${largura}: sem rolagem lateral`);
+      await pagina.close();
+    }
   } finally {
     await navegador.close();
     servidor.close();

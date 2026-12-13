@@ -180,6 +180,9 @@ a.ov-indicador:hover { background-image: linear-gradient(var(--ov-linha-hover), 
 .ov-indicador[data-filete="info"] { box-shadow: inset 3px 0 0 var(--ov-info); }
 .ov-indicador[data-filete="andamento"] { box-shadow: inset 3px 0 0 var(--ov-status-andamento); }
 .ov-indicador[data-filete="atencao"] { box-shadow: inset 3px 0 0 var(--ov-atencao); }
+/* atencao-alta (v3.40.0): o laranja entre o erro e a atenção, no tom da tag
+   e do ponto (v3.37.0 e v3.38.0); o Certificados usa no "Até 30 dias". */
+.ov-indicador[data-filete="atencao-alta"] { box-shadow: inset 3px 0 0 var(--ov-atencao-alta); }
 .ov-indicador[data-filete="erro"] { box-shadow: inset 3px 0 0 var(--ov-erro); }
 .ov-indicador[data-filete="sucesso"] { box-shadow: inset 3px 0 0 var(--ov-sucesso); }
 /* Em alerta: a borda em ov-destaque e, desde a v3.19, o filete de alerta,
@@ -205,6 +208,12 @@ a.ov-indicador:hover { background-image: linear-gradient(var(--ov-linha-hover), 
    cartão já é o item da grade e estica sozinho. */
 .ov-indicadores > li { display: flex; min-width: 0; }
 .ov-indicadores > li > .ov-indicador { flex: 1 1 auto; min-width: 0; }
+/* Título de grupo (v3.40.0): o título pequeno acima de uma grade de
+   indicadores ("Vencimentos" no Certificados; "Pessoas" e "Atividades" no
+   Paradas). Texto da tela, não cabeçalho acima do h1: vale para div, p ou
+   h2/h3. Legenda (13px) em peso 500, cor secundária, sem caixa alta. A
+   distância de cima é do app. */
+.ov-titulo-grupo { margin: 0 0 var(--ov-esp-2); font: var(--ov-fonte-legenda); font-weight: 500; color: var(--ov-texto-secundario); }
 
 /* ---------- Precisa de você ---------- */
 /* Contêiner: .ov-cartao.ov-pendencias. Dentro, nesta ordem: .ov-pendencias-cab

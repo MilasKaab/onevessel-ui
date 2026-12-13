@@ -897,6 +897,45 @@
     </div>
   </section>
 
+  <section class="secao vencimentos-ex">
+    <h2 class="ov-titulo-1">Título de grupo e filete atencao-alta (v3.40.0)</h2>
+    <p class="ov-legenda">O .ov-titulo-grupo (legenda de 13px, peso 500, cor secundária, sem caixa alta) acima de uma grade de quatro indicadores, com os filetes erro, atencao-alta, atencao e info (números fictícios). Na linha de baixo, o filete atencao-alta ao lado de um indicador em alerta (data-alerta="true", borda e filete ov-destaque): os dois laranjas lado a lado, para a decisão do C9. No escuro, ov-atencao-alta e ov-destaque têm o mesmo valor; quem separa o alerta é a borda.</p>
+
+    <p class="ov-rotulo moldura-rotulo">Tema escuro</p>
+    <div class="controles-moldura" data-theme="escuro" data-vencimentos-ex="escuro">
+      <div>
+        <h3 class="ov-titulo-grupo" id="venc-escuro">Vencimentos</h3>
+        <ul class="ov-indicadores" aria-labelledby="venc-escuro">
+          <li><a class="ov-cartao ov-indicador" href="#" data-filete="erro" aria-label="3 itens vencidos"><div class="ov-indicador-rotulo">Vencidos</div><div class="ov-indicador-valor">3</div><div class="ov-indicador-nota">itens</div></a></li>
+          <li><a class="ov-cartao ov-indicador" href="#" data-filete="atencao-alta" aria-label="12 itens vencem em até 30 dias"><div class="ov-indicador-rotulo">Até 30 dias</div><div class="ov-indicador-valor">12</div><div class="ov-indicador-nota">itens</div></a></li>
+          <li><a class="ov-cartao ov-indicador" href="#" data-filete="atencao" aria-label="18 itens vencem em 31 a 60 dias"><div class="ov-indicador-rotulo">31 a 60 dias</div><div class="ov-indicador-valor">18</div><div class="ov-indicador-nota">itens</div></a></li>
+          <li><a class="ov-cartao ov-indicador" href="#" data-filete="info" aria-label="25 itens vencem em 61 a 90 dias"><div class="ov-indicador-rotulo">61 a 90 dias</div><div class="ov-indicador-valor">25</div><div class="ov-indicador-nota">itens</div></a></li>
+        </ul>
+      </div>
+      <div class="ov-indicadores" data-laranjas-ex>
+        <a class="ov-cartao ov-indicador" href="#" data-filete="atencao-alta"><div class="ov-indicador-rotulo">Até 30 dias</div><div class="ov-indicador-valor">12</div><div class="ov-indicador-nota">filete atencao-alta</div></a>
+        <a class="ov-cartao ov-indicador" href="#" data-alerta="true"><div class="ov-indicador-rotulo">Indicador em alerta</div><div class="ov-indicador-valor">2</div><div class="ov-indicador-nota"><span>borda e filete ov-destaque</span><span class="ov-indicador-alerta">Atenção</span></div></a>
+      </div>
+    </div>
+
+    <p class="ov-rotulo moldura-rotulo">Tema claro</p>
+    <div class="controles-moldura" data-theme="claro" data-vencimentos-ex="claro">
+      <div>
+        <h3 class="ov-titulo-grupo" id="venc-claro">Vencimentos</h3>
+        <ul class="ov-indicadores" aria-labelledby="venc-claro">
+          <li><a class="ov-cartao ov-indicador" href="#" data-filete="erro" aria-label="3 itens vencidos"><div class="ov-indicador-rotulo">Vencidos</div><div class="ov-indicador-valor">3</div><div class="ov-indicador-nota">itens</div></a></li>
+          <li><a class="ov-cartao ov-indicador" href="#" data-filete="atencao-alta" aria-label="12 itens vencem em até 30 dias"><div class="ov-indicador-rotulo">Até 30 dias</div><div class="ov-indicador-valor">12</div><div class="ov-indicador-nota">itens</div></a></li>
+          <li><a class="ov-cartao ov-indicador" href="#" data-filete="atencao" aria-label="18 itens vencem em 31 a 60 dias"><div class="ov-indicador-rotulo">31 a 60 dias</div><div class="ov-indicador-valor">18</div><div class="ov-indicador-nota">itens</div></a></li>
+          <li><a class="ov-cartao ov-indicador" href="#" data-filete="info" aria-label="25 itens vencem em 61 a 90 dias"><div class="ov-indicador-rotulo">61 a 90 dias</div><div class="ov-indicador-valor">25</div><div class="ov-indicador-nota">itens</div></a></li>
+        </ul>
+      </div>
+      <div class="ov-indicadores" data-laranjas-ex>
+        <a class="ov-cartao ov-indicador" href="#" data-filete="atencao-alta"><div class="ov-indicador-rotulo">Até 30 dias</div><div class="ov-indicador-valor">12</div><div class="ov-indicador-nota">filete atencao-alta</div></a>
+        <a class="ov-cartao ov-indicador" href="#" data-alerta="true"><div class="ov-indicador-rotulo">Indicador em alerta</div><div class="ov-indicador-valor">2</div><div class="ov-indicador-nota"><span>borda e filete ov-destaque</span><span class="ov-indicador-alerta">Atenção</span></div></a>
+      </div>
+    </div>
+  </section>
+
   <section class="secao">
     <h2 class="ov-titulo-1">Aviso em bloco e painel em coluna (v3.25.0)</h2>
     <p class="ov-legenda">.ov-aviso com data-tom="atencao" ou "erro" (o vocabulário da tag pastel; sem tom, neutro), ícone de 16px na cor do texto, título opcional (.ov-aviso-titulo) e o texto (.ov-aviso-texto); o role é do app. Abaixo, o .ov-painel[data-coluna]: a partir de 1024px ocupa a largura e a altura da célula que a tela montou (aqui, 380px ao lado da área), com a borda inteira e os cantos; abaixo de 1024px é a Folha, como todo painel.</p>

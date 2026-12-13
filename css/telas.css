@@ -169,10 +169,19 @@ a.ov-visao { text-decoration: none; }
    borda e o fundo que o app põe numa classe dele continuam vencendo. */
 .ov-cartao:where(a, button:not(:disabled)) { cursor: pointer; }
 .ov-cartao:where(a:hover, button:hover:not(:disabled)):where(:not([aria-current="true"])) { background-image: linear-gradient(var(--ov-linha-hover), var(--ov-linha-hover)); }
+/* O cartão que é link não sublinha (v3.40.1), nem no hover nem no foco:
+   o telas.css é importável sozinho, sem o a { text-decoration: none } do
+   onevessel.css. No molde do a.ov-btn (controles.css, v3.33.0). */
+a.ov-cartao, a.ov-cartao:hover, a.ov-cartao:focus-visible { text-decoration: none; }
 .ov-indicador { display: block; padding: 20px; color: inherit; transition: border-color .12s; }
 /* O indicador que é link: o mesmo realce do cartão clicável (v3.12; até a
    v3.11 a borda ia a ov-borda-forte e escondia a borda de alerta). */
 a.ov-indicador:hover { background-image: linear-gradient(var(--ov-linha-hover), var(--ov-linha-hover)); color: inherit; }
+/* O indicador que é link não sublinha (v3.40.1), em repouso, no hover e no
+   foco, com ou sem o .ov-cartao: o mesmo motivo e o mesmo molde do cartão
+   acima. Achado no C6 do Certificados (13/12), que importa o telas.css sem
+   a base. */
+a.ov-indicador, a.ov-indicador:hover, a.ov-indicador:focus-visible { text-decoration: none; }
 /* Filete de status (v3.19, livro v4): 3px à esquerda, na cor do que o
    indicador conta, por sombra interna, não por borda. Sem atributo, sem
    filete. */

@@ -214,6 +214,12 @@
     .paginacao-ex { padding: 0 var(--ov-esp-4) var(--ov-esp-8); }
     .paginacao-ex .controles-moldura { margin: 0 calc(-1 * var(--ov-esp-4)); padding: var(--ov-esp-4); border-radius: 0; border-left: 0; border-right: 0; }
   }
+  /* Menu acima do Toast (v3.40.1). A moldura tem transform: o .ov-toasts
+     (fixed) e o menu ficam presos nela. O menu aberto sobe por cima do
+     "Desfeito.", como o da barra de massa do Materiais em 11/12. */
+  .menu-toast-ex .moldura { height: 300px; }
+  .menu-toast-ex .moldura + .moldura-rotulo { margin-top: var(--ov-esp-6); }
+  .menu-toast-ex .menu-aberto { left: 50%; bottom: 44px; width: 240px; transform: translateX(-50%); }
   .topo { display: flex; align-items: center; justify-content: space-between; gap: var(--ov-esp-4); padding: var(--ov-esp-4) var(--ov-esp-6); border-bottom: 1px solid var(--ov-borda); }
 </style>
 </head>
@@ -932,6 +938,43 @@
       <div class="ov-indicadores" data-laranjas-ex>
         <a class="ov-cartao ov-indicador" href="#" data-filete="atencao-alta"><div class="ov-indicador-rotulo">Até 30 dias</div><div class="ov-indicador-valor">12</div><div class="ov-indicador-nota">filete atencao-alta</div></a>
         <a class="ov-cartao ov-indicador" href="#" data-alerta="true"><div class="ov-indicador-rotulo">Indicador em alerta</div><div class="ov-indicador-valor">2</div><div class="ov-indicador-nota"><span>borda e filete ov-destaque</span><span class="ov-indicador-alerta">Atenção</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao menu-toast-ex">
+    <h2 class="ov-titulo-1">Menu acima do Toast (v3.40.1)</h2>
+    <p class="ov-legenda">O --ov-z-menu passou de 40 para 70, acima do --ov-z-toast (60): o menu aberto fica por cima do Toast, e a opção que ele cobria aparece inteira. As outras camadas não mudam (véu, Diálogo, Gaveta, Folha e Paleta em 50; o Toast em 60). Na adoção, o Menu de cada app fecha quando o foco sai dele, para não ficar aberto por cima da Paleta.</p>
+
+    <p class="ov-rotulo moldura-rotulo">Tema escuro</p>
+    <div class="moldura" data-theme="escuro" data-menu-toast-ex="escuro">
+      <div class="ov-toasts">
+        <div class="ov-toast" role="status">
+          <div class="ov-toast-linha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Desfeito.</span></div>
+          <div class="ov-toast-tempo"><span></span></div>
+        </div>
+      </div>
+      <div class="ov-menu menu-aberto" role="menu" aria-label="Mover 3 itens">
+        <div class="ov-menu-grupo" aria-hidden="true">Mover para</div>
+        <button class="ov-menu-item" role="menuitem" type="button">Convés</button>
+        <button class="ov-menu-item" role="menuitem" type="button">Porão</button>
+        <button class="ov-menu-item" role="menuitem" type="button">Almoxarifado</button>
+      </div>
+    </div>
+
+    <p class="ov-rotulo moldura-rotulo">Tema claro</p>
+    <div class="moldura" data-theme="claro" data-menu-toast-ex="claro">
+      <div class="ov-toasts">
+        <div class="ov-toast" role="status">
+          <div class="ov-toast-linha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Desfeito.</span></div>
+          <div class="ov-toast-tempo"><span></span></div>
+        </div>
+      </div>
+      <div class="ov-menu menu-aberto" role="menu" aria-label="Mover 3 itens">
+        <div class="ov-menu-grupo" aria-hidden="true">Mover para</div>
+        <button class="ov-menu-item" role="menuitem" type="button">Convés</button>
+        <button class="ov-menu-item" role="menuitem" type="button">Porão</button>
+        <button class="ov-menu-item" role="menuitem" type="button">Almoxarifado</button>
       </div>
     </div>
   </section>

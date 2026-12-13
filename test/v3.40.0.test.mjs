@@ -16,7 +16,12 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.40.1, o telas.css é lido pela fixture da v3.40.0 (os bytes da
+// tag, fixos): o cartão e o indicador que são link deixam de sublinhar.
+const FIXTURAS_V3400 = {
+  'css/telas.css': 'test/fixtures/telas-v3.40.0.css',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3400[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -195,10 +200,9 @@ test('os outros CSS, os tokens, o preset e todo js/ com os bytes da v3.39.0; nen
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.40.0 com os mesmos exports; README com a tag, a seção, os filetes, os contrastes e a adoção', () => {
-  assert.equal(pacote.version, '3.40.0');
+// Desde a v3.40.1, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com os mesmos exports; README com a seção, os filetes, os contrastes e a adoção', () => {
   assert.equal(Object.keys(pacote.exports).length, 35, 'nenhum export muda');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.40\.0"/);
   const titulo = '### Filete atencao-alta no indicador e título de grupo (v3.40.0)';
   const anterior = '### Painel de filtros (v3.39.0)';
   assert.equal(leiame.split(titulo).length, 2);

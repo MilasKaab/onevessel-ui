@@ -21,7 +21,12 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.40.0, o telas.css é lido pela fixture da v3.39.0 (os bytes da
+// tag, fixos): o filete atencao-alta e o título de grupo mudam as telas.
+const FIXTURAS_V3390 = {
+  'css/telas.css': 'test/fixtures/telas-v3.39.0.css',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3390[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
@@ -175,12 +180,11 @@ test('painel-filtros-nucleo.js exporta exatamente o que o .d.ts declara, sem imp
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.39.0 com o export novo depois do paginacao-nucleo; README com a tag, a seção, as condutas e a adoção', () => {
-  assert.equal(pacote.version, '3.39.0');
+// Desde a v3.40.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com o export novo depois do paginacao-nucleo; README com a seção, as condutas e a adoção', () => {
   const lista = Object.keys(pacote.exports);
   assert.equal(lista.length, 35);
   assert.equal(lista[lista.indexOf('./js/painel-filtros-nucleo.js') - 1], './js/paginacao-nucleo.js');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.39\.0"/);
   const titulo = '### Painel de filtros (v3.39.0)';
   const anterior = '### Ponto de estado atencao-alta, o token ov-atencao-alta e a tag laranja abaixo do erro (v3.38.0)';
   assert.equal(leiame.split(titulo).length, 2);

@@ -12,7 +12,7 @@ Este repositório é a única fonte das cores, tipografia, espaçamentos, CSS de
 | `css/tokens.css` | Gerado do arquivo acima. Variáveis CSS (`--ov-*`), tema escuro na raiz e claro em `[data-theme="claro"]` |
 | `css/casca.css` | Só a estrutura das telas: barra lateral (240px; 56px recolhida abaixo de 1024px e, desde a v3.15.0, por escolha da pessoa, com o botão `.ov-lateral-alternar`), barra superior, cabeçalho e barra inferior do celular (abaixo de 768px), seletor de embarcação, conta, sincronização, menu (com o rótulo de grupo e o item da seção aberta), paleta (com a lista, o aviso e o anel do campo), folha móvel do "Mais" (com o topo, a lista e a conta, desde a v3.11.0), etiqueta, estado (`.ov-estado`), faixa e estados de tela. Importável sozinha: sem `body`, sem base de 14px, sem impressão |
 | `css/janelas.css` | As camadas sobre a tela: Diálogo, Toast, Painel lateral, rodapé e alturas da folha móvel, e o `ov-btn-perigo`. Importável sozinho, como a casca (depende de `tokens.css` e `casca.css`; o `ov-btn-perigo`, da base do `controles.css`) |
-| `css/telas.css` | O que vai dentro da tela (v3.7.0; o miolo do item do Precisa de você e o cartão que estica na grade desde a v3.8.0): tipografia, cartão e indicadores (grade 4/2/1), Precisa de você, visões e filtros, contador, progresso, segmentado, checkbox, tabela (lista de linhas abaixo de 768px), paginação (desde a v3.35.0), painel de filtros (desde a v3.39.0), barra de ações em massa e esqueleto. Importável sozinho, como a casca (depende de `tokens.css` e, para o movimento reduzido, de `casca.css`) |
+| `css/telas.css` | O que vai dentro da tela (v3.7.0; o miolo do item do Precisa de você e o cartão que estica na grade desde a v3.8.0): tipografia, cartão e indicadores (grade 4/2/1; o título de grupo desde a v3.40.0), Precisa de você, visões e filtros, contador, progresso, segmentado, checkbox, tabela (lista de linhas abaixo de 768px), paginação (desde a v3.35.0), painel de filtros (desde a v3.39.0), barra de ações em massa e esqueleto. Importável sozinho, como a casca (depende de `tokens.css` e, para o movimento reduzido, de `casca.css`) |
 | `css/controles.css` | Botões e campo (v3.12.0; antes, só no `onevessel.css`): `.ov-btn` e as variantes, `.ov-campo-grupo`, `.ov-label`, `.ov-campo`, `.ov-ajuda` e `.ov-erro-campo`; desde a v3.13.0, o `textarea.ov-campo`, o campo de linha (`.ov-campo[data-densidade="linha"]`) e o ícone do erro. Importável sozinho, como a casca (depende só de `tokens.css`) |
 | `css/onevessel.css` | A base de 14px, o ícone de app e a matriz de permissões. Começa importando `casca.css`, `janelas.css`, `telas.css`, `relatorio.css` e `controles.css` |
 | `css/relatorio.css` | O papel dos relatórios internos (v3.10.0): folha, timbre, resumo, seções, tabela, coluna numérica e estado com símbolo. Só `.rel-*`; importável sozinho, como a casca (depende de `tokens.css` e `fontes.css`). Importa o `previa.css` |
@@ -43,7 +43,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.39.0"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.40.0"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -353,8 +353,10 @@ Desde a v3.7.0 (D1 da F5). O CSS que ficava só no `onevessel.css` (e que a Bord
 <!-- Cartão aberto (v3.11.0): o registro do painel -->
 <button class="ov-cartao" aria-current="true">…</button>
 
-<!-- Indicadores: 4 colunas, 2 de 768 a 1023px, 1 no celular -->
-<div class="ov-indicadores">
+<!-- Indicadores: 4 colunas, 2 de 768 a 1023px, 1 no celular.
+     Filetes: neutro, info, andamento, atencao, atencao-alta (v3.40.0), erro, sucesso -->
+<h2 class="ov-titulo-grupo" id="vencimentos">Vencimentos</h2>   <!-- título de grupo (v3.40.0) -->
+<div class="ov-indicadores" aria-labelledby="vencimentos">
   <a class="ov-cartao ov-indicador" href="…" data-filete="andamento">…</a>   <!-- filete de status (v3.19.0) -->
 </div>
 
@@ -436,7 +438,7 @@ CSS e tokens da direção visual e das regras C de 30 e 31/10 (livro v4) e o blo
 
 - **Tokens novos** (`tokens.json`, o `tokens.css` gerado): `ov-status-andamento` (`#facc15` nos dois temas; ponto, filete e barra, nunca texto: 1,53:1 sobre o branco, a exceção do livro), `ov-critico` (`#f87171` / `#dc2626`, fundo da tag forte, texto `ov-sobre-erro`: 7,18:1 e 4,83:1), `ov-tag-<tom>-fundo` e `ov-tag-<tom>-texto` para neutro, info, atencao, erro e sucesso, e `ov-destaque-texto` (`#fb923c` / `#9a4508`). O texto de cada tag dá, sobre o próprio fundo composto em `ov-superficie`, `ov-superficie-elevada` e `ov-fundo`, no mínimo 7,74:1 no escuro e 6,15:1 no claro (o teste da versão calcula). O `ov-destaque-suave` não muda. O preset do Tailwind lê o `tokens.json` e já traz as cores novas.
 - **Estado e tags** (`casca.css`): `.ov-estado[data-tom="andamento"]`; `.ov-tag` (12/16, 500, padding 2px 8px, `ov-raio-sm`, sem ícone) com `data-tom` neutro, info, atencao, erro e sucesso; `.ov-tag-ponto` (6px, na cor do tom: `ov-neutro`, `ov-info`, `ov-atencao`, `ov-erro`, `ov-sucesso`); a contagem em `.ov-tnum` (algarismos tabulares dentro da tag também sem o `onevessel.css`); `.ov-tag[data-tom="critico"]` com o ícone de 14px em `currentColor`.
-- **Filetes** (`telas.css`): `.ov-indicador[data-filete="neutro|info|andamento|atencao|erro|sucesso"]`, 3px à esquerda por `box-shadow: inset`, não por borda. **Em alerta** (`.ov-indicador[data-alerta="true"]`), a borda e o filete vão a `ov-destaque`: o filete de alerta substitui o de status, com ou sem `data-filete` (a regra do alerta desceu para logo depois dos filetes, com a mesma força, e vence pela ordem). `.ov-pendencia[data-tom="erro|atencao"]`, filete reto de 2px na cor da tag. O `.ov-progresso` continua por `--estado-cor`: a barra em segmentos é um `span` por status, cada um com a cor dele (no exemplo).
+- **Filetes** (`telas.css`): `.ov-indicador[data-filete="neutro|info|andamento|atencao|atencao-alta|erro|sucesso"]` (o `atencao-alta` desde a v3.40.0), 3px à esquerda por `box-shadow: inset`, não por borda. **Em alerta** (`.ov-indicador[data-alerta="true"]`), a borda e o filete vão a `ov-destaque`: o filete de alerta substitui o de status, com ou sem `data-filete` (a regra do alerta desceu para logo depois dos filetes, com a mesma força, e vence pela ordem). `.ov-pendencia[data-tom="erro|atencao"]`, filete reto de 2px na cor da tag. O `.ov-progresso` continua por `--estado-cor`: a barra em segmentos é um `span` por status, cada um com a cor dele (no exemplo).
 - **Contador** (`.ov-contador-destaque`): o texto passa a `ov-destaque-texto`: no claro, de 4,26 para 5,52:1 sobre o próprio fundo; no escuro, a mesma cor (5,99:1 sobre `ov-superficie`, 5,37:1 sobre `ov-superficie-elevada`). No "Precisa de você", os apps trocam o contador pelas tags Urgente e Atenção.
 - **Visão selecionada** (`.ov-visao[aria-selected="true"]`, `[aria-current="page"]`): fundo `ov-acao-suave`, contorno de 1px `ov-acao` por sombra interna e rótulo em `ov-texto` peso 600 (14,2:1 no claro, 12,0:1 no escuro). As visões grandes não mudam: a regra delas continua vencendo pela força, e ganha o `font-weight: 500` dela para não herdar o 600.
 - **Toque** (`pointer: coarse`): o `.ov-campo` com 48 (o `textarea` com 48 de mínimo e padding de 11px), o campo de linha também (48 e 16px); `.ov-abas-internas button` com 48 (`janelas.css`); `.ov-superior .ov-conta` com 48 (era 36: a força da regra da barra vencia o 48 da conta); `.ov-chip-filtro` com 48 de altura mínima e o ✕ com 48×48 (era 22; o ícone continua o de 14px do app).
@@ -795,6 +797,34 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **Por que a v3.27.0 é minor:** classes, regras, keyframe e token novos; nenhum valor de antes muda, nenhum JS nem `exports` muda.
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
+
+### Filete atencao-alta no indicador e título de grupo (v3.40.0)
+
+Decisão do Salim de 13/12 (`implementacao.md`, "[Certificados] C6 Painel decidido", item 4, e "[Certificados] Levantamento do C6 respondido", J1 e J9; `componentes.md`, "Indicador (`Indicador`)"). O Painel do Certificados mostra quatro indicadores de vencimento por faixa sob o título "Vencimentos", com o filete no tom da tag da lista; o laranja existia na tag e no ponto, não no indicador. O título de grupo, que o Paradas tem como `.rotulo-grupo` local ("Pessoas" e "Atividades"), entra no pacote.
+
+```html
+<h2 class="ov-titulo-grupo" id="vencimentos">Vencimentos</h2>
+<ul class="ov-indicadores" aria-labelledby="vencimentos">
+  <li><a class="ov-cartao ov-indicador" href="…" data-filete="erro">…Vencidos…</a></li>
+  <li><a class="ov-cartao ov-indicador" href="…" data-filete="atencao-alta">…Até 30 dias…</a></li>
+  <li><a class="ov-cartao ov-indicador" href="…" data-filete="atencao">…31 a 60 dias…</a></li>
+  <li><a class="ov-cartao ov-indicador" href="…" data-filete="info">…61 a 90 dias…</a></li>
+</ul>
+```
+
+- **Filete novo** (`telas.css`, logo depois do de `atencao`): `.ov-indicador[data-filete="atencao-alta"] { box-shadow: inset 3px 0 0 var(--ov-atencao-alta) }`, o token de ponto da v3.38.0 (escuro `#fb923c`, claro `#ea580c`). **O alerta continua vencendo:** `.ov-indicador[data-alerta="true"]` tem a mesma força (0,2,0) e vem depois de todos os filetes; com os dois atributos, borda e filete vão a `ov-destaque` (o teste cobra a ordem e mede no navegador).
+- **Contraste do filete** (não é texto; mínimo 3:1), sobre o cartão (`ov-superficie`): **7,75:1 no escuro** e **3,56:1 no claro**; sobre o `ov-fundo`, 8,78:1 e 3,16:1. No escuro o `ov-atencao-alta` tem o mesmo valor do `ov-destaque`: o filete laranja e o filete de alerta são a mesma cor, e quem separa o alerta é a borda. Os dois lado a lado se decidem no C9 (J1); o exemplo mostra.
+- **Classe nova `.ov-titulo-grupo`** (`telas.css`, logo depois da grade): o título pequeno acima de uma grade de indicadores. `margin: 0 0 var(--ov-esp-2); font: var(--ov-fonte-legenda); font-weight: 500; color: var(--ov-texto-secundario)` — 13/18px, peso 500, sem caixa alta, os valores do `.rotulo-grupo` do Paradas. Vale para `h2`, `h3`, `p` ou `div` (texto da tela, não cabeçalho acima do `h1`); a distância de cima é do app. Importável sem o `onevessel.css`, como o resto do `telas.css`.
+- **Contraste do título** (texto; mínimo 4,5:1): sobre o `ov-fundo`, **8,28:1 no escuro** e **6,47:1 no claro**; sobre o `ov-superficie`, **7,31:1** e **7,28:1**.
+- **Não confundir com o `.ov-titulo-secao`** (`janelas.css`, v3.30.0): é o título de seção dentro da Gaveta e da Folha, em 12px (`rotulo`). O de grupo fica na tela, em 13px.
+- **Fixture:** `test/fixtures/telas-v3.39.0.css` (os bytes da tag). O teste da v3.39.0 passa a ler o `telas.css` por ela.
+- **Alteradas pelo nome:** nenhuma regra muda de valor nem de seletor; nenhum token muda. Nenhum `exports` muda.
+- **Por que a v3.40.0 é minor:** regra e classe novas (`CLAUDE.md`, "Versão").
+- **O que muda na tela dos apps:** nada, até cada app adotar.
+- **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app):
+  - **Certificados:** sobe a tag no PR de adoção (PR 3 do plano do C6); o Painel (PR 4) usa o filete e o título.
+  - **Paradas:** troca o `.rotulo-grupo` dos grupos "Pessoas" e "Atividades" pelo `.ov-titulo-grupo` (os outros usos do `.rotulo-grupo` — contexto do Diálogo, passo, subtítulo — ficam).
+  - **Bordo, Materiais e plataforma:** só sobem a tag.
 
 ### Painel de filtros (v3.39.0)
 

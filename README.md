@@ -43,7 +43,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.40.0"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.40.1"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -797,6 +797,25 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **Por que a v3.27.0 é minor:** classes, regras, keyframe e token novos; nenhum valor de antes muda, nenhum JS nem `exports` muda.
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
+
+### O cartão e o indicador que são link não sublinham (v3.40.1)
+
+Achado no C6 do Certificados (Painel), em 13/12. O `telas.css` é importável sozinho, sem o `onevessel.css`, e era o `a { text-decoration: none }` da base que tirava o sublinhado do cartão e do indicador que são link. O Certificados importa o `telas.css` sem a base, e o texto do indicador aparecia sublinhado. É o mesmo defeito que o `a.ov-btn` tinha no `controles.css` até a v3.33.0, e a correção segue o mesmo molde.
+
+- **Duas regras novas no `telas.css`:**
+  - `a.ov-cartao, a.ov-cartao:hover, a.ov-cartao:focus-visible { text-decoration: none }`, logo depois do hover do cartão clicável;
+  - `a.ov-indicador, a.ov-indicador:hover, a.ov-indicador:focus-visible { text-decoration: none }`, logo depois do `a.ov-indicador:hover`. Ela vale com ou sem o `.ov-cartao` no indicador.
+  
+  Cor, borda, fundo do hover, filete, alerta e anel de foco não mudam.
+- **Os outros links do `telas.css`** já tiravam o próprio sublinhado e ficam como estão: `a.ov-visao`, `.ov-pendencias a.ov-pendencia`, `.ov-pendencias-ver-tudo` e `.ov-tabela td [data-abre-linha]`. O teste da versão confere todo seletor do arquivo que mira um `<a>`.
+- **Medido no navegador** numa página só com `tokens.css` e `telas.css`: `text-decoration-line: none` em repouso, no hover e no foco pelo teclado, nos dois casos e nos links que já estavam certos. Um link solto na mesma página sublinha, o que prova que a base não está ali. Com a fixture da v3.40.0 no lugar do `telas.css`, o cartão e o indicador sublinham: é o defeito.
+- **O exemplo** (`exemplo/index.html`) carrega o `onevessel.css` e por isso nunca mostrou o defeito. Ele não muda; a prova é a página do teste.
+- **Fixture:** `test/fixtures/telas-v3.40.0.css`, com os bytes da tag. O teste da v3.40.0 passa a ler o `telas.css` por ela, e a versão e a tag passam para o teste desta versão.
+- **Alteradas pelo nome:** nenhuma. Nenhuma regra de antes muda de valor nem de seletor, e nenhum token nem `exports` muda.
+- **Por que a v3.40.1 é patch:** não há classe nova, e nenhuma regra de antes muda. As duas regras novas só tiram o sublinhado que a base já tirava, como a do `[data-abre-linha]` na v3.18.2.
+- **O que muda na tela dos apps:** quem importa o `onevessel.css` não vê diferença. Quem importa o `telas.css` sem a base deixa de ver sublinhado no cartão e no indicador que são link.
+- **Adoção** (um PR por app, depois do merge e da tag; o pacote não muda código de app):
+  - **Certificados:** sobe a tag. O Painel do C6 deixa de sublinhar os indicadores.
 
 ### Filete atencao-alta no indicador e título de grupo (v3.40.0)
 

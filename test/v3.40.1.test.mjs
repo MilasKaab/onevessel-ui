@@ -220,10 +220,9 @@ test('tokens.json: igual ao da v3.40.0 fora os alterados pelo nome (value e usag
 
 // ---------- package.json e README ----------
 
-test('package.json 3.40.1 com os mesmos exports; README com a tag, a seção dos dois itens, as camadas e a adoção do Menu em cada app', () => {
-  assert.equal(pacote.version, '3.40.1');
+// Desde a v3.41.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com os mesmos exports; README com a seção dos dois itens, as camadas e a adoção do Menu em cada app', () => {
   assert.equal(Object.keys(pacote.exports).length, 35, 'nenhum export muda');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.40\.1"/);
   const titulo = '### O cartão e o indicador que são link não sublinham, e o menu fica acima do Toast (v3.40.1)';
   const anterior = '### Filete atencao-alta no indicador e título de grupo (v3.40.0)';
   assert.equal(leiame.split(titulo).length, 2);

@@ -21,7 +21,7 @@ Este repositório é a única fonte das cores, tipografia, espaçamentos, CSS de
 | `css/fontes.css` | IBM Plex Sans servida pelo próprio app, sem Google Fonts. Só para o que é impresso: a interface usa a fonte do sistema. A Mono saiu na v3.33.0 |
 | `fonts/` | Os `.woff2` da IBM Plex Sans, subconjunto latino (400, 500, 600) |
 | `tailwind/preset.js` | Preset do Tailwind 3 que aponta para as mesmas variáveis |
-| `icons/` | `plataforma/`: os ícones do PWA da OneVessel (192, 512, maskable, apple-touch-icon e o SVG de origem); `bordo/`, `paradas/` e `materiais/`: só o `icone.svg` de cada módulo, que não é instalável (v3.14.0) |
+| `icons/` | `plataforma/`: os ícones do PWA da OneVessel (192, 512, maskable, apple-touch-icon e o SVG de origem); `bordo/`, `paradas/`, `materiais/` e, desde a v3.41.0, `estoque/`: só o `icone.svg` de cada módulo, que não é instalável (v3.14.0) |
 | `marca/` | O logo horizontal da BRAM Offshore (`bram-offshore-horizontal.png`, 2425×1073, fundo transparente), para o timbre dos relatórios (v3.10.0) |
 | `manifestos/` | O `plataforma.webmanifest`, modelo do manifesto do PWA da OneVessel, o único instalável (desde a v3.14.0; os dos módulos saíram) |
 | `js/` | O comportamento que os apps repetiam linha a linha (D1): o núcleo da paleta de comandos, o foco preso dos diálogos e, desde a v3.6.0, o núcleo do Toast, o teclado do Painel lateral, a pilha de camadas modais e o registro de alterações, e, desde a v3.8.0, o teclado da linha da tabela; desde a v3.15.0, a lateral recolhida por escolha; desde a v3.20.0, o plural, as datas e os teclados das abas, da lista de cards, do menu e do "+ Filtro"; desde a v3.26.0, o tema, o cookie do navio e a barra inferior; desde a v3.31.0, a medida da ação do Toast; desde a v3.35.0, a conta da paginação; desde a v3.39.0, o painel de filtros. ESM puro, sem dependência (nem de React), com `.d.ts` |
@@ -43,7 +43,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.40.1"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.41.0"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -798,6 +798,19 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
 
+### Ícone do Estoque (v3.41.0)
+
+O Estoque sai do Materiais e vira app próprio na suíte (`implementacao.md`, "[Materiais] Divisão do Estoque em app próprio — levantamento respondido, EA1 a EA15", EA10, 16/12). Este é o P1 da divisão: só o ícone.
+
+- **Arquivo novo:** `icons/estoque/icone.svg`, Estoque, "Recebimento e estoque de materiais". Não instalável, como os outros módulos: só o `icone.svg`, sem manifesto nem PNG. Gerado com `node scripts/gerar-icones.mjs estoque`, sem regerar os outros.
+- **Glifo:** o `shelving-unit` do Lucide (`lucide-react` 1.74.0, a versão dos apps), no mesmo quadrado com a faixa. A outra candidata, a estante com caixas, saiu pela prova de tamanho: a 16 px as caixas ficavam a 0 pixel uma da outra e do poste. Um glifo só para todos os tamanhos. A Operação passa a usar este ícone quando o Estoque tiver a página dele.
+- **O gerador:** exporta o `APPS` e o `svg()`, e só gera quando é executado (importado, não abre o Chromium). O teste da versão confere que o `icone.svg` de **todo** app é o que o gerador produz.
+- **Teste da v3.14.0:** "exatamente os 9 arquivos" de `manifestos/` e `icons/` passa a aceitar os nascidos depois, pelo nome e pela versão (`icons/estoque/icone.svg`, v3.41.0). Os 9 continuam com os bytes da v3.13.0.
+- **Alteradas pelo nome:** nenhuma. Nenhum CSS, token, `js/` ou ícone existente muda; nenhum `exports` muda.
+- **Por que a v3.41.0 é minor:** arquivo novo.
+- **No exemplo:** o ícone do Estoque na seção "Ícones de PWA", ao lado dos outros módulos.
+- **O que muda na tela dos apps:** nada, até a adoção. O ícone vai para a plataforma (escolha do módulo) e para a página `/estoque/` nos PRs da divisão (C2 e M2 em diante), cada um no seu repositório.
+
 ### O cartão e o indicador que são link não sublinham, e o menu fica acima do Toast (v3.40.1)
 
 São duas correções na mesma versão. As adoções levam as duas.
@@ -1537,7 +1550,17 @@ public/icones/              ← icons/plataforma/*
 public/manifest.webmanifest ← manifestos/plataforma.webmanifest
 ```
 
-Os módulos (Bordo, Paradas, Materiais) não têm manifesto nem PNG: copiam só o `icons/<app>/icone.svg`, como favicon, e apontam para o manifesto da OneVessel. A plataforma também copia o `icone.svg` de cada módulo para a escolha do módulo. Toda cópia tem teste de sha256 contra o pacote, como o logo dos relatórios.
+Os módulos (Bordo, Paradas, Materiais, Estoque) não têm manifesto nem PNG: copiam só o `icons/<app>/icone.svg`, como favicon, e apontam para o manifesto da OneVessel. A plataforma também copia o `icone.svg` de cada módulo para a escolha do módulo. Toda cópia tem teste de sha256 contra o pacote, como o logo dos relatórios.
+
+Os ícones de app, todos gerados pelo `scripts/gerar-icones.mjs` (quadrado `ov-marca-azul`, glifo branco, faixa `ov-marca-laranja`):
+
+| Pasta | App | Glifo |
+| --- | --- | --- |
+| `plataforma/` | OneVessel | âncora |
+| `materiais/` | Materiais | caixa (`box`) |
+| `paradas/` | Paradas | semáforo próprio |
+| `bordo/` | Bordo | navio (`ship`) |
+| `estoque/` | Estoque — Recebimento e estoque de materiais | estante (`shelving-unit`), desde a v3.41.0 |
 
 **Por que a v3.14.0 é minor:** saíram os manifestos dos três módulos e os PNGs deles (192, 512, maskable, apple-touch-icon), que nenhum app usa desde que os módulos deixaram de ser instaláveis. Os 9 arquivos que ficam têm os mesmos bytes da v3.13.0, e nenhum CSS mudou: nenhum app perde arquivo que usa.
 

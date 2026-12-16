@@ -57,10 +57,16 @@ const FICAM = {
 
 const MODULOS = ['bordo', 'materiais', 'paradas'];
 
+// Nascidos depois da v3.14.0, pelo nome e pela versão; cada um é cobrado no
+// teste da versão dele. Os 9 da v3.14.0 continuam exatamente os mesmos.
+const NASCIDOS_DEPOIS = {
+  'icons/estoque/icone.svg': 'v3.41.0',
+};
+
 // ---------- Arquivos ----------
 
-test('manifestos/ e icons/: exatamente os 9 que ficam', () => {
-  assert.deepEqual([...arquivosDe('manifestos'), ...arquivosDe('icons')].sort(), Object.keys(FICAM).sort());
+test('manifestos/ e icons/: exatamente os 9 que ficam, mais os nascidos depois pelo nome', () => {
+  assert.deepEqual([...arquivosDe('manifestos'), ...arquivosDe('icons')].sort(), [...Object.keys(FICAM), ...Object.keys(NASCIDOS_DEPOIS)].sort());
 });
 
 test('os 9 que ficam: os bytes da v3.13.0 (sha256)', () => {
@@ -91,9 +97,10 @@ test('exemplo: PWA da OneVessel com o PNG; módulos com o icone.svg, não instal
   const i = exemplo.indexOf('<h2 class="ov-titulo-1">Ícones de PWA</h2>');
   assert.ok(i > 0);
   const secao = exemplo.slice(i, exemplo.indexOf('</section>', i));
-  const imagens = [...secao.matchAll(/<img src="\.\.\/([^"]+)"/g)].map((m) => m[1]);
+  const todas = [...secao.matchAll(/<img src="\.\.\/([^"]+)"/g)].map((m) => m[1]);
+  const imagens = todas.filter((img) => !(img in NASCIDOS_DEPOIS));
   assert.deepEqual(imagens, ['icons/plataforma/icone-192.png', 'icons/materiais/icone.svg', 'icons/paradas/icone.svg', 'icons/bordo/icone.svg']);
-  for (const img of imagens) assert.ok(existsSync(url(img)), img);
+  for (const img of todas) assert.ok(existsSync(url(img)), img);
   assert.match(secao, /PWA da OneVessel/);
   assert.match(secao, /Ícones dos módulos \(não instaláveis\)/);
 });

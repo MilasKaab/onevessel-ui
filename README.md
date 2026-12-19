@@ -33,7 +33,7 @@ Este repositório é a única fonte das cores, tipografia, espaçamentos, CSS de
 
 Duas identidades, e nunca se misturam:
 
-- **Interface dos apps** — paleta petrol/ciano da Bram Power sobre o navy `#040a12`: `--ov-acao` é o petrol `#0e7490`, igual nos dois temas; `--ov-acao-hover` e `--ov-foco` são o ciano `#22d3ee` no escuro e o petrol escurecido `#0a5f77` no claro. Tipografia é a **fonte do sistema** (`--font-sans`): a bordo a conexão cai e o app tem que abrir sem esperar download nenhum.
+- **Interface dos apps** — paleta petrol/ciano sobre o navy `#040a12`: `--ov-acao` é o petrol `#0e7490`, igual nos dois temas; `--ov-acao-hover` e `--ov-foco` são o ciano `#22d3ee` no escuro e o petrol escurecido `#0a5f77` no claro. Tipografia é a **fonte do sistema** (`--font-sans`): a bordo a conexão cai e o app tem que abrir sem esperar download nenhum.
 - **Tudo que é impresso** — timbre da BRAM: `--rel-*` (marinho `#0d4b88` e laranja `#ec6a3b`) e **IBM Plex Sans** (`--font-rel-sans`), servida em woff2 pelo próprio app. É o que as classes `.rel-*` usam.
 
 **Nenhuma monoespaçada**, nem na tela nem no papel (livro da marca, 07/12): código e identificador vão em `--font-sans` com `font-variant-numeric: tabular-nums` (`.ov-tnum`), e todo tamanho de fonte sai da escala do livro (12, 13, 14, 16, 20, 24 e 32px, pelos `--ov-fonte-*`).
@@ -43,7 +43,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.41.0"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.41.1"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -797,6 +797,19 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **Por que a v3.27.0 é minor:** classes, regras, keyframe e token novos; nenhum valor de antes muda, nenhum JS nem `exports` muda.
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
+
+### Textos sem o nome do navio (v3.41.1)
+
+Decisão do Salim de 19/12 (`implementacao.md`, "[Suíte] A 'Sem conexão' como peça do pacote: levantamento respondido, SC1 a SC11", SC10, opção b, e SC11). O pacote é público: a origem da paleta e do timbre deixa de ser dita pelo nome de uma embarcação. Só texto; nenhum valor muda.
+
+- **`tokens/tokens.json`, `usage` do `ov-acao`:** termina em "O petrol da interface, o mesmo nos dois temas.".
+- **`tokens/tokens.json`, `meta.source`:** a frase dos relatórios passa a "Relatórios internos e marca seguem o timbre da BRAM Offshore: rel-* e IBM Plex."; o resto do texto fica.
+- **Este README, "Cor e tipografia, em uma linha":** "paleta petrol/ciano sobre o navy `#040a12`".
+- **Fica:** a embarcação de exemplo do seletor, no README e no `exemplo/`, e os testes que a contam.
+- **Fixture:** `test/fixtures/tokens-v3.41.0.json`, com os bytes da tag. O teste da v3.40.1 passa a ler o `tokens.json` por ela, e a versão e a tag passam do teste da v3.41.0 para o desta versão.
+- **Alteradas pelo nome:** o `usage` do `ov-acao` e o `meta.source` do `tokens.json`. O `css/tokens.css` gerado é o da v3.41.0 byte a byte; nenhum `exports` muda.
+- **Por que a v3.41.1 é patch:** só texto, sem seletor, classe, token ou valor novo.
+- **O que muda na tela dos apps:** nada. O `usage` e o `meta.source` não vão para o CSS, e os apps que leem o `tokens.json` usam só `name` e `value`.
 
 ### Ícone do Estoque (v3.41.0)
 

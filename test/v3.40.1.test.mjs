@@ -23,7 +23,12 @@ import { extname, join, normalize } from 'node:path';
 
 import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mjs';
 
-const url = (p) => new URL(`../${p}`, import.meta.url);
+// Desde a v3.41.1, o tokens/tokens.json é lido pela fixture da v3.41.0 (os
+// bytes da tag, fixos): o usage do ov-acao e o meta.source mudam de texto.
+const FIXTURAS_V3410 = {
+  'tokens/tokens.json': 'test/fixtures/tokens-v3.41.0.json',
+};
+const url = (p) => new URL(`../${FIXTURAS_V3410[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));

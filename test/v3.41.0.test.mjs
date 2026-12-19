@@ -97,11 +97,10 @@ test('exemplo: o ícone do Estoque entre os módulos, depois do Bordo', () => {
 
 // ---------- package.json e README ----------
 
-test('package.json 3.41.0 com os mesmos exports; README com a tag, a pasta, a tabela dos ícones e a seção', () => {
-  assert.equal(pacote.version, '3.41.0');
+// Desde a v3.41.1, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com os mesmos exports; README com a pasta, a tabela dos ícones e a seção', () => {
   assert.equal(Object.keys(pacote.exports).length, 35, 'nenhum export muda');
   assert.equal(pacote.exports['./icons/*'], './icons/*');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.41\.0"/);
   assert.match(leiame, /`materiais\/` e, desde a v3\.41\.0, `estoque\/`: só o `icone\.svg`/);
   assert.match(leiame, /Os módulos \(Bordo, Paradas, Materiais, Estoque\) não têm manifesto nem PNG/);
   assert.match(leiame, /\| `estoque\/` \| Estoque — Recebimento e estoque de materiais \| estante \(`shelving-unit`\), desde a v3\.41\.0 \|/);

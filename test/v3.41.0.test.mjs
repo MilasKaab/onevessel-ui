@@ -18,6 +18,9 @@ const url = (p) => new URL(`../${p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
+// Desde a v3.42.0, o export "./paginas/*" (nascido depois desta versão) fica
+// fora da conta, pelo nome.
+delete pacote.exports['./paginas/*'];
 const leiame = ler('README.md');
 
 // Os paths do lucide-react 1.74.0 (dist/esm/icons/shelving-unit.mjs), literais.

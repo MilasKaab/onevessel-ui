@@ -1,6 +1,6 @@
 {
   "name": "onevessel-ui",
-  "version": "3.41.1",
+  "version": "3.42.0",
   "description": "Identidade compartilhada dos apps OneVessel: tokens, CSS de componentes, fontes, ícones de PWA e o logo dos relatórios.",
   "license": "UNLICENSED",
   "sideEffects": [
@@ -101,7 +101,8 @@
     "./tailwind/preset.js": "./tailwind/preset.js",
     "./icons/*": "./icons/*",
     "./fonts/*": "./fonts/*",
-    "./marca/*": "./marca/*"
+    "./marca/*": "./marca/*",
+    "./paginas/*": "./paginas/*"
   },
   "files": [
     "css",
@@ -110,11 +111,12 @@
     "js",
     "manifestos",
     "marca",
+    "paginas",
     "tokens",
     "tailwind"
   ],
   "scripts": {
-    "build": "node scripts/gerar-tokens.mjs",
+    "build": "node scripts/gerar-tokens.mjs && node scripts/gerar-sem-conexao.mjs",
     "icones": "node scripts/gerar-icones.mjs",
     "conferir": "node scripts/conferir.mjs",
     "testar": "node --test \"test/*.test.mjs\""

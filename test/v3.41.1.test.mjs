@@ -15,6 +15,9 @@ const url = (p) => new URL(`../${p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
+// Desde a v3.42.0, o export "./paginas/*" (nascido depois desta versão) fica
+// fora da conta, pelo nome.
+delete pacote.exports['./paginas/*'];
 const leiame = ler('README.md');
 
 const FIXTURA = 'test/fixtures/tokens-v3.41.0.json';
@@ -60,10 +63,9 @@ test('css/tokens.css: o gerado é o da v3.41.0 byte a byte (nenhum valor mudou)'
 
 // ---------- package.json e README ----------
 
-test('package.json 3.41.1 com os mesmos exports; README com a tag, a linha da paleta e a seção', () => {
-  assert.equal(pacote.version, '3.41.1');
+// Desde a v3.42.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json com os mesmos exports; README com a linha da paleta e a seção', () => {
   assert.equal(Object.keys(pacote.exports).length, 35, 'nenhum export muda');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.41\.1"/);
   assert.match(leiame, /- \*\*Interface dos apps\*\* — paleta petrol\/ciano sobre o navy `#040a12`:/);
   assert.doesNotMatch(leiame, /da Bram Power/i, 'a paleta não é "da" embarcação');
   const titulo = '### Textos sem o nome do navio (v3.41.1)';

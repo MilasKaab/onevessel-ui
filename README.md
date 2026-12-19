@@ -24,6 +24,7 @@ Este repositório é a única fonte das cores, tipografia, espaçamentos, CSS de
 | `icons/` | `plataforma/`: os ícones do PWA da OneVessel (192, 512, maskable, apple-touch-icon e o SVG de origem); `bordo/`, `paradas/`, `materiais/` e, desde a v3.41.0, `estoque/`: só o `icone.svg` de cada módulo, que não é instalável (v3.14.0) |
 | `marca/` | O logo horizontal da BRAM Offshore (`bram-offshore-horizontal.png`, 2425×1073, fundo transparente), para o timbre dos relatórios (v3.10.0) |
 | `manifestos/` | O `plataforma.webmanifest`, modelo do manifesto do PWA da OneVessel, o único instalável (desde a v3.14.0; os dos módulos saíram) |
+| `paginas/` | `sem-conexao/<app>.html` (v3.42.0): a página "Sem conexão" pronta de cada módulo (`bordo`, `materiais`, `estoque`), autossuficiente, gerada no `npm run build` por `scripts/gerar-sem-conexao.mjs`. Cada app copia a sua para o `public/` dele |
 | `js/` | O comportamento que os apps repetiam linha a linha (D1): o núcleo da paleta de comandos, o foco preso dos diálogos e, desde a v3.6.0, o núcleo do Toast, o teclado do Painel lateral, a pilha de camadas modais e o registro de alterações, e, desde a v3.8.0, o teclado da linha da tabela; desde a v3.15.0, a lateral recolhida por escolha; desde a v3.20.0, o plural, as datas e os teclados das abas, da lista de cards, do menu e do "+ Filtro"; desde a v3.26.0, o tema, o cookie do navio e a barra inferior; desde a v3.31.0, a medida da ação do Toast; desde a v3.35.0, a conta da paginação; desde a v3.39.0, o painel de filtros. ESM puro, sem dependência (nem de React), com `.d.ts` |
 | `exemplo/` | Página de conferência com tudo aplicado nos dois temas, inclusive a casca |
 | `scripts/conferir.mjs` | `npm run conferir`: confere a divisão entre `casca.css`, `janelas.css`, `telas.css`, `controles.css`, `relatorio.css`, `previa.css`, `onevessel.css` e `impressao.css` (o `relatorio.css` só com `.rel-*`, sem base e importando o `previa.css`; o `previa.css` só com a barra e a área, sem `@page` e, no papel, só escondendo; o `impressao.css` só com `.rel-*` e `@page` com nome, sem `visibility` nem `position: absolute`; e que todo CSS está em `exports`), que nenhum CSS tem `outline: none` (sem exceção desde a v3.12.0), que nenhum nome antigo de app sobrou e que `js/` só importa caminho relativo, tem um `.d.ts` por `.js` e está todo em `exports` |
@@ -43,7 +44,7 @@ Fora disso ficam os **formulários oficiais** (NORMAM-08/DPC, ANVISA): reproduze
 ## Instalar num app
 
 ```bash
-npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.41.1"
+npm i "onevessel-ui@github:MilasKaab/onevessel-ui#v3.42.0"
 ```
 
 Use sempre uma **tag de versão**. Quando a design system mudar, sai uma tag nova e cada app atualiza quando quiser — nunca no meio de outra entrega.
@@ -797,6 +798,32 @@ A Gaveta do pacote (ML7) e o RP3, decididos em 23/11 (`implementacao.md`, "RP4 e
 - **Por que a v3.27.0 é minor:** classes, regras, keyframe e token novos; nenhum valor de antes muda, nenhum JS nem `exports` muda.
 - **O que muda na tela dos apps ao adotar:** a Gaveta só aparece onde o app a puser. O ícone de todo `.ov-btn` com texto deixa de encolher: onde a fileira é estreita (no Paradas, os três botões do card da atividade em `grid-cols-3`), o ícone volta, e abaixo de ~450px de fileira o rótulo mais longo passa a vazar da borda do botão em vez de o ícone sumir.
 - **Adoção:** o **Materiais** usa a Gaveta na F4, que decide quais das janelas dele viram Gaveta e quais viram Diálogo. O **Paradas** mede os cards reais (painel aberto a 1024, tablet) no PR de adoção e decide a fileira de três botões (GV12). A **Bordo** e a **plataforma** só sobem a tag.
+
+### Sem conexão dos módulos (v3.42.0)
+
+Decisão do Salim de 19/12 (`implementacao.md`, "[Suíte] A 'Sem conexão' como peça do pacote: levantamento respondido, SC1 a SC11"; `plataforma-e-pwa.md`, "Conexão ruim a bordo"). Até aqui, cada módulo tinha a sua página "Sem conexão" escrita à mão, com texto, botões, tema e cores diferentes. Agora o pacote gera uma por módulo, de um molde só, e o app copia a dele.
+
+- **O que é:** a página que o service worker do módulo responde, do cache, quando uma navegação não chega à rede. Por isso ela é **autossuficiente**: CSS, script e o ícone do app (o `icons/<app>/icone.svg`, embutido, com `aria-hidden`) vão dentro do HTML. Nenhum `src=`, nenhum `url(`; o único `href` é o `/` do "Abrir OneVessel".
+- **As três páginas:** `paginas/sem-conexao/bordo.html`, `materiais.html` e `estoque.html`, commitadas como o `css/tokens.css`. Exportadas por `"./paginas/*"`.
+- **O que mostram, igual em todas:**
+  - `<title>Sem conexão · <Nome></title>`, `lang="pt-BR"`, `robots` `noindex`, `viewport-fit=cover`, `theme-color` `#040a12`;
+  - o ícone do app (48 px), o `h1` **"Sem conexão"** (sem ponto) e a frase **"<A/O> <Nome> precisa de internet para abrir e salvar."** ("A Bordo", "O Materiais", "O Estoque");
+  - **"Tentar novamente"** (botão primário, `location.reload()`, foco inicial) e **"Abrir OneVessel"** (link para `/` com o visual do secundário);
+  - centrada, até 380 px, com a área segura nos quatro lados e `100dvh`.
+- **Cores:** as `--ov-*` que a página usa, com os valores do `tokens.json` nos dois temas, escritas pelo gerador. Nunca copiadas à mão.
+- **Tema:** sem script, a página segue o sistema (`@media (prefers-color-scheme: light)` com `:root:not([data-theme="escuro"])`, e `[data-theme="claro"]` explícito). O script só lê `ov-tema` (a chave antiga `bp-tema` não), grava o `data-theme` só quando há escolha e põe no `theme-color` o `#040a12` ou o `#eef2f6` do tema que vale, com a regra do `js/tema-nucleo.js`: a escolha; senão, o sistema; sem preferência nenhuma, o escuro.
+- **Botões:** o visual do `.ov-btn` (peso 500, borda de 1 px, primário em `ov-acao` com o hover do primário, secundário em `ov-superficie-elevada` com a borda `ov-borda-controle` e hover `ov-linha-hover`, foco de 2 px `ov-foco` em `:focus-visible`), com **48 px sempre**. Fonte: a `--font-sans`.
+- **O gerador:** `scripts/gerar-sem-conexao.mjs`, chamado pelo `npm run build` depois do `gerar-tokens`. A tabela dos módulos (pasta, artigo, nome) mora nele; tudo o que vem dela passa por escape de HTML. Módulo novo ou frase nova é versão nova do pacote.
+- **Como cada app adota** (um PR por app, depois do merge e da tag; nada muda no build nem no service worker):
+  - copiar `node_modules/onevessel-ui/paginas/sem-conexao/<app>.html` para o caminho que o worker já guarda, **sem editar**, e trocar o teste da página por um teste de bytes contra o arquivo do pacote instalado;
+  - **Bordo:** `public/sem-conexao.html` ← `bordo.html`;
+  - **Materiais:** `public/sem-conexao.html` ← `materiais.html` e `public/estoque/sem-conexao.html` ← `estoque.html`;
+  - **Plataforma:** **não adota** (SC1). A dela lista os módulos que abrem sem internet;
+  - **Paradas** e **Certificados:** não têm página. O Paradas abre do shell guardado (SC8); o Certificados não tem service worker até o C17.
+- **Alteradas pelo nome:** nenhuma. Nenhum CSS, token, `js/` ou ícone muda; o `css/tokens.css` é o da v3.41.1 byte a byte. Os `exports` de antes continuam, e entra o `"./paginas/*"`.
+- **Por que a v3.42.0 é minor:** pasta e arquivos novos.
+- **No exemplo:** a seção "Sem conexão (v3.42.0)", com as três páginas em `iframe` nos dois temas.
+- **O que muda na tela dos apps:** nada, até a adoção. Depois dela, a página de cada módulo muda de texto, de botões e de visual como está acima.
 
 ### Textos sem o nome do navio (v3.41.1)
 

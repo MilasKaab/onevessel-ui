@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Sem conexão · Materiais. Gerada por scripts/gerar-sem-conexao.mjs do onevessel-ui,
+  a partir do tokens.json e do icons/ do pacote: não edite à mão. O service
+  worker do app a responde quando uma navegação não chega à rede. Tudo o que
+  ela usa está aqui dentro.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040a12">
+<title>Sem conexão · Materiais</title>
+<script>
+(function () {
+  var fundo = { escuro: "#040a12", claro: "#eef2f6" };
+  var tema = null;
+  try { tema = localStorage.getItem("ov-tema"); } catch (e) {}
+  if (tema === "claro" || tema === "escuro") {
+    document.documentElement.setAttribute("data-theme", tema);
+  } else {
+    tema = "escuro";
+    try {
+      if (window.matchMedia && !window.matchMedia("(prefers-color-scheme: dark)").matches && window.matchMedia("(prefers-color-scheme: light)").matches) tema = "claro";
+    } catch (e) {}
+  }
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", fundo[tema]);
+})();
+</script>
+<style>
+:root{color-scheme:dark;--ov-fundo:#040a12;--ov-superficie-elevada:#0f2438;--ov-borda-controle:#4a7196;--ov-linha-hover:rgba(14,116,144,.13);--ov-texto:#e3edf7;--ov-texto-secundario:#93aac0;--ov-acao:#0e7490;--ov-acao-hover:#22d3ee;--ov-sobre-acao:#e6feff;--ov-foco:#22d3ee}
+@media (prefers-color-scheme: light){:root:not([data-theme="escuro"]){color-scheme:light;--ov-fundo:#eef2f6;--ov-superficie-elevada:#ffffff;--ov-borda-controle:#687f96;--ov-linha-hover:rgba(14,116,144,.08);--ov-texto:#0f1f2d;--ov-texto-secundario:#41596f;--ov-acao:#0e7490;--ov-acao-hover:#0a5f77;--ov-sobre-acao:#ffffff;--ov-foco:#0a5f77}}
+:root[data-theme="claro"]{color-scheme:light;--ov-fundo:#eef2f6;--ov-superficie-elevada:#ffffff;--ov-borda-controle:#687f96;--ov-linha-hover:rgba(14,116,144,.08);--ov-texto:#0f1f2d;--ov-texto-secundario:#41596f;--ov-acao:#0e7490;--ov-acao-hover:#0a5f77;--ov-sobre-acao:#ffffff;--ov-foco:#0a5f77}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));background:var(--ov-fundo);color:var(--ov-texto);font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:380px;text-align:center}
+.icone{display:block;width:48px;height:48px;margin:0 auto 16px}
+h1{margin:0 0 8px;font-size:20px;line-height:28px;font-weight:600}
+p{margin:0 0 24px;font-size:14px;line-height:20px;color:var(--ov-texto-secundario)}
+.botoes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.botao{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 14px;border:1px solid transparent;border-radius:8px;font-family:inherit;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color .12s,color .12s,border-color .12s}
+.primario{background:var(--ov-acao);color:var(--ov-sobre-acao)}
+.primario:hover{background:var(--ov-acao-hover);color:var(--ov-fundo)}
+.secundario{background:var(--ov-superficie-elevada);border-color:var(--ov-borda-controle);color:var(--ov-texto)}
+.secundario:hover{background:var(--ov-linha-hover)}
+.botao:focus-visible{outline:2px solid var(--ov-foco);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.botao{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<svg class="icone" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0d4b88"/>
+  <rect x="0" y="480" width="512" height="32" fill="#ec6a3b"/>
+  <g transform="translate(148.48000000000002 132.48000000000002) scale(8.959999999999999)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></g>
+</svg>
+<h1>Sem conexão</h1>
+<p>O Materiais precisa de internet para abrir e salvar.</p>
+<div class="botoes">
+<button type="button" class="botao primario" id="tentar" autofocus>Tentar novamente</button>
+<a class="botao secundario" href="/">Abrir OneVessel</a>
+</div>
+</main>
+<script>
+// O service worker responde esta página no endereço que foi pedido:
+// recarregar é tentar aquele endereço de novo.
+var tentar = document.getElementById("tentar");
+tentar.addEventListener("click", function () { location.reload(); });
+tentar.focus();
+</script>
+</body>
+</html>

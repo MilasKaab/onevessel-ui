@@ -32,6 +32,9 @@ const url = (p) => new URL(`../${FIXTURAS_V3410[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
 const sha256 = (p) => createHash('sha256').update(readFileSync(url(p))).digest('hex');
 const pacote = JSON.parse(ler('package.json'));
+// Desde a v3.42.0, o export "./paginas/*" (nascido depois desta versão) fica
+// fora da conta, pelo nome.
+delete pacote.exports['./paginas/*'];
 const leiame = ler('README.md');
 
 const declaracoes = (corpo) => corpo.split(';').map((d) => d.replace(/\s+/g, ' ').trim()).filter(Boolean);

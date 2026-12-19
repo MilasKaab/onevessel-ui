@@ -125,6 +125,11 @@
   @media (max-width: 767px) { .gaveta-ex .moldura { height: 100vh; } }
   /* Título de seção (v3.30.0): as molduras da Gaveta, sem a fileira de botões. */
   .titulo-secao-ex .moldura { height: 420px; }
+  /* Sem conexão (v3.42.0): as três páginas em iframe, uma por coluna no computador. */
+  .sem-conexao-ex .grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ov-esp-4); }
+  .sem-conexao-ex .grade + .moldura-rotulo { margin-top: var(--ov-esp-6); }
+  .sem-conexao-ex iframe { display: block; width: 100%; height: 420px; border: 1px solid var(--ov-borda-forte); border-radius: var(--ov-raio-lg); }
+  @media (max-width: 1023px) { .sem-conexao-ex .grade { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 767px) { .titulo-secao-ex .moldura { height: 100vh; } }
   .fileira-btn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 100%; }
   .fileira-btn > .ov-btn { width: 100%; }
@@ -1100,6 +1105,23 @@
       <figure style="margin:0; text-align:center"><img src="../icons/paradas/icone.svg" width="64" height="64" alt="Ícone do Paradas" style="border-radius:14px"><figcaption class="ov-rotulo">Paradas</figcaption></figure>
       <figure style="margin:0; text-align:center"><img src="../icons/bordo/icone.svg" width="64" height="64" alt="Ícone do Bordo" style="border-radius:14px"><figcaption class="ov-rotulo">Bordo</figcaption></figure>
       <figure style="margin:0; text-align:center"><img src="../icons/estoque/icone.svg" width="64" height="64" alt="Ícone do Estoque" style="border-radius:14px"><figcaption class="ov-rotulo">Estoque</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="secao sem-conexao-ex">
+    <h2 class="ov-titulo-1">Sem conexão (v3.42.0)</h2>
+    <p class="ov-legenda">A página que o service worker de cada módulo responde quando a navegação não chega à rede. Gerada por <code>scripts/gerar-sem-conexao.mjs</code>, autossuficiente, copiada por cada app para o <code>public/</code> dele. Sem script, segue o tema do sistema; aqui o tema de cada linha é aplicado pelo <code>data-theme</code> da página, o que só funciona com o exemplo servido por HTTP (aberto como arquivo, as duas linhas seguem o sistema). Os quadros são só vitrine, sem script (<code>sandbox</code>: a página põe o foco no "Tentar novamente" e o tiraria do exemplo); o link abaixo de cada um abre a página com o script.
+    <p class="ov-rotulo moldura-rotulo">Tema escuro</p>
+    <div class="grade">
+      <figure style="margin:0"><iframe src="../paginas/sem-conexao/bordo.html" data-tema-da-pagina="escuro" title="Sem conexão · Bordo, tema escuro" loading="lazy" sandbox="allow-same-origin"></iframe><figcaption class="ov-rotulo"><a href="../paginas/sem-conexao/bordo.html">paginas/sem-conexao/bordo.html</a></figcaption></figure>
+      <figure style="margin:0"><iframe src="../paginas/sem-conexao/materiais.html" data-tema-da-pagina="escuro" title="Sem conexão · Materiais, tema escuro" loading="lazy" sandbox="allow-same-origin"></iframe><figcaption class="ov-rotulo"><a href="../paginas/sem-conexao/materiais.html">paginas/sem-conexao/materiais.html</a></figcaption></figure>
+      <figure style="margin:0"><iframe src="../paginas/sem-conexao/estoque.html" data-tema-da-pagina="escuro" title="Sem conexão · Estoque, tema escuro" loading="lazy" sandbox="allow-same-origin"></iframe><figcaption class="ov-rotulo"><a href="../paginas/sem-conexao/estoque.html">paginas/sem-conexao/estoque.html</a></figcaption></figure>
+    </div>
+    <p class="ov-rotulo moldura-rotulo">Tema claro</p>
+    <div class="grade">
+      <figure style="margin:0"><iframe src="../paginas/sem-conexao/bordo.html" data-tema-da-pagina="claro" title="Sem conexão · Bordo, tema claro" loading="lazy" sandbox="allow-same-origin"></iframe><figcaption class="ov-rotulo"><a href="../paginas/sem-conexao/bordo.html">paginas/sem-conexao/bordo.html</a></figcaption></figure>
+      <figure style="margin:0"><iframe src="../paginas/sem-conexao/materiais.html" data-tema-da-pagina="claro" title="Sem conexão · Materiais, tema claro" loading="lazy" sandbox="allow-same-origin"></iframe><figcaption class="ov-rotulo"><a href="../paginas/sem-conexao/materiais.html">paginas/sem-conexao/materiais.html</a></figcaption></figure>
+      <figure style="margin:0"><iframe src="../paginas/sem-conexao/estoque.html" data-tema-da-pagina="claro" title="Sem conexão · Estoque, tema claro" loading="lazy" sandbox="allow-same-origin"></iframe><figcaption class="ov-rotulo"><a href="../paginas/sem-conexao/estoque.html">paginas/sem-conexao/estoque.html</a></figcaption></figure>
     </div>
   </section>
 
@@ -3032,6 +3054,18 @@
     })
     celular.addEventListener('change', () => desenhar())
     desenhar(null)
+  }
+</script>
+<script>
+  // Sem conexão (v3.42.0): cada iframe recebe o tema da sua linha. A página
+  // é do mesmo endereço do exemplo; aberta como arquivo, o navegador bloqueia
+  // o acesso e ela fica no tema do sistema.
+  for (const quadro of document.querySelectorAll('iframe[data-tema-da-pagina]')) {
+    const aplicar = () => {
+      try { quadro.contentDocument.documentElement.setAttribute('data-theme', quadro.dataset.temaDaPagina) } catch { /* file:// */ }
+    }
+    quadro.addEventListener('load', aplicar)
+    aplicar()
   }
 </script>
 </body>

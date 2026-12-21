@@ -18,6 +18,10 @@ const pacote = JSON.parse(ler('package.json'));
 // Desde a v3.42.0, o export "./paginas/*" (nascido depois desta versão) fica
 // fora da conta, pelo nome.
 delete pacote.exports['./paginas/*'];
+// Desde a v3.43.0, os exports dos dois js das larguras móveis (nascidos
+// depois desta versão) também.
+delete pacote.exports['./js/larguras-nucleo.js'];
+delete pacote.exports['./js/larguras-divisa.js'];
 const leiame = ler('README.md');
 
 const FIXTURA = 'test/fixtures/tokens-v3.41.0.json';

@@ -154,6 +154,11 @@
   /* O nome fica com o resto da coluna e corta em reticências. O td vence a
      tela larga do telas.css (v3.16.0), que vem depois e teria a mesma força. */
   [data-painel="foco"]:has(> .ov-painel) .ov-tabela td.nome { width: 100%; max-width: 0; }
+  /* As larguras móveis não valem no modo foco (LM5, v3.43.0): sem fixed, sem
+     a largura do usuário e sem divisas. Voltam ao fechar o painel. */
+  [data-painel="foco"]:has(> .ov-painel) .ov-tabela[data-larguras] { table-layout: auto; }
+  [data-painel="foco"]:has(> .ov-painel) .ov-tabela[data-larguras] th { width: auto; }
+  [data-painel="foco"]:has(> .ov-painel) .ov-tabela[data-larguras] .ov-divisa { display: none; }
   /* Segundo plano por cor e peso, nunca por opacity: ov-texto-terciario e
      400, também no .nome, que tem 500 (v3.18.1; o secundário quase não se via
      no tema claro). A linha aberta mantém o destaque de seleção, e o :hover

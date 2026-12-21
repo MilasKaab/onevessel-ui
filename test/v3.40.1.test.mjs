@@ -27,6 +27,10 @@ import { problemasDeBase, regras, semComentario } from '../scripts/css-regras.mj
 // bytes da tag, fixos): o usage do ov-acao e o meta.source mudam de texto.
 const FIXTURAS_V3410 = {
   'tokens/tokens.json': 'test/fixtures/tokens-v3.41.0.json',
+  // Desde a v3.43.0 (larguras móveis), o telas.css e o janelas.css são
+  // lidos pelas fixtures da v3.42.0 (os bytes da tag, fixos).
+  'css/telas.css': 'test/fixtures/telas-v3.42.0.css',
+  'css/janelas.css': 'test/fixtures/janelas-v3.42.0.css',
 };
 const url = (p) => new URL(`../${FIXTURAS_V3410[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
@@ -35,6 +39,10 @@ const pacote = JSON.parse(ler('package.json'));
 // Desde a v3.42.0, o export "./paginas/*" (nascido depois desta versão) fica
 // fora da conta, pelo nome.
 delete pacote.exports['./paginas/*'];
+// Desde a v3.43.0, os exports dos dois js das larguras móveis (nascidos
+// depois desta versão) também.
+delete pacote.exports['./js/larguras-nucleo.js'];
+delete pacote.exports['./js/larguras-divisa.js'];
 const leiame = ler('README.md');
 
 const declaracoes = (corpo) => corpo.split(';').map((d) => d.replace(/\s+/g, ' ').trim()).filter(Boolean);
@@ -172,7 +180,8 @@ test('os outros CSS, o preset e todo js/ com os bytes da v3.40.0; nenhum arquivo
   for (const [arquivo, sha] of Object.entries(DA_V3400)) assert.equal(sha256(arquivo), sha, arquivo);
   const css = readdirSync(url('css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`).sort();
   assert.deepEqual(css, [...Object.keys(DA_V3400).filter((a) => a.startsWith('css/')), 'css/telas.css', 'css/tokens.css'].sort(), 'nenhum CSS nasce nem some');
-  const js = readdirSync(url('js')).map((n) => `js/${n}`).sort();
+  // Desde a v3.43.0, os larguras-*.js ficam fora da conta: nascem na v3.43.0.
+  const js = readdirSync(url('js')).filter((n) => !n.startsWith('larguras-')).map((n) => `js/${n}`).sort();
   assert.deepEqual(js, Object.keys(DA_V3400).filter((a) => a.startsWith('js/')).sort(), 'nenhum js nasce nem some');
   assert.ok(existsSync(url(FIXTURA)));
   assert.equal(sha256(FIXTURA), '06dfec05510ff19a0e141959733e378af3f9d81887e15481fc296fe573b0f918', 'os bytes da tag v3.40.0');

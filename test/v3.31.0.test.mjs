@@ -177,7 +177,7 @@ test('medirAcaoDoToast sem linha, ou sem ação, ou sem texto: não faz nada e d
 test('package.json com o export novo depois do barra-nucleo; README com a seção, a marcação, a função e o React', () => {
   // Desde a v3.35.0, o paginacao-nucleo.js fica fora da conta: nasce na v3.35.0;
   // desde a v3.39.0, o painel-filtros-nucleo.js também: nasce na v3.39.0.
-  const lista = Object.keys(pacote.exports).filter((k) => !['./js/paginacao-nucleo.js', './js/painel-filtros-nucleo.js'].includes(k));
+  const lista = Object.keys(pacote.exports).filter((k) => !['./js/paginacao-nucleo.js', './js/painel-filtros-nucleo.js', './js/larguras-nucleo.js', './js/larguras-divisa.js'].includes(k));
   assert.equal(lista.length, 33);
   assert.equal(lista[lista.indexOf('./js/toast-acao.js') - 1], './js/barra-nucleo.js');
   assert.match(leiame, /### Toast com a ação embaixo \(v3\.31\.0\)/);

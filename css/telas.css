@@ -358,6 +358,45 @@ a.ov-indicador, a.ov-indicador:hover, a.ov-indicador:focus-visible { text-decora
 .ov-tabela th[aria-sort="descending"] .ov-ordenar svg { transform: scaleY(-1); }
 /* Toque: o botão com 48, e o th cresce junto. */
 @media (pointer: coarse) { .ov-ordenar { min-height: var(--ov-altura-toque); } }
+/* Larguras móveis (v3.43.0; implementacao.md, LM1 a LM15, 21/12): a tabela
+   que liga as larguras leva data-larguras, e cada th com largura própria, a
+   --ov-largura-coluna em px, posta pelo app no style (o núcleo e o ligador
+   são js/larguras-nucleo.js e js/larguras-divisa.js). A coluna elástica (a de
+   texto principal) fica sem a variável e recebe a sobra. Só na tela, de
+   768px para cima: abaixo é a lista do celular, e o papel ignora as larguras
+   do usuário (LM12). O modo foco desliga tudo (LM5, no janelas.css). Sem o
+   atributo, a tabela não muda.
+   A divisa é irmã do button.ov-ordenar (ou sozinha, no th que não ordena),
+   na borda direita do th: 8px de alvo no ponteiro fino, com a linha de 1px
+   em ov-borda-controle só no hover e no foco; 24px no toque, 12 de cada
+   lado da borda (exceção registrada à regra dos 48, LM6), com a linha
+   sempre à vista. No arrasto, 2px em ov-acao. A última coluna não tem divisa.
+     <table class="ov-tabela" data-larguras>
+       <th aria-sort="none" style="--ov-largura-coluna: 160px"><button class="ov-ordenar" type="button"><span>Categoria</span> <svg aria-hidden="true">…</svg></button><span class="ov-divisa"></span></th> */
+.ov-divisa { display: none; }
+.ov-tabela[data-larguras] th { position: relative; }
+@media screen and (min-width: 768px) {
+  .ov-tabela[data-larguras] { table-layout: fixed; }
+  .ov-tabela[data-larguras] th { width: var(--ov-largura-coluna); }
+  /* O que não cabe corta em reticências, como a .ov-celula-sub já corta: a
+     linha continua com no máximo duas linhas de texto. O nome perde o teto
+     de 320px: a largura é a da coluna. */
+  .ov-tabela[data-larguras] td { overflow: hidden; text-overflow: ellipsis; }
+  .ov-tabela[data-larguras] .nome { max-width: none; }
+  /* O rótulo do cabeçalho num span corta em reticências; a seta fica. */
+  .ov-tabela[data-larguras] .ov-ordenar { min-width: 0; overflow: hidden; }
+  .ov-tabela[data-larguras] .ov-ordenar > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .ov-tabela[data-larguras] .ov-divisa { position: absolute; top: 0; bottom: 0; right: -4px; z-index: 1; display: block; width: 8px; cursor: col-resize; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  /* A linha: o último px do th, colado à borda. */
+  .ov-tabela[data-larguras] .ov-divisa::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 1px); width: 1px; background: var(--ov-borda-controle); opacity: 0; }
+  .ov-tabela[data-larguras] .ov-divisa:hover::after, .ov-tabela[data-larguras] .ov-divisa:focus-visible::after { opacity: 1; }
+  .ov-tabela[data-larguras] .ov-divisa[data-arrastando]::after { width: 2px; background: var(--ov-acao); opacity: 1; }
+  .ov-tabela[data-larguras] .ov-divisa:focus-visible { outline: 2px solid var(--ov-foco); outline-offset: -2px; }
+}
+@media screen and (min-width: 768px) and (pointer: coarse) {
+  .ov-tabela[data-larguras] .ov-divisa { right: -12px; width: 24px; }
+  .ov-tabela[data-larguras] .ov-divisa::after { opacity: 1; }
+}
 /* Rolagem de lado (v3.19, C5): o contêiner da tabela que ainda transborda
    no tablet. Sombra na borda do lado que tem conteúdo escondido, só com
    CSS: as duas capas (attachment local) andam com o conteúdo e cobrem as

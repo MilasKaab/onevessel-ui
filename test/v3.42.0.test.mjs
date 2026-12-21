@@ -239,9 +239,12 @@ test('nada do resto muda: o css/tokens.css é o da v3.41.1, os exports de antes 
   assert.equal(sha256(TOKENS_CSS), 'd681b69026efba6094cbffd70ed2489c368b7d869f4c24d2d03cdfebd5b70729');
   const antes = { ...pacote.exports };
   delete antes['./paginas/*'];
+  // Desde a v3.43.0, os exports dos dois js das larguras móveis também saem da conta.
+  delete antes['./js/larguras-nucleo.js'];
+  delete antes['./js/larguras-divisa.js'];
   // sha256 do JSON.stringify dos exports de `git show v3.41.1:package.json` (35).
   assert.equal(sha256(JSON.stringify(antes)), '5d8678b2896fd1a096c8f7029d76da32f5697a8664baa30ffc63252465643342');
-  assert.equal(Object.keys(pacote.exports).length, 36);
+  assert.equal(Object.keys(pacote.exports).filter((k) => !k.startsWith('./js/larguras-')).length, 36);
   assert.equal(Object.keys(pacote.exports).at(-1), './paginas/*');
   assert.equal(pacote.exports['./paginas/*'], './paginas/*');
   assert.deepEqual(pacote.files, ['css', 'fonts', 'icons', 'js', 'manifestos', 'marca', 'paginas', 'tokens', 'tailwind']);
@@ -249,9 +252,8 @@ test('nada do resto muda: o css/tokens.css é o da v3.41.1, os exports de antes 
 
 // ---------- package.json, README e exemplo ----------
 
-test('package.json 3.42.0; README com a tag, a pasta e a seção da versão', () => {
-  assert.equal(pacote.version, '3.42.0');
-  assert.match(leiame, /npm i "onevessel-ui@github:MilasKaab\/onevessel-ui#v3\.42\.0"/);
+// Desde a v3.43.0, a versão e a tag ficam com o teste da versão mais nova.
+test('package.json; README com a pasta e a seção da versão', () => {
   assert.match(leiame, /\| `paginas\/` \| `sem-conexao\/<app>\.html` \(v3\.42\.0\)/);
   const titulo = '### Sem conexão dos módulos (v3.42.0)';
   const anterior = '### Textos sem o nome do navio (v3.41.1)';

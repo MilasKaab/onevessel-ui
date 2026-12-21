@@ -29,6 +29,9 @@ const FIXTURAS_V3360 = {
   'css/casca.css': 'test/fixtures/casca-v3.36.0.css',
   'css/tokens.css': 'test/fixtures/tokens-v3.36.0.css',
   'tokens/tokens.json': 'test/fixtures/tokens-v3.36.0.json',
+  // Desde a v3.43.0 (larguras móveis), o janelas.css é lido pela fixture
+  // da v3.42.0 (os bytes da tag, fixos).
+  'css/janelas.css': 'test/fixtures/janelas-v3.42.0.css',
 };
 const url = (p) => new URL(`../${FIXTURAS_V3360[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
@@ -161,7 +164,7 @@ test('os outros CSS, os tokens, o preset e todo js/ com os bytes da v3.35.0; nen
   for (const [arquivo, sha] of Object.entries(DA_V3350)) assert.equal(sha256(arquivo), sha, arquivo);
   const css = readdirSync(url('css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`).sort();
   assert.deepEqual(css, [...Object.keys(DA_V3350).filter((a) => a.startsWith('css/')), 'css/telas.css'].sort(), 'nenhum CSS nasce nem some');
-  const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n) && !n.startsWith('painel-filtros-nucleo.')).map((n) => `js/${n}`).sort();
+  const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n) && !n.startsWith('painel-filtros-nucleo.') && !n.startsWith('larguras-')).map((n) => `js/${n}`).sort();
   assert.deepEqual(js, Object.keys(DA_V3350).filter((a) => a.startsWith('js/')).sort(), 'nenhum js nasce nem some');
   assert.ok(existsSync(url(FIXTURA)));
   assert.equal(sha256(FIXTURA), '6423a6d83c576b66b5991948df412307de3402b469a8680de717c54a24eff43e', 'os bytes da tag v3.35.0');
@@ -171,7 +174,7 @@ test('os outros CSS, os tokens, o preset e todo js/ com os bytes da v3.35.0; nen
 
 // Desde a v3.37.0, a versão e a tag ficam com o teste da versão mais nova.
 test('package.json com os mesmos exports; README com a seção, a marcação, a medida e a adoção', () => {
-  assert.equal(Object.keys(pacote.exports).filter((k) => k !== './js/painel-filtros-nucleo.js').length, 34, 'nenhum export muda');
+  assert.equal(Object.keys(pacote.exports).filter((k) => !['./js/painel-filtros-nucleo.js', './js/larguras-nucleo.js', './js/larguras-divisa.js'].includes(k)).length, 34, 'nenhum export muda');
   const titulo = '### Barra de ações em massa no celular (v3.36.0)';
   assert.equal(leiame.split(titulo).length, 2);
   assert.ok(leiame.indexOf(titulo) < leiame.indexOf('### Paginação (v3.35.0)'), 'a seção nova antes da anterior');

@@ -30,6 +30,9 @@ const FIXTURAS_V3350 = {
   'css/casca.css': 'test/fixtures/casca-v3.36.0.css',
   'css/tokens.css': 'test/fixtures/tokens-v3.36.0.css',
   'tokens/tokens.json': 'test/fixtures/tokens-v3.36.0.json',
+  // Desde a v3.43.0 (larguras móveis), o janelas.css é lido pela fixture
+  // da v3.42.0 (os bytes da tag, fixos).
+  'css/janelas.css': 'test/fixtures/janelas-v3.42.0.css',
 };
 const url = (p) => new URL(`../${FIXTURAS_V3350[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
@@ -154,7 +157,7 @@ test('os outros CSS, os tokens, o preset e todo js/ de antes com os bytes da v3.
   for (const [arquivo, sha] of Object.entries(DA_V3340)) assert.equal(sha256(arquivo), sha, arquivo);
   const css = readdirSync(url('css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`).sort();
   assert.deepEqual(css, [...Object.keys(DA_V3340).filter((a) => a.startsWith('css/')), 'css/telas.css'].sort(), 'nenhum CSS nasce nem some');
-  const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n) && !n.startsWith('painel-filtros-nucleo.')).map((n) => `js/${n}`).sort();
+  const js = readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n) && !n.startsWith('painel-filtros-nucleo.') && !n.startsWith('larguras-')).map((n) => `js/${n}`).sort();
   assert.deepEqual(js, [...Object.keys(DA_V3340).filter((a) => a.startsWith('js/')), 'js/paginacao-nucleo.d.ts', 'js/paginacao-nucleo.js'].sort(), 'nasce só o paginacao-nucleo');
   assert.ok(existsSync(url(FIXTURA)));
   assert.equal(sha256(FIXTURA), '8dfff8f9a5aa2996dc0ac53756bf7024b2bbf62cadb8dd20c172cba57081652b', 'os bytes da tag v3.34.0');
@@ -241,7 +244,7 @@ test('levarAoTopoDaLista: o foco na lista (tabindex -1 se não tiver) e a janela
 // Desde a v3.36.0, a versão e a tag ficam com o teste da versão mais nova;
 // desde a v3.39.0, o painel-filtros-nucleo.js fica fora da conta: nasce na v3.39.0.
 test('package.json com o export novo depois do toast-acao; README com a seção, o HTML, as regras e a adoção', () => {
-  const lista = Object.keys(pacote.exports).filter((k) => k !== './js/painel-filtros-nucleo.js');
+  const lista = Object.keys(pacote.exports).filter((k) => !['./js/painel-filtros-nucleo.js', './js/larguras-nucleo.js', './js/larguras-divisa.js'].includes(k));
   assert.equal(lista.length, 34);
   assert.equal(lista[lista.indexOf('./js/paginacao-nucleo.js') - 1], './js/toast-acao.js');
   assert.match(leiame, /### Paginação \(v3\.35\.0\)/);

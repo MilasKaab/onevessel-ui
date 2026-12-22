@@ -51,6 +51,12 @@
   .tabela-rolagem .ov-campo { min-width: 112px; }
   .segmentado-grupo { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px; }
   .segmentado-grupo .ov-segmentado { align-self: flex-start; }
+  /* Larguras móveis (v3.43.0): a moldura prende o .ov-toasts (transform). */
+  .larguras-moldura { position: relative; transform: translateZ(0); padding: var(--ov-esp-6) var(--ov-esp-6) 96px; border: 1px solid var(--ov-borda-forte); border-radius: var(--ov-raio-lg); background: var(--ov-fundo); color: var(--ov-texto); font: var(--ov-fonte-corpo); }
+  .larguras-moldura + .moldura-rotulo { margin-top: var(--ov-esp-4); }
+  .larguras-cartao { overflow: hidden; }
+  .larguras-contagem [hidden] { display: none; }
+  .larguras-contagem { display: flex; align-items: center; justify-content: space-between; gap: var(--ov-esp-3); min-height: 44px; padding: 4px 8px 4px 16px; border-bottom: 1px solid var(--ov-borda); font: var(--ov-fonte-legenda); font-variant-numeric: tabular-nums; color: var(--ov-texto-terciario); }
   .largura { padding: 0 var(--ov-esp-6) var(--ov-esp-8); }
   .largura > h2 { margin: 0 0 var(--ov-esp-4); }
   .largura .moldura + .moldura-rotulo { margin-top: var(--ov-esp-6); }
@@ -1122,6 +1128,33 @@
       <figure style="margin:0"><iframe src="../paginas/sem-conexao/bordo.html" data-tema-da-pagina="claro" title="Sem conexão · Bordo, tema claro" loading="lazy" sandbox="allow-same-origin"></iframe><figcaption class="ov-rotulo"><a href="../paginas/sem-conexao/bordo.html">paginas/sem-conexao/bordo.html</a></figcaption></figure>
       <figure style="margin:0"><iframe src="../paginas/sem-conexao/materiais.html" data-tema-da-pagina="claro" title="Sem conexão · Materiais, tema claro" loading="lazy" sandbox="allow-same-origin"></iframe><figcaption class="ov-rotulo"><a href="../paginas/sem-conexao/materiais.html">paginas/sem-conexao/materiais.html</a></figcaption></figure>
       <figure style="margin:0"><iframe src="../paginas/sem-conexao/estoque.html" data-tema-da-pagina="claro" title="Sem conexão · Estoque, tema claro" loading="lazy" sandbox="allow-same-origin"></iframe><figcaption class="ov-rotulo"><a href="../paginas/sem-conexao/estoque.html">paginas/sem-conexao/estoque.html</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="secao larguras-ex">
+    <h2 class="ov-titulo-1">Larguras móveis das colunas (v3.43.0)</h2>
+    <p class="ov-legenda">A tabela com <code>data-larguras</code> fica em <code>table-layout: fixed</code> de 768px para cima (fora do modo foco e do papel); cada <code>th</code> com largura própria recebe a <code>--ov-largura-coluna</code> no <code>style</code>, e a coluna elástica (Item) fica com a sobra. A divisa (<code>.ov-divisa</code>, irmã do botão de ordenar) está na borda direita de cada coluna, menos a última: arraste, dê duplo clique (ou duplo toque) para voltar a coluna à padrão — na do Item, a tabela inteira —, ou use o teclado nela (← → 16px, Shift 64, Home, End, Enter). Alargar o Item tira das colunas à direita, a mais próxima primeiro. As duas tabelas são instâncias da mesma (a chave <code>ov-larguras:exemplo:registros</code>): mexer numa vale para as duas. "Larguras padrão" aparece na linha da contagem só quando algo mudou, com o Toast e o Desfazer. Os dados são fictícios.</p>
+    <p class="ov-rotulo moldura-rotulo">Tema escuro</p>
+    <div class="larguras-moldura" data-theme="escuro" data-larguras-ex>
+      <div class="ov-cartao larguras-cartao">
+        <div class="larguras-contagem"><span><span data-contagem>5 registros</span> · ordenados por <span data-ordem>Item, de A a Z</span></span><button class="ov-btn ov-btn-fantasma ov-btn-sm" type="button" data-larguras-padrao hidden>Larguras padrão</button></div>
+        <table class="ov-tabela" data-larguras aria-label="Registros, tema escuro">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="ov-toasts" aria-live="polite"></div>
+    </div>
+    <p class="ov-rotulo moldura-rotulo">Tema claro</p>
+    <div class="larguras-moldura" data-theme="claro" data-larguras-ex>
+      <div class="ov-cartao larguras-cartao">
+        <div class="larguras-contagem"><span><span data-contagem>5 registros</span> · ordenados por <span data-ordem>Item, de A a Z</span></span><button class="ov-btn ov-btn-fantasma ov-btn-sm" type="button" data-larguras-padrao hidden>Larguras padrão</button></div>
+        <table class="ov-tabela" data-larguras aria-label="Registros, tema claro">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="ov-toasts" aria-live="polite"></div>
     </div>
   </section>
 
@@ -3055,6 +3088,142 @@
     celular.addEventListener('change', () => desenhar())
     desenhar(null)
   }
+</script>
+<script type="module">
+  // Larguras móveis (v3.43.0): o que o app faz com o js/larguras-nucleo.js
+  // e o js/larguras-divisa.js. O núcleo faz as contas e a memória; o ligador
+  // cuida do ponteiro, do teclado e do ARIA da divisa; o app desenha o th e a
+  // divisa, mede a tabela e põe a --ov-largura-coluna no style de cada th.
+  // Import dinâmico, como o da paginação.
+  const N = await import('../js/larguras-nucleo.js')
+  const { ligarDivisa } = await import('../js/larguras-divisa.js')
+  const COLUNAS = [
+    { id: 'item', rotulo: 'Item', elastica: true, minima: 160 },
+    { id: 'categoria', rotulo: 'Categoria', padrao: 160 },
+    { id: 'qtd', rotulo: 'Qtd', padrao: 96, num: true },
+    { id: 'local', rotulo: 'Local', padrao: 168 },
+    { id: 'validade', rotulo: 'Validade', padrao: 120, minima: 104 },
+  ]
+  const MODELO = N.modeloDasLarguras(COLUNAS)
+  const CHAVE = N.chaveDasLarguras('exemplo', 'registros')
+  const REGISTROS = [
+    { item: 'Válvula de alívio de pressão 2 pol. classe 300 com flange', sub: 'Certificado de calibração · lote 2291', categoria: 'Válvulas e acessórios de linha', qtd: 4, local: 'Praça de máquinas, prateleira B3', validade: '2027-03-14' },
+    { item: 'Manilha de alta resistência 25 t', sub: 'Certificado de carga · fabricante', categoria: 'Movimentação de carga', qtd: 12, local: 'Paiol do convés principal', validade: '2026-12-30' },
+    { item: 'Extintor de pó químico ABC 6 kg', sub: 'Inspeção anual', categoria: 'Segurança e combate a incêndio', qtd: 18, local: 'Corredores dos conveses A e B', validade: '2027-08-01' },
+    { item: 'Cinta de poliéster 3 t × 6 m', sub: 'Certificado de carga', categoria: 'Movimentação de carga', qtd: 7, local: 'Paiol do convés principal', validade: '2027-01-22' },
+    { item: 'Detector portátil de quatro gases', sub: 'Calibração semestral · número de série 4410-77', categoria: 'Instrumentos', qtd: 2, local: 'Passadiço, armário de instrumentos', validade: '2027-05-09' },
+  ]
+  const SETA = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>'
+  const DATA = (iso) => iso.split('-').reverse().join('/')
+  const ORDEM_TEXTO = { item: ['de A a Z', 'de Z a A'], categoria: ['de A a Z', 'de Z a A'], local: ['de A a Z', 'de Z a A'], qtd: ['do menor ao maior', 'do maior ao menor'], validade: ['da mais antiga à mais nova', 'da mais nova à mais antiga'] }
+  let ordem = { id: 'item', sobe: true }
+
+  // As larguras do usuário: o estado do app, lido do aparelho e filtrado.
+  let usuario = N.lerLarguras(localStorage, CHAVE, MODELO)
+  const instancias = []
+
+  const gravar = (novo) => {
+    usuario = novo
+    N.gravarLarguras(localStorage, CHAVE, novo)
+    desenharLarguras()
+  }
+
+  for (const raiz of document.querySelectorAll('[data-larguras-ex]')) {
+    const tabela = raiz.querySelector('table')
+    const linha = tabela.querySelector('thead tr')
+    const botaoPadrao = raiz.querySelector('[data-larguras-padrao]')
+    const toasts = raiz.querySelector('.ov-toasts')
+    const ths = {}
+    const ligacoes = []
+    const medir = () => ({ largura: tabela.getBoundingClientRect().width })
+    const aplicar = (naTela) => {
+      for (const c of MODELO) {
+        if (c.elastica || !(c.id in naTela)) ths[c.id].style.removeProperty('--ov-largura-coluna')
+        else ths[c.id].style.setProperty('--ov-largura-coluna', `${naTela[c.id]}px`)
+      }
+    }
+    for (const c of COLUNAS) {
+      const th = document.createElement('th')
+      th.dataset.coluna = c.id
+      if (c.num) th.className = 'num'
+      th.setAttribute('aria-sort', 'none')
+      th.innerHTML = `<button class="ov-ordenar" type="button"><span>${c.rotulo}</span>${SETA}</button>`
+      th.querySelector('button').addEventListener('click', () => {
+        ordem = ordem.id === c.id ? { id: c.id, sobe: !ordem.sobe } : { id: c.id, sobe: true }
+        desenharLinhas()
+      })
+      if (N.temDivisa(MODELO, c.id)) {
+        const divisa = document.createElement('span')
+        divisa.className = 'ov-divisa'
+        th.append(divisa)
+        ligacoes.push(ligarDivisa(divisa, { id: c.id, rotulo: c.rotulo, modelo: MODELO, medir, usuario: () => usuario, aplicar, gravar }))
+      }
+      ths[c.id] = th
+      linha.append(th)
+    }
+    botaoPadrao.addEventListener('click', () => {
+      const retrato = N.retratoDasLarguras(usuario)
+      gravar({})
+      mostrarToast(toasts, () => gravar(retrato))
+    })
+    instancias.push({ raiz, tabela, ths, ligacoes, medir, aplicar, botaoPadrao })
+    new ResizeObserver(() => desenharLarguras()).observe(tabela.parentElement)
+  }
+
+  function desenharLarguras() {
+    const mudou = N.largurasMudaram(MODELO, usuario)
+    for (const i of instancias) {
+      i.aplicar(N.encaixar(MODELO, usuario, i.medir().largura).larguras)
+      for (const l of i.ligacoes) l.atualizar()
+      if (i.botaoPadrao.hidden === mudou) i.botaoPadrao.hidden = !mudou
+    }
+  }
+
+  function desenharLinhas() {
+    const lista = [...REGISTROS].sort((a, b) => {
+      const x = a[ordem.id], y = b[ordem.id]
+      const r = typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'pt-BR')
+      return ordem.sobe ? r : -r
+    })
+    for (const i of instancias) {
+      for (const [id, th] of Object.entries(i.ths)) th.setAttribute('aria-sort', id === ordem.id ? (ordem.sobe ? 'ascending' : 'descending') : 'none')
+      i.raiz.querySelector('[data-ordem]').textContent = `${COLUNAS.find((c) => c.id === ordem.id).rotulo}, ${ORDEM_TEXTO[ordem.id][ordem.sobe ? 0 : 1]}`
+      i.tabela.tBodies[0].innerHTML = lista.map((r) => `<tr><td class="nome" title="${r.item}">${r.item}<span class="ov-celula-sub">${r.sub}</span></td><td title="${r.categoria}">${r.categoria}</td><td class="num">${r.qtd}</td><td title="${r.local}">${r.local}</td><td class="meta">${DATA(r.validade)}</td></tr>`).join('')
+    }
+  }
+
+  // O Toast "Larguras padrão." com Desfazer (janelas-e-avisos.md): 8s, pausa
+  // no hover e no foco, Ctrl Z desfaz. O foco vai ao Desfazer: o botão
+  // clicado saiu da tela.
+  function mostrarToast(pilha, desfazer) {
+    pilha.fecharToast?.()
+    pilha.replaceChildren()
+    const toast = document.createElement('div')
+    toast.className = 'ov-toast'
+    toast.setAttribute('role', 'status')
+    toast.innerHTML = '<div class="ov-toast-linha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="ov-toast-texto">Larguras padrão.</span><button class="ov-toast-acao" type="button">Desfazer</button></div><div class="ov-toast-tempo"><span></span></div>'
+    pilha.append(toast)
+    let resta = 8000, desde = performance.now(), relogio = null
+    const fechar = () => { clearTimeout(relogio); toast.remove(); document.removeEventListener('keydown', aoCtrlZ); pilha.fecharToast = null }
+    pilha.fecharToast = fechar
+    const correr = () => { desde = performance.now(); relogio = setTimeout(fechar, resta) }
+    const pausar = () => { clearTimeout(relogio); resta -= performance.now() - desde }
+    const aoDesfazer = () => { fechar(); desfazer() }
+    const aoCtrlZ = (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !e.target.closest('input, textarea, [contenteditable]')) { e.preventDefault(); aoDesfazer() } }
+    toast.addEventListener('mouseenter', pausar)
+    toast.addEventListener('mouseleave', correr)
+    toast.addEventListener('focusin', pausar)
+    toast.addEventListener('focusout', correr)
+    toast.querySelector('.ov-toast-acao').addEventListener('click', aoDesfazer)
+    document.addEventListener('keydown', aoCtrlZ)
+    correr()
+    toast.querySelector('.ov-toast-acao').focus()
+  }
+
+  // Outra aba mudou as larguras desta tabela: vale aqui também.
+  N.ouvirLarguras(window, CHAVE, MODELO, (lidas) => { usuario = lidas; desenharLarguras() })
+  desenharLinhas()
+  desenharLarguras()
 </script>
 <script>
   // Sem conexão (v3.42.0): cada iframe recebe o tema da sua linha. A página

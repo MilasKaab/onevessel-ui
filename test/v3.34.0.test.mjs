@@ -32,6 +32,9 @@ const FIXTURAS_V3340 = {
   'css/casca.css': 'test/fixtures/casca-v3.36.0.css',
   'css/tokens.css': 'test/fixtures/tokens-v3.36.0.css',
   'tokens/tokens.json': 'test/fixtures/tokens-v3.36.0.json',
+  // Desde a v3.43.0 (larguras móveis), o janelas.css é lido pela fixture
+  // da v3.42.0 (os bytes da tag, fixos).
+  'css/janelas.css': 'test/fixtures/janelas-v3.42.0.css',
 };
 const url = (p) => new URL(`../${FIXTURAS_V3340[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
@@ -139,7 +142,7 @@ test('as fixtures da v3.33.0 existem (os bytes da tag)', () => {
 // o paginacao-nucleo.js (e a entrada dele em exports) fica fora da conta:
 // nasce na v3.35.0.
 test('package.json com os mesmos exports; README com a seção e o que muda na tela', () => {
-  assert.equal(Object.keys(pacote.exports).filter((k) => !['./js/paginacao-nucleo.js', './js/painel-filtros-nucleo.js'].includes(k)).length, 33, 'nenhum export muda');
+  assert.equal(Object.keys(pacote.exports).filter((k) => !['./js/paginacao-nucleo.js', './js/painel-filtros-nucleo.js', './js/larguras-nucleo.js', './js/larguras-divisa.js'].includes(k)).length, 33, 'nenhum export muda');
   assert.match(leiame, /### Correções do celular \(v3\.34\.0\)/);
   assert.match(leiame, /\*\*O que muda na tela dos apps:\*\*/);
   assert.match(leiame, /\*\*Alteradas pelo nome:\*\*/);

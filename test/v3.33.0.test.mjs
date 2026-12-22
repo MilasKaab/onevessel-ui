@@ -31,6 +31,9 @@ const FIXTURAS_V3330 = {
   'css/telas.css': 'test/fixtures/telas-v3.33.0.css',
   'css/tokens.css': 'test/fixtures/tokens-v3.36.0.css',
   'tokens/tokens.json': 'test/fixtures/tokens-v3.36.0.json',
+  // Desde a v3.43.0 (larguras móveis), o janelas.css é lido pela fixture
+  // da v3.42.0 (os bytes da tag, fixos).
+  'css/janelas.css': 'test/fixtures/janelas-v3.42.0.css',
 };
 const url = (p) => new URL(`../${FIXTURAS_V3330[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
@@ -271,7 +274,7 @@ test('relatorio, impressao e previa com os bytes da v3.32.0; nenhum CSS nem js n
   assert.deepEqual(css, ['casca.css', 'controles.css', 'fontes.css', 'impressao.css', 'janelas.css', 'onevessel.css', 'previa.css', 'relatorio.css', 'telas.css', 'tokens.css']);
   // Desde a v3.35.0, o paginacao-nucleo fica fora da conta: nasce na v3.35.0;
   // desde a v3.39.0, o painel-filtros-nucleo também: nasce na v3.39.0.
-  assert.equal(readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n) && !n.startsWith('paginacao-nucleo.') && !n.startsWith('painel-filtros-nucleo.')).length, 36, 'nenhum js nasce nem some');
+  assert.equal(readdirSync(url('js')).filter((n) => /\.(js|d\.ts)$/.test(n) && !n.startsWith('paginacao-nucleo.') && !n.startsWith('painel-filtros-nucleo.') && !n.startsWith('larguras-')).length, 36, 'nenhum js nasce nem some');
   // As fixtures guardam a tag v3.32.0: o tokens.css dela tinha as três da mono.
   assert.match(ler('test/fixtures/tokens-v3.32.0.css'), /--font-mono: ui-monospace/);
   assert.match(ler('test/fixtures/onevessel-v3.32.0.css'), /\.ov-codigo \{ font: 400 13px\/20px var\(--font-mono\); \}/);
@@ -283,7 +286,7 @@ test('relatorio, impressao e previa com os bytes da v3.32.0; nenhum CSS nem js n
 
 // Desde a v3.34.0, a versão e a tag ficam com o teste da versão mais nova.
 test('package.json com os mesmos exports; README com a seção, o que sai e o que usar, as exceções e a adoção', () => {
-  assert.equal(Object.keys(pacote.exports).filter((k) => !['./js/paginacao-nucleo.js', './js/painel-filtros-nucleo.js'].includes(k)).length, 33, 'nenhum export muda');
+  assert.equal(Object.keys(pacote.exports).filter((k) => !['./js/paginacao-nucleo.js', './js/painel-filtros-nucleo.js', './js/larguras-nucleo.js', './js/larguras-divisa.js'].includes(k)).length, 33, 'nenhum export muda');
   assert.match(leiame, /### Tipografia sem monoespaçada \(v3\.33\.0\)/);
   assert.match(leiame, /\*\*Alteradas pelo nome:\*\*/);
   assert.match(leiame, /\*\*Por que a v3\.33\.0 é minor:\*\*/);

@@ -25,6 +25,9 @@ const FIXTURAS_V3400 = {
   'css/tokens.css': 'test/fixtures/tokens-v3.40.0.css',
   'tokens/tokens.json': 'test/fixtures/tokens-v3.40.0.json',
   'css/telas.css': 'test/fixtures/telas-v3.40.0.css',
+  // Desde a v3.43.0 (larguras móveis), o janelas.css é lido pela fixture
+  // da v3.42.0 (os bytes da tag, fixos).
+  'css/janelas.css': 'test/fixtures/janelas-v3.42.0.css',
 };
 const url = (p) => new URL(`../${FIXTURAS_V3400[p] ?? p}`, import.meta.url);
 const ler = (p) => readFileSync(url(p), 'utf8');
@@ -33,6 +36,10 @@ const pacote = JSON.parse(ler('package.json'));
 // Desde a v3.42.0, o export "./paginas/*" (nascido depois desta versão) fica
 // fora da conta, pelo nome.
 delete pacote.exports['./paginas/*'];
+// Desde a v3.43.0, os exports dos dois js das larguras móveis (nascidos
+// depois desta versão) também.
+delete pacote.exports['./js/larguras-nucleo.js'];
+delete pacote.exports['./js/larguras-divisa.js'];
 const leiame = ler('README.md');
 const exemplo = ler('exemplo/index.html');
 
@@ -200,7 +207,8 @@ test('os outros CSS, os tokens, o preset e todo js/ com os bytes da v3.39.0; nen
   for (const [arquivo, sha] of Object.entries(DA_V3390)) assert.equal(sha256(arquivo), sha, arquivo);
   const css = readdirSync(url('css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`).sort();
   assert.deepEqual(css, [...Object.keys(DA_V3390).filter((a) => a.startsWith('css/')), 'css/telas.css'].sort(), 'nenhum CSS nasce nem some');
-  const js = readdirSync(url('js')).map((n) => `js/${n}`).sort();
+  // Desde a v3.43.0, os larguras-*.js ficam fora da conta: nascem na v3.43.0.
+  const js = readdirSync(url('js')).filter((n) => !n.startsWith('larguras-')).map((n) => `js/${n}`).sort();
   assert.deepEqual(js, Object.keys(DA_V3390).filter((a) => a.startsWith('js/')).sort(), 'nenhum js nasce nem some');
   assert.ok(existsSync(url(FIXTURA)));
   assert.equal(sha256(FIXTURA), 'fe95cee587d34275780185b3d0677842165f4f29d452a568d21a632756502c37', 'os bytes da tag v3.39.0');

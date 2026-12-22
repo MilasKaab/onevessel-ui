@@ -24,7 +24,10 @@ const DA_V3350 = ['paginacao-nucleo.js'];
 // Desde a v3.39.0, o painel-filtros-nucleo.js (e a entrada dele em exports)
 // também fica fora da conta desta versão: nasce na v3.39.0.
 const DA_V3390 = ['painel-filtros-nucleo.js'];
-const FORA_DA_CONTA = [...DA_V3260, ...DA_V3310, ...DA_V3350, ...DA_V3390];
+// Desde a v3.43.0, o larguras-nucleo.js e o larguras-divisa.js (e as
+// entradas deles em exports) também ficam fora da conta: nascem na v3.43.0.
+const DA_V3430 = ['larguras-nucleo.js', 'larguras-divisa.js'];
+const FORA_DA_CONTA = [...DA_V3260, ...DA_V3310, ...DA_V3350, ...DA_V3390, ...DA_V3430];
 
 // Desde a v3.25.0, estes arquivos são lidos pelas fixtures da v3.24.3 (os
 // bytes da tag, fixos): teste de versão passada compara fixture com fixture.

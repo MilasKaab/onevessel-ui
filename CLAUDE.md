@@ -32,6 +32,16 @@
 - Todo caminho de app termina em barra. **Hoje está suspensa** para app atrás do rewrite da plataforma (decidido em 17/10): o rewrite `/<app>/:path*` não casa caminho com barra no fim e a plataforma devolve 404. Não ative `trailingSlash` até a fase da plataforma, quando o rewrite preservar a barra.
 - Interface nova não usa `alert()` nem `confirm()` (ver `janelas-e-avisos.md`).
 
+### Sessão na nuvem (claude.ai/code)
+Vale quando a sessão roda na nuvem, e não no Mac do Salim. Na nuvem, se esta seção contradisser outra parte deste arquivo, vale esta seção. O resto continua igual.
+- Node 24: comece todo comando de node, npm ou npx com `PATH=/opt/node24/bin:$PATH`. O Node padrão da nuvem é o 22, e a suíte de testes falha nele.
+- Se `../onevessel-docs` não existir, anexe o repositório `MilasKaab/onevessel-docs` à sessão, só para leitura, e clone-o na pasta ao lado. Se não conseguir, diga o erro e PARE.
+- `../relatorios` não existe na nuvem: grave o relatório em `relatorios/<app>-<tema>-levantamento.md` neste repositório, na branch `relatorio/<app>-<tema>`, com push, sem PR e sem merge. Diga o nome da branch no fim.
+- Não crie `.revisao/` na nuvem: ali o git pode não ignorar a pasta. Ao terminar um PR, entregue o número, a branch, a base, o hash do último commit e o resultado dos testes, sem colar o diff inteiro: a revisão lê pelo GitHub.
+- A nuvem não envia tag nem apaga branch no GitHub. Quando o trabalho pedir uma das duas, pare e avise: isso é feito no Mac.
+- PR e merge pelas ferramentas de GitHub da sessão; o merge continua só com o "pode mergear" do Salim. Não há CLI da Vercel logada.
+- Sem banco real, segredo ou planilha real, e não peça nenhum deles. O teste que depender disso fica pulado: liste quais foram, para rodar no Mac.
+
 ### Ambiente do Salim
 - Mac (macOS, zsh), desde 09/10. Os repositórios ficam lado a lado em `/Users/salimrabelo/Projetos Claude/01 - Codigo/` — o caminho tem espaços: sempre entre aspas. `&&` funciona; não há `cmd /c`.
 - O Node veio do instalador oficial: `npm install -g` pede `sudo`, e a senha é o Salim quem digita. Comandos para ele: poucos por vez, prontos para colar.

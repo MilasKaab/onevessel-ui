@@ -59,6 +59,8 @@ método.
 Vercel e Neon (não há deploy nem segredo), e as regras de rota, permissão e
 chave de função (não há servidor). O resto vale igual.
 
+**Exceção que vale também na nuvem, acima da seção "Sessão na nuvem":** este repositório é público, então nenhum relatório ou levantamento é gravado nem enviado aqui, em branch nenhuma. Levantamento do pacote roda no Mac, com o arquivo em `../relatorios`. Se uma sessão na nuvem receber um pedido de levantamento, ela para e avisa.
+
 ### Nada nasce aqui
 - Toda mudança vem de uma decisão registrada no `../onevessel-docs/implementacao.md`
   (e no `livro-da-marca.md` ou no `componentes.md`). O que não está decidido
